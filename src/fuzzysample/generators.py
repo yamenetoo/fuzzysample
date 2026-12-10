@@ -25,7 +25,7 @@ import itertools
 import numpy as np
 from scipy import stats
 
-from .numbers import AlphaCutSample, LRSample
+from .numbers import AlphaCutSample, FuzzySample, LRSample
 
 
 # ----------------------------------------------------------------------------
@@ -46,12 +46,47 @@ def _resolve_dist(dist, dist_params=None):
     return dist
 
 
-def _draw(spec, size, rng, name="value", kind="nonneg"):
+class Conditional:
+    """A spread/width/increment that depends on the crisp value x it surrounds.
+
+    ``Conditional(fn, noise)`` draws ``fn(x) * noise``; ``noise`` is a number,
+    frozen distribution or callable as for any other spec (default 1).
+    Build one with :func:`proportional` or :func:`conditional`.
+    """
+
+    def __init__(self, fn, noise=1.0):
+        self.fn = fn
+        self.noise = noise
+
+    def draw_given(self, x, size, rng):
+        base = np.asarray(self.fn(np.asarray(x, dtype=float)), dtype=float)
+        if len(size) == 2:
+            base = base[:, None]
+        return base * _draw(self.noise, size, rng, "noise", kind="any")
+
+
+def proportional(c, noise=1.0):
+    """Spread equal to ``c * |x| * noise`` (relative imprecision, like a measuring device)."""
+    return Conditional(lambda x: c * np.abs(x), noise)
+
+
+def conditional(fn, noise=1.0):
+    """Spread equal to ``fn(x) * noise`` for any non-negative function ``fn``."""
+    return Conditional(fn, noise)
+
+
+def _draw(spec, size, rng, name="value", kind="nonneg", x=None):
     """Draw ``size`` values from a number / frozen distribution / callable / None.
 
     ``kind`` is "any", "nonneg" or "positive" and is checked on the result.
+    A :class:`Conditional` spec is evaluated at the crisp values ``x``.
     """
-    if spec is None:
+    size = tuple(np.atleast_1d(size))
+    if isinstance(spec, Conditional):
+        if x is None:
+            raise ValueError(f"{name}: a conditional spec needs the crisp values")
+        out = spec.draw_given(x, size, rng)
+    elif spec is None:
         out = np.zeros(size)
     elif np.ndim(spec) == 0 and isinstance(spec, (int, float, np.number)):
         out = np.full(size, float(spec))
@@ -61,7 +96,7 @@ def _draw(spec, size, rng, name="value", kind="nonneg"):
         out = np.asarray(spec(size, rng), dtype=float)
     else:
         out = np.broadcast_to(np.asarray(spec, dtype=float), size).copy()
-    if out.shape != tuple(np.atleast_1d(size)):
+    if out.shape != size:
         out = np.broadcast_to(out, size).copy()
     if kind == "positive" and np.any(out <= 0):
         raise ValueError(f"{name} must be positive")
@@ -70,11 +105,11 @@ def _draw(spec, size, rng, name="value", kind="nonneg"):
     return out
 
 
-def _sides(both, left, right, size, rng, name, kind="nonneg"):
+def _sides(both, left, right, size, rng, name, kind="nonneg", x=None):
     left = both if left is None else left
     right = both if right is None else right
-    return (_draw(left, size, rng, f"left {name}", kind),
-            _draw(right, size, rng, f"right {name}", kind))
+    return (_draw(left, size, rng, f"left {name}", kind, x),
+            _draw(right, size, rng, f"right {name}", kind, x))
 
 
 def _check_equivariant(sample, characteristic):
@@ -109,9 +144,9 @@ def epistemic(dist, n, spread=None, left_spread=None, right_spread=None,
     spread = stats.expon(scale=1.0) if spread is None and left_spread is None \
         and right_spread is None else spread
     x = _draw(dist, n, rng, "draw from dist", kind="any")
-    w = _draw(core_width, n, rng, "core width")
-    eps = _draw(shift, n, rng, "shift", kind="any")
-    l0, r0 = _sides(spread, left_spread, right_spread, n, rng, "spread")
+    w = _draw(core_width, n, rng, "core width", x=x)
+    eps = _draw(shift, n, rng, "shift", kind="any", x=x)
+    l0, r0 = _sides(spread, left_spread, right_spread, n, rng, "spread", x=x)
     pl, pr = _sides(shape, left_shape, right_shape, n, rng, "shape", kind="positive")
     c = x + eps
     l = l0 + np.maximum(0.0, eps - w / 2)
@@ -137,8 +172,8 @@ def matched(dist, n, characteristic="centroid", spread=None, left_spread=None,
     spread = stats.expon(scale=1.0) if spread is None and left_spread is None \
         and right_spread is None else spread
     target = _draw(dist, n, rng, "draw from dist", kind="any")
-    w = _draw(core_width, n, rng, "core width")
-    l, r = _sides(spread, left_spread, right_spread, n, rng, "spread")
+    w = _draw(core_width, n, rng, "core width", x=target)
+    l, r = _sides(spread, left_spread, right_spread, n, rng, "spread", x=target)
     pl, pr = _sides(shape, left_shape, right_shape, n, rng, "shape", kind="positive")
     base = LRSample(-w / 2, w / 2, l, r, pl, pr)
     c0 = _check_equivariant(base, characteristic)
@@ -152,6 +187,11 @@ def matched(dist, n, characteristic="centroid", spread=None, left_spread=None,
 # ----------------------------------------------------------------------------
 def _param_cut(spec, alphas):
     """Alpha-cuts of a parameter: crisp number, (a, b, c) triangle or (a, b, c, d) trapezoid."""
+    if isinstance(spec, FuzzySample):
+        if spec.n != 1:
+            raise ValueError("a fuzzy parameter given as a sample must have length 1")
+        lo, up = spec.alpha_cut(alphas)
+        return lo[0], up[0], bool(np.any(up[0] > lo[0]))
     if np.ndim(spec) == 0:
         v = np.full(alphas.size, float(spec))
         return v, v, False
@@ -171,9 +211,11 @@ def _param_cut(spec, alphas):
 def fuzzy_parameter(family, n, params, alphas=21, search="vertices", grid=9, seed=None):
     """X~_i = Q(U_i; Theta~): the quantile function of F with fuzzy parameters.
 
-    ``family`` is a ``scipy.stats`` distribution (or its name); ``params`` maps
-    each parameter name (shape names, ``loc``, ``scale``) to a crisp number or a
-    triangular ``(a, b, c)`` / trapezoidal ``(a, b, c, d)`` fuzzy number.
+    ``family`` is a ``scipy.stats`` distribution (or its name, or any object
+    with a vectorised ``ppf``); ``params`` maps each parameter name (shape
+    names, ``loc``, ``scale``) to a crisp number, a triangular ``(a, b, c)`` or
+    trapezoidal ``(a, b, c, d)`` fuzzy number, or any fuzzy sample of length 1
+    (e.g. an LR number with curved shapes).
 
     By the extension principle, the alpha-cut of X~_i is the range of
     ``Q(U_i; theta)`` over the alpha-cut box of the parameters. With
@@ -240,13 +282,14 @@ def piecewise(dist, n, knots=4, increment=None, left_increment=None, right_incre
     if increment is None and left_increment is None and right_increment is None:
         increment = stats.expon(scale=1.0 / knots)
     alphas = np.linspace(0, 1, knots + 1)
-    w = _draw(core_width, n, rng, "core width")
-    dl, dr = _sides(increment, left_increment, right_increment, (n, knots), rng, "increment")
+    value = _draw(dist, n, rng, "draw from dist", kind="any")
+    w = _draw(core_width, n, rng, "core width", x=value)
+    dl, dr = _sides(increment, left_increment, right_increment, (n, knots), rng, "increment",
+                    x=value)
     lower = -w[:, None] / 2 - np.concatenate([np.cumsum(dl[:, ::-1], axis=1)[:, ::-1],
                                               np.zeros((n, 1))], axis=1)
     upper = w[:, None] / 2 + np.concatenate([np.cumsum(dr[:, ::-1], axis=1)[:, ::-1],
                                              np.zeros((n, 1))], axis=1)
-    value = _draw(dist, n, rng, "draw from dist", kind="any")
     if characteristic == "origin":
         base = AlphaCutSample(alphas, lower, upper, origin=np.zeros(n))
         return base.shift(value)
@@ -254,4 +297,51 @@ def piecewise(dist, n, knots=4, increment=None, left_increment=None, right_incre
     c0 = _check_equivariant(base, characteristic)
     out = base.shift(value - c0)
     out.target = value
+    return out
+
+
+# ----------------------------------------------------------------------------
+# fuzzifying given data, multivariate data and regression data
+# ----------------------------------------------------------------------------
+def from_crisp(x, method="epistemic", seed=None, **kwargs):
+    """Fuzzify given crisp data ``x`` with :func:`epistemic` (x becomes the origin)
+    or :func:`matched` (x becomes the matched characteristic)."""
+    x = np.asarray(x, dtype=float).ravel()
+    gen = {"epistemic": epistemic, "matched": matched, "piecewise": piecewise}[method]
+    return gen(lambda size, rng: x, x.size, seed=seed, **kwargs)
+
+
+def multivariate(dist, n, method="epistemic", seed=None, **kwargs):
+    """Fuzzy samples whose underlying crisp vectors follow a joint law.
+
+    ``dist`` is a frozen multivariate scipy distribution (e.g.
+    ``multivariate_normal``) or a callable ``f(size, rng) -> (size, d)``; any
+    copula model can be passed this way. Each margin is fuzzified with
+    ``method`` (epistemic, matched or piecewise) using ``kwargs``. Returns a
+    list of d samples, one per coordinate; dependence lives in the origins
+    (epistemic) or in the matched characteristics (matched).
+    """
+    rng = _rng(seed)
+    z = dist.rvs(size=n, random_state=rng) if hasattr(dist, "rvs") else dist(n, rng)
+    z = np.asarray(z, dtype=float).reshape(n, -1)
+    return [from_crisp(z[:, j], method=method, seed=rng, **kwargs) for j in range(z.shape[1])]
+
+
+def regression(X, coef, intercept=0.0, noise=None, method="matched", seed=None, **kwargs):
+    """Simulated data for fuzzy regression: crisp inputs, fuzzy responses.
+
+    y_i = intercept + X_i . coef + e_i with e_i drawn from ``noise`` (a frozen
+    distribution, default N(0, 1)); the response is fuzzified with ``method``
+    (matched: the chosen characteristic equals y_i; epistemic: y_i is the
+    hidden origin). Spreads may depend on y through :func:`proportional` or
+    :func:`conditional`. Returns the fuzzy response sample.
+    """
+    rng = _rng(seed)
+    X = np.atleast_2d(np.asarray(X, dtype=float))
+    if X.shape[0] == 1 and np.ndim(coef) == 0:
+        X = X.T
+    mu = intercept + X @ np.atleast_1d(np.asarray(coef, dtype=float))
+    noise = stats.norm(0, 1) if noise is None else noise
+    y = mu + _draw(noise, mu.size, rng, "noise", kind="any")
+    out = from_crisp(y, method=method, seed=rng, **kwargs)
     return out

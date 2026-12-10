@@ -15,6 +15,7 @@ handful of numpy arrays, not a list of objects.
 from __future__ import annotations
 
 import numpy as np
+from scipy.integrate import trapezoid
 
 CHARACTERISTICS = ("centroid", "expected_value", "core_midpoint", "support_midpoint")
 
@@ -95,15 +96,106 @@ class FuzzySample:
         lo, up = self.support
         return 0.5 * (lo + up)
 
+    def _weighted(self, weight, levels=401):
+        a = np.linspace(0.0, 1.0, levels)
+        if isinstance(self, AlphaCutSample):
+            a = np.union1d(a, self.alphas)
+        lo, up = self.alpha_cut(a)
+        w = weight(a)[None, :]
+        return trapezoid(w * (lo + up), a, axis=1), trapezoid(w * (up - lo), a, axis=1)
+
+    @property
+    def value(self):
+        """Delgado-Vila-Voxman value: integral of alpha * (lower + upper)."""
+        return self._weighted(lambda a: a)[0]
+
+    @property
+    def ambiguity(self):
+        """Delgado-Vila-Voxman ambiguity: integral of alpha * (upper - lower)."""
+        return self._weighted(lambda a: a)[1]
+
+    @property
+    def width(self):
+        """Support length."""
+        lo, up = self.support
+        return up - lo
+
+    def alpha_cut_rows(self, alpha):
+        """Alpha-cut of number i at its own level alpha[i]; returns (lower, upper) of shape (n,)."""
+        a = np.broadcast_to(np.asarray(alpha, dtype=float), (self.n,))
+        if np.any((a < 0) | (a > 1)):
+            raise ValueError("alpha levels must lie in [0, 1]")
+        return self._alpha_cut_rows(a)
+
+    def _alpha_cut_rows(self, a):  # pragma: no cover - abstract
+        raise NotImplementedError
+
+    def contains(self, x, alpha=0.0):
+        """True where x[i] lies in the alpha-cut of number i."""
+        lo, up = self.alpha_cut(alpha)
+        x = np.asarray(x, dtype=float)
+        return (lo <= x) & (x <= up)
+
+    def describe(self):
+        """Short numerical summary of the sample (a dict)."""
+        out = {"n": self.n, "type": type(self).__name__}
+        for name in ("centroid", "expected_value", "area", "width"):
+            v = getattr(self, name)
+            out[name] = {"mean": float(np.mean(v)), "sd": float(np.std(v, ddof=1)) if self.n > 1
+                         else 0.0, "min": float(np.min(v)), "max": float(np.max(v))}
+        if self.origin is not None:
+            lo, up = self.support
+            out["origin_in_support"] = float(np.mean((lo <= self.origin) & (self.origin <= up)))
+        return out
+
+    # --- arithmetic (alpha-cut / extension-principle based) -----------------
+    def __add__(self, other):
+        from .arithmetic import add
+        return add(self, other)
+
+    __radd__ = __add__
+
+    def __neg__(self):
+        from .arithmetic import neg
+        return neg(self)
+
+    def __sub__(self, other):
+        from .arithmetic import add, neg
+        return add(self, neg(other) if isinstance(other, FuzzySample) else -np.asarray(other))
+
+    def __rsub__(self, other):
+        from .arithmetic import add, neg
+        return add(neg(self), other)
+
+    def __mul__(self, other):
+        from .arithmetic import mul
+        return mul(self, other)
+
+    __rmul__ = __mul__
+
+    def __truediv__(self, other):
+        from .arithmetic import div
+        return div(self, other)
+
+    def __rtruediv__(self, other):
+        from .arithmetic import div
+        return div(other, self)
+
+    def apply(self, func, increasing=True, levels=101):
+        """Image of every number under a monotone function (extension principle)."""
+        from .arithmetic import apply
+        return apply(self, func, increasing=increasing, levels=levels)
+
     def characteristic(self, name):
         """Value of a crisp characteristic for every number.
 
-        ``name`` is one of ``CHARACTERISTICS``, ``"origin"``, ``"target"``, or a
-        callable ``f(sample) -> array of shape (n,)``.
+        ``name`` is one of ``CHARACTERISTICS``, ``"value"``, ``"ambiguity"``,
+        ``"width"``, ``"area"``, ``"origin"``, ``"target"``, or a callable
+        ``f(sample) -> array of shape (n,)``.
         """
         if callable(name):
             return np.asarray(name(self), dtype=float)
-        if name in CHARACTERISTICS:
+        if name in CHARACTERISTICS or name in ("value", "ambiguity", "width", "area"):
             return getattr(self, name)
         if name in ("origin", "target"):
             val = getattr(self, name)
@@ -194,6 +286,26 @@ class LRSample(FuzzySample):
         lo = self.core_lower[:, None] - self.left_spread[:, None] * sl
         up = self.core_upper[:, None] + self.right_spread[:, None] * sr
         return (lo[:, 0], up[:, 0]) if scalar else (lo, up)
+
+    def _alpha_cut_rows(self, a):
+        lo = self.core_lower - self.left_spread * (1.0 - a) ** (1.0 / self.left_shape)
+        up = self.core_upper + self.right_spread * (1.0 - a) ** (1.0 / self.right_shape)
+        return lo, up
+
+    @classmethod
+    def from_dataframe(cls, df):
+        """Inverse of :meth:`to_dataframe`; also accepts columns a, b, c (triangular)."""
+        cols = set(df.columns)
+        extra = {k: df[k].to_numpy(float) for k in ("origin", "target") if k in cols}
+        if {"core_lower", "core_upper", "left_spread", "right_spread"} <= cols:
+            return cls(df["core_lower"], df["core_upper"], df["left_spread"], df["right_spread"],
+                       df["left_shape"] if "left_shape" in cols else 1.0,
+                       df["right_shape"] if "right_shape" in cols else 1.0, **extra)
+        if {"a", "b", "c", "d"} <= cols:
+            return cls(df["b"], df["c"], df["b"] - df["a"], df["d"] - df["c"], **extra)
+        if {"a", "b", "c"} <= cols:
+            return cls(df["b"], df["b"], df["b"] - df["a"], df["c"] - df["b"], **extra)
+        raise ValueError("unrecognised columns for an LR sample")
 
     def _integrals(self):
         cl, cu, l, r = self.core_lower, self.core_upper, self.left_spread, self.right_spread
@@ -298,6 +410,25 @@ class AlphaCutSample(FuzzySample):
         up = self.upper[:, j] * (1 - w) + self.upper[:, j + 1] * w
         return (lo[:, 0], up[:, 0]) if scalar else (lo, up)
 
+    def _alpha_cut_rows(self, a):
+        al = self.alphas
+        j = np.clip(np.searchsorted(al, a, side="right") - 1, 0, al.size - 2)
+        w = (a - al[j]) / (al[j + 1] - al[j])
+        r = np.arange(self.n)
+        lo = self.lower[r, j] * (1 - w) + self.lower[r, j + 1] * w
+        up = self.upper[r, j] * (1 - w) + self.upper[r, j + 1] * w
+        return lo, up
+
+    @classmethod
+    def from_dataframe(cls, df):
+        """Inverse of :meth:`to_dataframe` (columns lower_<alpha>, upper_<alpha>)."""
+        lcols = sorted((c for c in df.columns if c.startswith("lower_")),
+                       key=lambda c: float(c[6:]))
+        alphas = np.array([float(c[6:]) for c in lcols])
+        ucols = [f"upper_{c[6:]}" for c in lcols]
+        extra = {k: df[k].to_numpy(float) for k in ("origin", "target") if k in df.columns}
+        return cls(alphas, df[lcols].to_numpy(float), df[ucols].to_numpy(float), **extra)
+
     def _integrals(self):
         h = np.diff(self.alphas)[None, :]
         lo0, lo1 = self.lower[:, :-1], self.lower[:, 1:]
@@ -350,3 +481,52 @@ def trapezoidal(a, b, c, d):
     """Trapezoidal fuzzy numbers (a, b, c, d) with a <= b <= c <= d."""
     a, b, c, d = (np.asarray(v, dtype=float) for v in (a, b, c, d))
     return LRSample(b, c, b - a, d - c)
+
+
+def concat(samples):
+    """Join several samples into one (same class; alpha-cut samples need equal levels)."""
+    samples = list(samples)
+    first = samples[0]
+
+    def _join(attr):
+        vals = [getattr(s, attr) for s in samples]
+        return None if any(v is None for v in vals) else np.concatenate(vals)
+
+    if all(isinstance(s, LRSample) for s in samples):
+        return LRSample(*(np.concatenate([getattr(s, k) for s in samples]) for k in
+                          ("core_lower", "core_upper", "left_spread", "right_spread",
+                           "left_shape", "right_shape")),
+                        origin=_join("origin"), target=_join("target"))
+    alphas = first.alphas if isinstance(first, AlphaCutSample) else np.linspace(0, 1, 101)
+    cuts = [s.alpha_cut(alphas) for s in samples]
+    return AlphaCutSample(alphas, np.concatenate([c[0] for c in cuts]),
+                          np.concatenate([c[1] for c in cuts]),
+                          origin=_join("origin"), target=_join("target"))
+
+
+def save(sample, path):
+    """Save a sample to a compressed ``.npz`` file."""
+    data = {"kind": np.array(type(sample).__name__)}
+    if isinstance(sample, LRSample):
+        for k in ("core_lower", "core_upper", "left_spread", "right_spread",
+                  "left_shape", "right_shape"):
+            data[k] = getattr(sample, k)
+    else:
+        data.update(alphas=sample.alphas, lower=sample.lower, upper=sample.upper)
+        if sample.u is not None:
+            data["u"] = sample.u
+    for k in ("origin", "target"):
+        if getattr(sample, k) is not None:
+            data[k] = getattr(sample, k)
+    np.savez_compressed(path, **data)
+
+
+def load(path):
+    """Load a sample written by :func:`save`."""
+    with np.load(path) as d:
+        extra = {k: d[k] for k in ("origin", "target") if k in d}
+        if str(d["kind"]) == "LRSample":
+            return LRSample(d["core_lower"], d["core_upper"], d["left_spread"],
+                            d["right_spread"], d["left_shape"], d["right_shape"], **extra)
+        return AlphaCutSample(d["alphas"], d["lower"], d["upper"],
+                              u=d["u"] if "u" in d else None, **extra)

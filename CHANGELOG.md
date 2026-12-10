@@ -1,0 +1,26 @@
+# Changelog
+
+## 0.2.0
+* Fuzzy arithmetic, element-wise with broadcasting: `+ - * /`, negation,
+  `apply` (monotone functions), `minimum`, `maximum`; LR form kept when exact.
+* Metrics: Bertoluzza mid/spread distance, L2 metric `rho2`, `hausdorff_sup`,
+  `distance_matrix`.
+* Statistics: fuzzy (Aumann) mean, Frechet variance, cut-wise median;
+  standard / antithetic / resampling epistemic bootstrap, `epistemic_estimate`,
+  `epistemic_test` (KS, Cramer-von Mises, two-sample KS, Mann-Whitney, t),
+  `fit_epistemic` (MLE of any scipy family from fuzzy data).
+* Generators: value-dependent spreads (`proportional`, `conditional`),
+  `from_crisp`, `multivariate` (any joint law or copula), `regression` data,
+  fuzzy parameters given as curved LR numbers.
+* `theory` module: exact coverage probability, mean membership function and
+  endpoint laws of the fuzzy-parameter quantile transform, with a check of
+  the u-independent monotonicity condition.
+* Characteristics: Delgado-Vila-Voxman value and ambiguity, width,
+  `contains`, `describe`, per-row alpha-cuts.
+* I/O: `save`/`load` (.npz), `from_dataframe`, `concat`.
+* docs/theory.md with statements and proofs; GitHub Actions tests on
+  Python 3.9, 3.11 and 3.13.
+
+## 0.1.0
+* LR and alpha-cut samples; generators `epistemic`, `matched`,
+  `fuzzy_parameter`, `piecewise`; checks `is_nested`, `coverage`, `ks_check`.
