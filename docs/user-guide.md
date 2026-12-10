@@ -116,8 +116,8 @@ s2.to_dataframe()                                   # requires pandas
 s4.plot(range(10))                                  # requires matplotlib
 ```
 
-Complete scripts are provided in [`examples/demo.py`](../examples/demo.py),
-[`examples/statistics_demo.py`](../examples/statistics_demo.py) and [`examples/ivfn_demo.py`](../examples/ivfn_demo.py).
+Complete scripts are provided in [`examples/demo.py`](https://github.com/yamenetoo/fuzzysample/blob/main/examples/demo.py),
+[`examples/statistics_demo.py`](https://github.com/yamenetoo/fuzzysample/blob/main/examples/statistics_demo.py) and [`examples/ivfn_demo.py`](https://github.com/yamenetoo/fuzzysample/blob/main/examples/ivfn_demo.py).
 
 ## Epistemic statistical inference
 

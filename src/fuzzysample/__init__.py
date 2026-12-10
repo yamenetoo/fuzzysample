@@ -12,16 +12,27 @@ Metrics and statistics
     fuzzy_absolute_error, alpha_values, distance_matrix);
     statistics (mean, variance, median, epistemic_bootstrap,
     epistemic_estimate, epistemic_test, fit_epistemic).
+Fuzzy regression
+    PossibilisticRegression (Tanaka), FuzzyLeastSquares (Diamond, D'Urso-Gastaldi),
+    FuzzyQuantileRegression.
+Ranking
+    ranking_index, rank, argsort, sort, compare, possibility, preference_matrix
+    (module ``ranking``; methods yager, centroid, cheng, liou_wang,
+    abbasbandy_asady, chen, value).
 Exact theory
     theory (coverage_probability, expected_membership, endpoint_distribution).
 Checks
     is_nested, coverage, ks_check.
 """
-from . import arithmetic, distances, references, ivfn as ivfn_module, statistics, theory  # noqa: F401
+from . import (arithmetic, distances, models, ranking, references, ivfn as ivfn_module,  # noqa: F401
+               statistics, theory)
 from .references import BIBTEX, cite
 from .ivfn import (IVFNSample, from_fuzzy, interval_valued, ivfn, ivfn_distance,
                    ivfn_hausdorff, ivfn_mean, ivfn_signed_distance, ivfn_variance)
 from .arithmetic import apply, maximum, minimum
+from .models import FuzzyLeastSquares, FuzzyQuantileRegression, PossibilisticRegression
+from .ranking import (argsort, compare, possibility, preference_matrix, rank, ranking_index,
+                      sort)
 from .distances import (alpha_values, bertoluzza, distance_matrix, fuzzy_abs,
                         fuzzy_absolute_error, generalized_difference, grzegorzewski,
                         hausdorff_sup, hesamian, hesamian_fuzzy, rho2, signed_distance)
@@ -33,7 +44,7 @@ from .statistics import (epistemic_bootstrap, epistemic_estimate, epistemic_test
                          fit_epistemic, mean, median, variance)
 from .validate import coverage, is_nested, ks_check
 
-__version__ = "0.4.2"
+__version__ = "0.5.0"
 
 __all__ = [
     "epistemic", "matched", "fuzzy_parameter", "piecewise", "from_crisp", "multivariate",
@@ -49,5 +60,7 @@ __all__ = [
     "mean", "variance", "median", "epistemic_bootstrap", "epistemic_estimate",
     "epistemic_test", "fit_epistemic",
     "is_nested", "coverage", "ks_check",
-    "arithmetic", "distances", "statistics", "theory",
+    "PossibilisticRegression", "FuzzyLeastSquares", "FuzzyQuantileRegression",
+    "ranking_index", "rank", "argsort", "sort", "compare", "possibility", "preference_matrix",
+    "arithmetic", "distances", "statistics", "theory", "models", "ranking",
 ]

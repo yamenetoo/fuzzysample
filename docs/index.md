@@ -8,11 +8,13 @@
 |---|---|
 | [User guide](user-guide.md) | Concepts, the generators, specifying spreads and shapes, working with samples, epistemic inference |
 | [Distances](distances.md) | Crisp, signed and fuzzy-valued distances, with guidance on choosing one |
+| [Fuzzy regression](regression.md) | Possibilistic, least-squares and quantile regression with a fuzzy response |
+| [Ranking](ranking.md) | Ranking indices, sorting and possibility degrees |
 | [Interval-valued fuzzy numbers](ivfn.md) | IVFN containers, generation, arithmetic, distances and statistics |
 | [Theory](theory.md) | Statements and proofs of the results the generators rely on |
 | [API reference](api.md) | Signatures and docstrings of every public function and class |
 | [References](references.md) | Bibliography cited throughout the code and documentation, and related software |
-| [Changelog](../CHANGELOG.md) | Release notes |
+| [Changelog](changelog.md) | Release notes |
 
 ## Design principles
 

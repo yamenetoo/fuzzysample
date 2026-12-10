@@ -1,10 +1,10 @@
 # API reference
 
-*Generated from the docstrings of fuzzysample 0.4.2 by `tools/gen_api.py`.*
+*Generated from the docstrings of fuzzysample 0.5.0 by `tools/gen_api.py`.*
 
 Everything listed here is importable from the top-level package, e.g. `fuzzysample.hesamian`, except the arithmetic functions, which are used through the operators `+ - * /` or as `fuzzysample.arithmetic.<name>`.
 
-**Contents:** [Fuzzy number containers](#fuzzy-number-containers) · [Generators](#generators) · [Arithmetic](#arithmetic) · [Distances and operations](#distances-and-operations) · [Statistics](#statistics) · [Interval-valued fuzzy numbers](#interval-valued-fuzzy-numbers) · [Exact theory](#exact-theory) · [Validation](#validation) · [References](#references)
+**Contents:** [Fuzzy number containers](#fuzzy-number-containers) · [Generators](#generators) · [Arithmetic](#arithmetic) · [Distances and operations](#distances-and-operations) · [Statistics](#statistics) · [Interval-valued fuzzy numbers](#interval-valued-fuzzy-numbers) · [Fuzzy regression](#fuzzy-regression) · [Ranking](#ranking) · [Exact theory](#exact-theory) · [Validation](#validation) · [References](#references)
 
 ## Fuzzy number containers
 
@@ -503,7 +503,7 @@ numbers are first resampled with replacement (Efron step), as in the
 ### `epistemic_estimate`
 
 ```python
-function epistemic_estimate(sample, statistic=<function mean at 0x7feb527d4570>, B=500, method='standard', seed=None)
+function epistemic_estimate(sample, statistic=<function mean at 0x7fdd063d4770>, B=500, method='standard', seed=None)
 ```
 
 Point estimate (average over bootstrap crisp samples) and its spread [[GrzegorzewskiRomaniuk2022](references.md#grzegorzewskiromaniuk2022)].
@@ -650,6 +650,157 @@ function ivfn_variance(sample, ddof=1, **kwargs)
 ```
 
 Fréchet variance: average squared ``ivfn_distance`` to the IVFN mean.
+
+## Fuzzy regression
+
+Module `fuzzysample.models`.
+
+### `PossibilisticRegression`
+
+```python
+class PossibilisticRegression(h=0.0, fit_intercept=True)
+```
+
+Tanaka's possibilistic linear regression [[TanakaUejimaAsai1982](references.md#tanakauejimaasai1982)].
+
+Parameters
+----------
+h : float in [0, 1)
+    Degree of fit: the h-level set of every prediction must contain the
+    h-level set of the observed response. Larger h gives wider coefficients.
+fit_intercept : bool
+
+Attributes after fitting: ``center_`` (a), ``spread_`` (c), both of length
+p (+1 with intercept), and ``vagueness_`` = sum_i |x_i|'c, the minimised
+total spread.
+
+| Member | Description |
+|---|---|
+| `fit` |  |
+| `predict` | Predicted fuzzy responses: symmetric triangular (x'a; \|x\|'c). |
+| `summary` | Fitted fuzzy coefficients as text. |
+
+### `FuzzyLeastSquares`
+
+```python
+class FuzzyLeastSquares(spreads='linear', fit_intercept=True)
+```
+
+Fuzzy least squares in Diamond's metric [[Diamond1988](references.md#diamond1988); [DUrsoGastaldi2000](references.md#dursogastaldi2000)].
+
+Parameters
+----------
+spreads : {"linear", "dlr"}
+    ``"linear"``: m = x'b, l = x'g_l, r = x'g_r (closed form, three OLS fits).
+    ``"dlr"``: doubly linear model, l = d_l + e_l m and r = d_r + e_r m
+    with m = x'b, fitted jointly by nonlinear least squares.
+fit_intercept : bool
+
+Predicted spreads that come out negative are set to 0 (with a warning).
+Attributes: ``coef_`` (centre model), ``left_coef_``/``right_coef_``
+(``"linear"``) or ``left_coef_ = (d_l, e_l)``/``right_coef_`` (``"dlr"``),
+and ``rss_``, the residual sum of squared Diamond distances.
+
+| Member | Description |
+|---|---|
+| `fit` |  |
+| `predict` | Predicted triangular fuzzy responses (m; l, r). |
+| `summary` | Fitted centre and spread models as text. |
+
+### `FuzzyQuantileRegression`
+
+```python
+class FuzzyQuantileRegression(tau=0.5, alphas=11, fit_intercept=True)
+```
+
+Alpha-cut-wise linear quantile regression of a fuzzy response [[KoenkerBassett1978](references.md#koenkerbassett1978)].
+
+Parameters
+----------
+tau : float in (0, 1)
+    Quantile level (0.5 gives a fuzzy median regression, robust to outliers).
+alphas : int or array
+    Alpha levels at which the cut ends are modelled (default 11 levels).
+fit_intercept : bool
+
+Attributes: ``lower_coef_`` and ``upper_coef_``, arrays of shape
+(len(alphas), p), one quantile-regression fit per cut end and level.
+
+| Member | Description |
+|---|---|
+| `fit` |  |
+| `predict` | Predicted tau-quantile fuzzy responses as an AlphaCutSample (nested by construction). |
+| `summary` | Coefficients of the cut ends at alpha = 0 and alpha = 1. |
+
+## Ranking
+
+Module `fuzzysample.ranking`.
+
+### `ranking_index`
+
+```python
+function ranking_index(sample, method='yager', **kwargs)
+```
+
+Ranking index of every number in ``sample`` (larger index = larger number).
+
+``method`` is a name in :data:`METHODS` (see the module docstring) or a
+callable ``f(sample) -> array``. Extra keywords: ``lam`` for
+``"liou_wang"``, ``p`` for ``"abbasbandy_asady"``, ``k`` for ``"chen"``.
+[[Yager1981](references.md#yager1981); [Cheng1998](references.md#cheng1998); [LiouWang1992](references.md#liouwang1992); [AbbasbandyAsady2006](references.md#abbasbandyasady2006); [Chen1985](references.md#chen1985)]
+
+### `rank`
+
+```python
+function rank(sample, method='yager', descending=False, **kwargs)
+```
+
+Ranks 1..n of the numbers (ties get the average rank); ``descending`` puts the largest first.
+
+### `argsort`
+
+```python
+function argsort(sample, method='yager', descending=False, **kwargs)
+```
+
+Indices that sort the sample by the chosen ranking index.
+
+### `sort`
+
+```python
+function sort(sample, method='yager', descending=False, **kwargs)
+```
+
+The sample reordered by the chosen ranking index.
+
+### `compare`
+
+```python
+function compare(a, b, method='yager', tol=1e-12, **kwargs)
+```
+
+Element-wise comparison: +1 where A > B, -1 where A < B, 0 for ties.
+
+For ``"chen"`` the reference set x_min, x_max is taken over A and B together.
+
+### `possibility`
+
+```python
+function possibility(a, b, levels=401)
+```
+
+Possibility degree Pos(A >= B) = sup{alpha : A^U_alpha >= B^L_alpha} [[DuboisPrade1983](references.md#duboisprade1983)].
+
+Equals 1 when the core of A is not to the left of the core of B. The
+necessity of strict dominance is ``1 - possibility(b, a)``.
+
+### `preference_matrix`
+
+```python
+function preference_matrix(sample, levels=401)
+```
+
+Matrix P with P[i, j] = Pos(A_i >= A_j) for every pair in the sample [[DuboisPrade1983](references.md#duboisprade1983)].
 
 ## Exact theory
 

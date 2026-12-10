@@ -1,5 +1,24 @@
 # Changelog
 
+## 0.5.0
+
+- **Fuzzy regression** (`fuzzysample.models`), crisp inputs and fuzzy response, with a common
+  `fit` / `predict` / `score` / `summary` interface:
+  - `PossibilisticRegression(h)`: Tanaka's linear-programming model;
+  - `FuzzyLeastSquares("linear" | "dlr")`: least squares in Diamond's metric, with spreads
+    linear in x or doubly linear in the centre (D'Urso & Gastaldi);
+  - `FuzzyQuantileRegression(tau)`: alpha-cut-wise linear quantile regression with monotone
+    rearrangement, so predictions are always nested.
+- **Ranking** (`fuzzysample.ranking`): `ranking_index` with the Yager / signed-distance,
+  centroid, Cheng, Liou-Wang, Abbasbandy-Asady, Chen and value indices; `rank`, `argsort`,
+  `sort`, `compare`; Dubois-Prade `possibility` degree and `preference_matrix`.
+- 10 new references (46 in total).
+- Documentation website (MkDocs Material) at https://yamenetoo.github.io/fuzzysample,
+  deployed by `.github/workflows/docs.yml`; new pages *Fuzzy regression* and *Ranking*.
+- PyPI release workflow (`.github/workflows/publish.yml`, trusted publishing on `v*` tags);
+  README links made absolute so that it renders on PyPI.
+- 9 new tests (74 in total).
+
 ## 0.4.2
 
 Robustness release; no change to results for valid inputs.

@@ -95,6 +95,28 @@ REFERENCES = {
                            "distance measure between two interval-valued fuzzy numbers. "
                            "Computational and Applied Mathematics, 39(1). "
                            "https://doi.org/10.1007/s40314-019-1005-3"),
+    # --- fuzzy regression ------------------------------------------------------
+    "TanakaUejimaAsai1982": ("Tanaka, H., Uejima, S., & Asai, K. (1982). Linear regression analysis with "
+                             "fuzzy model. IEEE Transactions on Systems, Man, and Cybernetics, 12(6), "
+                             "903-907."),
+    "Diamond1988": 'Diamond, P. (1988). Fuzzy least squares. Information Sciences, 46(3), 141-157.',
+    "DUrsoGastaldi2000": ("D'Urso, P., & Gastaldi, T. (2000). A least-squares approach to fuzzy linear "
+                          "regression analysis. Computational Statistics & Data Analysis, 34(4), 427-440."),
+    "KoenkerBassett1978": ("Koenker, R., & Bassett, G. (1978). Regression quantiles. Econometrica, 46(1), "
+                           "33-50."),
+    # --- ranking fuzzy numbers -------------------------------------------------
+    "Yager1981": ("Yager, R. R. (1981). A procedure for ordering fuzzy subsets of the unit interval. "
+                  "Information Sciences, 24(2), 143-161."),
+    "Chen1985": ("Chen, S.-H. (1985). Ranking fuzzy numbers with maximizing set and minimizing set. Fuzzy "
+                 "Sets and Systems, 17(2), 113-129."),
+    "DuboisPrade1983": ("Dubois, D., & Prade, H. (1983). Ranking fuzzy numbers in the setting of "
+                        "possibility theory. Information Sciences, 30(3), 183-224."),
+    "LiouWang1992": ("Liou, T.-S., & Wang, M.-J. J. (1992). Ranking fuzzy numbers with integral value. "
+                     "Fuzzy Sets and Systems, 50(3), 247-255."),
+    "Cheng1998": ("Cheng, C.-H. (1998). A new approach for ranking fuzzy numbers by distance method. Fuzzy "
+                  "Sets and Systems, 95(3), 307-317."),
+    "AbbasbandyAsady2006": ("Abbasbandy, S., & Asady, B. (2006). Ranking of fuzzy numbers by sign distance."
+                            " Information Sciences, 176(16), 2405-2416."),
     # --- software --------------------------------------------------------------
     "Harris2020": ("Harris, C. R., et al. (2020). Array programming with NumPy. Nature, 585, "
                    "357-362."),

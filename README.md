@@ -1,22 +1,25 @@
 <div align="center">
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/logo/logo-dark.svg">
-  <img src="docs/logo/logo-light.svg" alt="fuzzysample" width="520">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/yamenetoo/fuzzysample/main/docs/logo/logo-dark.svg">
+  <img src="https://raw.githubusercontent.com/yamenetoo/fuzzysample/main/docs/logo/logo-light.svg" alt="fuzzysample" width="520">
 </picture>
 
 **Random fuzzy numbers from a given probability distribution: simulation, arithmetic and inference in Python**
 
 [![Tests](https://github.com/yamenetoo/fuzzysample/actions/workflows/tests.yml/badge.svg)](https://github.com/yamenetoo/fuzzysample/actions/workflows/tests.yml)
-[![Python](https://img.shields.io/badge/python-3.10%20%7C%203.12%20%7C%203.13-blue.svg)](pyproject.toml)
-[![Version](https://img.shields.io/badge/version-0.4.2-orange.svg)](CHANGELOG.md)
-[![License: MIT](https://img.shields.io/badge/license-MIT-green.svg)](LICENSE)
+[![Python](https://img.shields.io/badge/python-3.10%20%7C%203.12%20%7C%203.13-blue.svg)](https://github.com/yamenetoo/fuzzysample/blob/main/pyproject.toml)
+[![PyPI](https://img.shields.io/pypi/v/fuzzysample.svg)](https://pypi.org/project/fuzzysample/)
+[![Docs](https://img.shields.io/badge/docs-online-2EC4B6.svg)](https://yamenetoo.github.io/fuzzysample)
+[![Version](https://img.shields.io/badge/version-0.5.0-orange.svg)](https://github.com/yamenetoo/fuzzysample/blob/main/CHANGELOG.md)
+[![License: MIT](https://img.shields.io/badge/license-MIT-green.svg)](https://github.com/yamenetoo/fuzzysample/blob/main/LICENSE)
 
-[Documentation](docs/index.md) ·
-[User guide](docs/user-guide.md) ·
-[API reference](docs/api.md) ·
-[Theory](docs/theory.md) ·
-[Changelog](CHANGELOG.md)
+[Documentation](https://yamenetoo.github.io/fuzzysample) ·
+[User guide](https://yamenetoo.github.io/fuzzysample/user-guide/) ·
+[Regression](https://yamenetoo.github.io/fuzzysample/regression/) ·
+[Ranking](https://yamenetoo.github.io/fuzzysample/ranking/) ·
+[API reference](https://yamenetoo.github.io/fuzzysample/api/) ·
+[Changelog](https://github.com/yamenetoo/fuzzysample/blob/main/CHANGELOG.md)
 
 </div>
 
@@ -28,27 +31,29 @@ distribution *F* in an exact, stated and testable way, and provides the operatio
 analyse them: fuzzy arithmetic, metrics, and statistical inference for imprecise data.
 
 <p align="center">
-  <img src="examples/demo.png" alt="Fuzzy samples generated from a gamma distribution" width="80%">
+  <img src="https://raw.githubusercontent.com/yamenetoo/fuzzysample/main/examples/demo.png" alt="Fuzzy samples generated from a gamma distribution" width="80%">
 </p>
 
 ## Features
 
-- **Exact data-generating mechanisms.** Four generators link fuzzy data to *F*: the crisp value behind each imprecise observation follows *F* (epistemic); a chosen characteristic such as the centroid follows *F* exactly (matched); *F* has fuzzy parameters propagated by the extension principle; or the shapes are random piecewise-linear. Each guarantee is proved in the [theory note](docs/theory.md) and covered by a test.
+- **Exact data-generating mechanisms.** Four generators link fuzzy data to *F*: the crisp value behind each imprecise observation follows *F* (epistemic); a chosen characteristic such as the centroid follows *F* exactly (matched); *F* has fuzzy parameters propagated by the extension principle; or the shapes are random piecewise-linear. Each guarantee is proved in the [theory note](https://yamenetoo.github.io/fuzzysample/theory/) and covered by a test.
 - **Any distribution.** Every continuous `scipy.stats` family, joint distributions and copulas, value-dependent imprecision, and fuzzy regression designs.
-- **Fuzzy and interval-valued fuzzy numbers.** LR numbers with closed-form characteristics, piecewise-linear numbers, and [interval-valued fuzzy numbers](docs/ivfn.md), with element-wise arithmetic.
-- **Distances.** Bertoluzza, L₂, Hausdorff, Grzegorzewski D<sub>p,q</sub>, the Yao–Wu signed distance, and the crisp and fuzzy-valued distances of Hesamian and Hesamian & Akbari ([overview](docs/distances.md)).
+- **Fuzzy and interval-valued fuzzy numbers.** LR numbers with closed-form characteristics, piecewise-linear numbers, and [interval-valued fuzzy numbers](https://yamenetoo.github.io/fuzzysample/ivfn/), with element-wise arithmetic.
+- **Distances.** Bertoluzza, L₂, Hausdorff, Grzegorzewski D<sub>p,q</sub>, the Yao–Wu signed distance, and the crisp and fuzzy-valued distances of Hesamian and Hesamian & Akbari ([overview](https://yamenetoo.github.io/fuzzysample/distances/)).
+- **Fuzzy regression.** Tanaka's possibilistic model, least squares in Diamond's metric (linear and doubly linear spreads), and alpha-cut quantile regression, with one `fit`/`predict`/`score` interface ([guide](https://yamenetoo.github.io/fuzzysample/regression/)).
+- **Ranking.** Yager, centroid, Cheng, Liou–Wang, Abbasbandy–Asady and Chen indices, sorting, and Dubois–Prade possibility degrees ([guide](https://yamenetoo.github.io/fuzzysample/ranking/)).
 - **Inference.** Aumann mean, Fréchet variance, median, and the epistemic bootstrap with estimation, goodness-of-fit and two-sample tests, and maximum-likelihood fitting.
 - **Fast and traceable.** Samples are NumPy arrays (10⁶ fuzzy numbers in about 0.3 s), and every method cites its source in its docstring.
 
 ## Installation
 
 ```bash
-pip install git+https://github.com/yamenetoo/fuzzysample
+pip install fuzzysample                                    # from PyPI
+pip install "fuzzysample[all]"                             # with matplotlib and pandas extras
+pip install git+https://github.com/yamenetoo/fuzzysample   # development version
 ```
 
-Requires Python ≥ 3.10, NumPy ≥ 1.22 and SciPy ≥ 1.8. The optional extras `plot`
-(matplotlib), `pandas` and `all` enable plotting and DataFrame conversion, for example
-`pip install "fuzzysample[all] @ git+https://github.com/yamenetoo/fuzzysample"`.
+Requires Python ≥ 3.10, NumPy ≥ 1.22 and SciPy ≥ 1.8.
 
 ## Example
 
@@ -73,7 +78,7 @@ fs.epistemic_test(Y, F, B=200, seed=3)["pvalue_range"]          # (0.104, 0.546)
 fs.hesamian(X[:3], Y[:3])                   # distances between fuzzy observations
 ```
 
-The [user guide](docs/user-guide.md) covers each generator, arithmetic, distances,
+The [user guide](https://yamenetoo.github.io/fuzzysample/user-guide/) covers each generator, arithmetic, distances,
 interval-valued data and inference in detail.
 
 ## Related software
@@ -83,13 +88,13 @@ simulation and the epistemic bootstrap, and `FuzzyNumbers`, `genfrn` and `Sim.PL
 fuzzy-number arithmetic and random triangular, trapezoidal and piecewise-linear numbers. Python
 libraries such as `scikit-fuzzy` and `simpful` focus on fuzzy logic and control. `fuzzysample`
 adds distribution-based simulation with exact guarantees, together with the statistical
-methods above, to the Python ecosystem. See [References](docs/references.md#related-software)
+methods above, to the Python ecosystem. See [References](https://yamenetoo.github.io/fuzzysample/references/#related-software)
 for a detailed comparison.
 
 ## Citation
 
 If you use `fuzzysample` in published work, please cite the package and the original works
-behind the methods you use (listed in [docs/references.md](docs/references.md) and returned by
+behind the methods you use (listed in [docs/references.md](https://yamenetoo.github.io/fuzzysample/references/) and returned by
 `fuzzysample.cite(key)`). GitHub's *Cite this repository* button provides the entry below in
 several formats.
 
@@ -98,20 +103,20 @@ several formats.
   author  = {AL-Mohamad, M. Yamen},
   title   = {fuzzysample: Random fuzzy numbers from a given probability distribution},
   year    = {2026},
-  version = {0.4.2},
+  version = {0.5.0},
   url     = {https://github.com/yamenetoo/fuzzysample}
 }
 ```
 
 ## Contributing
 
-Bug reports and pull requests are welcome; see [CONTRIBUTING.md](CONTRIBUTING.md). Please
+Bug reports and pull requests are welcome; see [CONTRIBUTING.md](https://github.com/yamenetoo/fuzzysample/blob/main/CONTRIBUTING.md). Please
 open an [issue](https://github.com/yamenetoo/fuzzysample/issues) to discuss larger changes
 first.
 
 ## License
 
-`fuzzysample` is released under the [MIT License](LICENSE).
+`fuzzysample` is released under the [MIT License](https://github.com/yamenetoo/fuzzysample/blob/main/LICENSE).
 
 Developed by M. Yamen AL-Mohamad, Department of Statistics, University of Tabriz
 ([ORCID 0009-0009-1665-7203](https://orcid.org/0009-0009-1665-7203)).

@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "fuzzysample"
-version = "0.4.2"
+version = "0.5.0"
 description = "Random samples of fuzzy numbers from a given probability distribution"
 readme = "README.md"
 requires-python = ">=3.10"
@@ -22,7 +22,7 @@ classifiers = [
 
 [project.urls]
 Homepage = "https://github.com/yamenetoo/fuzzysample"
-Documentation = "https://github.com/yamenetoo/fuzzysample/tree/main/docs"
+Documentation = "https://yamenetoo.github.io/fuzzysample"
 Issues = "https://github.com/yamenetoo/fuzzysample/issues"
 Changelog = "https://github.com/yamenetoo/fuzzysample/blob/main/CHANGELOG.md"
 

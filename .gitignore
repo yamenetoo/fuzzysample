@@ -7,3 +7,6 @@ dist/
 .venv/
 *.npz
 .coverage
+docs/changelog.md
+site/
+dist/
