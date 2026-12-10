@@ -17,7 +17,9 @@ Exact theory
 Checks
     is_nested, coverage, ks_check.
 """
-from . import arithmetic, distances, statistics, theory
+from . import arithmetic, distances, ivfn as ivfn_module, statistics, theory
+from .ivfn import (IVFNSample, from_fuzzy, interval_valued, ivfn, ivfn_distance,
+                   ivfn_hausdorff, ivfn_mean, ivfn_signed_distance, ivfn_variance)
 from .arithmetic import apply, maximum, minimum
 from .distances import (alpha_values, bertoluzza, distance_matrix, fuzzy_abs,
                         fuzzy_absolute_error, generalized_difference, grzegorzewski,
@@ -30,13 +32,15 @@ from .statistics import (epistemic_bootstrap, epistemic_estimate, epistemic_test
                          fit_epistemic, mean, median, variance)
 from .validate import coverage, is_nested, ks_check
 
-__version__ = "0.3.0"
+__version__ = "0.4.0"
 
 __all__ = [
     "epistemic", "matched", "fuzzy_parameter", "piecewise", "from_crisp", "multivariate",
     "regression", "Conditional", "proportional", "conditional",
     "FuzzySample", "LRSample", "AlphaCutSample", "triangular", "trapezoidal",
     "concat", "save", "load", "apply", "minimum", "maximum",
+    "IVFNSample", "ivfn", "from_fuzzy", "interval_valued", "ivfn_distance",
+    "ivfn_hausdorff", "ivfn_signed_distance", "ivfn_mean", "ivfn_variance",
     "bertoluzza", "rho2", "hausdorff_sup", "distance_matrix", "grzegorzewski",
     "signed_distance", "alpha_values", "hesamian", "hesamian_fuzzy",
     "generalized_difference", "fuzzy_abs", "fuzzy_absolute_error",

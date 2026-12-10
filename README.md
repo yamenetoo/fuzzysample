@@ -7,7 +7,7 @@
 [![Tests](https://github.com/yamenetoo/fuzzysample/actions/workflows/tests.yml/badge.svg)](https://github.com/yamenetoo/fuzzysample/actions/workflows/tests.yml)
 [![Python](https://img.shields.io/badge/python-3.10%20%7C%203.12%20%7C%203.13-blue.svg)](https://github.com/yamenetoo/fuzzysample)
 [![License: MIT](https://img.shields.io/badge/license-MIT-green.svg)](LICENSE)
-[![Version](https://img.shields.io/badge/version-0.3.0-orange.svg)](CHANGELOG.md)
+[![Version](https://img.shields.io/badge/version-0.4.0-orange.svg)](CHANGELOG.md)
 
 </div>
 
@@ -43,13 +43,14 @@ truth. Every theoretical guarantee stated in the documentation is backed by a nu
 2. [Quick start](#quick-start)
 3. [Data-generating mechanisms](#data-generating-mechanisms)
 4. [Working with fuzzy samples](#working-with-fuzzy-samples)
-5. [API reference](#api-reference)
-6. [Theoretical background](#theoretical-background)
-7. [Related software](#related-software)
-8. [Testing](#testing)
-9. [Citation](#citation)
-10. [Contributing](#contributing)
-11. [License](#license)
+5. [Interval-valued fuzzy numbers](#interval-valued-fuzzy-numbers)
+6. [API reference](#api-reference)
+7. [Theoretical background](#theoretical-background)
+8. [Related software](#related-software)
+9. [Testing](#testing)
+10. [Citation](#citation)
+11. [Contributing](#contributing)
+12. [License](#license)
 
 ## Installation
 
@@ -169,8 +170,54 @@ s2.to_dataframe()                                   # requires pandas
 s4.plot(range(10))                                  # requires matplotlib
 ```
 
-Complete scripts are provided in [`examples/demo.py`](examples/demo.py) and
-[`examples/statistics_demo.py`](examples/statistics_demo.py).
+Complete scripts are provided in [`examples/demo.py`](examples/demo.py),
+[`examples/statistics_demo.py`](examples/statistics_demo.py) and [`examples/ivfn_demo.py`](examples/ivfn_demo.py).
+
+## Interval-valued fuzzy numbers
+
+An interval-valued fuzzy number (IVFN) Ã = [Ã⁻, Ã⁺] assigns to every x an interval of
+membership degrees [μ⁻(x), μ⁺(x)]. In `fuzzysample` the upper function μ⁺ is a normal fuzzy
+number, and the lower function is μ⁻ = h·μ₀ with μ₀ normal and height 0 < h ≤ 1, subject to
+μ⁻ ≤ μ⁺. The region between the two functions is the *footprint of uncertainty* (FOU).
+`IVFNSample` stores a sample of IVFNs; any `LRSample` or `AlphaCutSample` can serve as either
+function.
+
+```python
+from scipy import stats
+import fuzzysample as fs
+
+F = stats.gamma(3, scale=2)
+
+# Random IVFNs: upper functions with centroids ~ F, lower functions shrunk towards the core
+s = fs.interval_valued(F, 1000, method="matched", spread=stats.expon(scale=0.6),
+                       shrink=stats.uniform(0.3, 0.5), height=0.8, seed=1)
+
+x = fs.ivfn(upper=(1, 3, 6), lower=(2, 3, 4), height=0.7)   # a single IVFN
+y = fs.from_fuzzy(fs.piecewise(F, 100, seed=2), shrink=0.5)  # IVFNs from ordinary fuzzy numbers
+
+s.centroid, s.fou_area, s.membership([2.5, 3.0])             # characteristics
+r = (s + x) * 2                                              # arithmetic (heights: min rule)
+fs.ivfn_distance(s, x, metric="bertoluzza", weight=0.5)      # IVFN metric from any fuzzy metric
+fs.ivfn_hausdorff(s, x), fs.ivfn_signed_distance(s, x)
+fs.ivfn_mean(s), fs.ivfn_variance(s)                         # Aumann mean, Fréchet variance
+s.plot(range(5))                                             # FOU plot
+```
+
+| Function | Description |
+|----------|-------------|
+| `IVFNSample(upper, lower, height)` | Sample of IVFNs; validates μ⁻ ≤ μ⁺ |
+| `ivfn(upper, lower, height)` | One triangular or trapezoidal IVFN |
+| `from_fuzzy(sample, shrink, height)` | IVFNs whose lower functions are the given numbers shrunk towards their cores |
+| `interval_valued(dist, n, method, ...)` | Random IVFNs; the guarantee of `method` (`epistemic`, `matched`, `piecewise`) applies to the upper functions |
+| `centroid`, `centroid_lower`, `centroid_upper`, `fou_area`, `expected_interval`, `signed_value`, `membership`, `alpha_cut_lower`, `alpha_cut_upper` | Characteristics |
+| `+`, `-`, `*`, `/`, `apply` | Extension-principle arithmetic on the lower and upper functions |
+| `ivfn_distance(a, b, metric, weight, p)` | [w·d(Ã⁺, B̃⁺)^p + (1 − w)·d(Ã⁻, B̃⁻)^p]^{1/p} + (1 − w)·\|h_A − h_B\| for any fuzzy metric d |
+| `ivfn_hausdorff`, `ivfn_signed_distance` | Max-type Hausdorff distance; mean of the Yao–Wu signed distances of the two functions |
+| `ivfn_mean`, `ivfn_variance` | Cut-wise mean and Fréchet variance |
+
+<p align="center">
+  <img src="examples/ivfn_demo.png" alt="Simulated interval-valued fuzzy numbers" width="85%">
+</p>
 
 ## API reference
 
@@ -183,6 +230,7 @@ Complete scripts are provided in [`examples/demo.py`](examples/demo.py) and
 | Distances         | `bertoluzza`, `rho2`, `hausdorff_sup`, `grzegorzewski`, `signed_distance`, `hesamian`, `hesamian_fuzzy`, `fuzzy_absolute_error`, `distance_matrix` (see [Distances](#distances-between-fuzzy-numbers)) |
 | Operations        | `alpha_values`, `generalized_difference`, `fuzzy_abs` |
 | Statistics        | `mean`, `variance`, `median`, `epistemic_bootstrap`, `epistemic_estimate`, `epistemic_test`, `fit_epistemic` |
+| Interval-valued   | `IVFNSample`, `ivfn`, `from_fuzzy`, `interval_valued`, `ivfn_distance`, `ivfn_hausdorff`, `ivfn_signed_distance`, `ivfn_mean`, `ivfn_variance` |
 | Theory            | `theory.extreme_parameters`, `theory.coverage_probability`, `theory.expected_membership`, `theory.endpoint_distribution` |
 | Validation & I/O  | `ks_check`, `coverage`, `is_nested`, `save`, `load`, `to_dataframe`, `from_dataframe` |
 
@@ -266,7 +314,7 @@ pip install -e ".[test]"
 pytest
 ```
 
-The test suite (49 tests) runs on Python 3.10, 3.12 and 3.13 through continuous
+The test suite (56 tests) runs on Python 3.10, 3.12 and 3.13 through continuous
 integration. Each theorem in [`docs/theory.md`](docs/theory.md) has a corresponding
 numerical test.
 
@@ -275,7 +323,7 @@ numerical test.
 If you use `fuzzysample` in academic work, please cite it as follows:
 
 > AL-Mohamad, M. Y. (2026). *fuzzysample: Simulation and inference for random fuzzy
-> numbers from a given probability distribution* (Version 0.3.0) [Computer software].
+> numbers from a given probability distribution* (Version 0.4.0) [Computer software].
 > https://github.com/yamenetoo/fuzzysample
 
 ```bibtex
@@ -284,7 +332,7 @@ If you use `fuzzysample` in academic work, please cite it as follows:
   title   = {fuzzysample: Simulation and inference for random fuzzy numbers
              from a given probability distribution},
   year    = {2026},
-  version = {0.3.0},
+  version = {0.4.0},
   url     = {https://github.com/yamenetoo/fuzzysample}
 }
 ```

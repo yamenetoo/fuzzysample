@@ -164,3 +164,30 @@ replicates measures how much the conclusion depends on the imprecision.
 * Trutschnig W., González-Rodríguez G., Colubi A., Gil M. Á. (2009). A new
   family of metrics for compact, convex (fuzzy) sets based on a generalized
   concept of mid and spread. *Information Sciences* 179, 3964–3972.
+
+
+## Interval-valued fuzzy numbers
+
+An IVFN is a pair (Ã⁻, Ã⁺) with μ⁻ = h·μ₀ ≤ μ⁺, μ₀ and μ⁺ normal fuzzy numbers and
+0 < h ≤ 1. Equivalently, for every α ≤ h the α-cut of Ã⁻ (the α/h-cut of μ₀) is contained
+in the α-cut of Ã⁺.
+
+**Proposition 6 (shrinking).** Let Ã⁺ have α-cuts [L_α, U_α] and core [c_L, c_U], and let
+λ ∈ (0, 1]. Define μ₀ by the cuts [c_L − λ(c_L − L_s), c_U + λ(U_s − c_U)], s ∈ [0, 1]. Then
+(h·μ₀, μ⁺) is an IVFN for every h ∈ (0, 1].
+
+*Proof.* At level α ≤ h the lower cut is the s = α/h ≥ α cut of μ₀. Since L is
+non-decreasing, c_L − λ(c_L − L_{α/h}) ≥ L_{α/h} ≥ L_α, and symmetrically on the right. ∎
+
+Hence `interval_valued` inherits the exact distributional guarantee of the generator that
+produces the upper functions (Propositions 1–3), and every sample it returns is a valid IVFN.
+
+**Arithmetic.** For a monotone binary operation ∗ applied by the extension principle to each
+function, the lower function of Ã ∗ B̃ has height min(h_A, h_B), and its α-cuts
+(α ≤ min(h_A, h_B)) are the images of the α-cuts of Ã⁻ and B̃⁻. Since α-cut inclusion is preserved
+by interval arithmetic, the result is again an IVFN.
+
+**Metric.** If d is a metric on fuzzy numbers, then
+D = [w d(Ã⁺, B̃⁺)^p + (1 − w) d(Ã⁻, B̃⁻)^p]^{1/p} + (1 − w)|h_A − h_B| is a pseudo-metric on IVFNs
+(Minkowski's inequality), and a metric when 0 < w < 1. In this formula the lower functions
+are compared at the common height.

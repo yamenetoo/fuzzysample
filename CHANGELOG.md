@@ -1,5 +1,16 @@
 # Changelog
 
+## 0.4.0
+
+- Interval-valued fuzzy numbers: `IVFNSample` (lower function of height h <= 1 inside a
+  normal upper function), constructors `ivfn`, `from_fuzzy`, random generator
+  `interval_valued`.
+- Characteristics (centroids, FOU area, expected interval, signed value, membership),
+  arithmetic (+, -, *, /, monotone maps; height of a result = min of the heights) and FOU plots.
+- `ivfn_distance` (any fuzzy metric, weighted L_p combination), `ivfn_hausdorff`,
+  `ivfn_signed_distance`, `ivfn_mean`, `ivfn_variance`.
+- 7 new tests (56 in total); example `examples/ivfn_demo.py`.
+
 ## 0.3.0
 
 - Distances between fuzzy numbers: `grzegorzewski` (L_p family D_{p,q}), `signed_distance`
