@@ -1,0 +1,16 @@
+numpy>=1.22
+scipy>=1.8
+
+[all]
+matplotlib
+pandas
+
+[pandas]
+pandas
+
+[plot]
+matplotlib
+
+[test]
+pytest
+pandas

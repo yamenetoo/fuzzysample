@@ -7,7 +7,7 @@
 [![Tests](https://github.com/yamenetoo/fuzzysample/actions/workflows/tests.yml/badge.svg)](https://github.com/yamenetoo/fuzzysample/actions/workflows/tests.yml)
 [![Python](https://img.shields.io/badge/python-3.10%20%7C%203.12%20%7C%203.13-blue.svg)](https://github.com/yamenetoo/fuzzysample)
 [![License: MIT](https://img.shields.io/badge/license-MIT-green.svg)](LICENSE)
-[![Version](https://img.shields.io/badge/version-0.2.0-orange.svg)](CHANGELOG.md)
+[![Version](https://img.shields.io/badge/version-0.3.0-orange.svg)](CHANGELOG.md)
 
 </div>
 
@@ -153,6 +153,8 @@ s1.apply(np.log)                                    # monotone maps through alph
 
 # Metrics and descriptive statistics
 fs.bertoluzza(s1, s2, theta=1/3)                    # pairwise Bertoluzza distance
+fs.hesamian(s1, s2)                                 # Hesamian (2021) integral distance
+fs.fuzzy_absolute_error(s1, s2)                     # fuzzy-valued distance |A (-)_G B|
 fs.mean(s1), fs.variance(s1), fs.median(s1)
 
 # Epistemic inference
@@ -178,10 +180,38 @@ Complete scripts are provided in [`examples/demo.py`](examples/demo.py) and
 | Generators        | `epistemic`, `matched`, `fuzzy_parameter`, `piecewise`, `from_crisp`, `multivariate`, `regression`, `proportional`, `conditional` |
 | Characteristics   | `centroid`, `expected_value`, `value`, `ambiguity`, `area`, `width`, `core`, `support`, `membership`, `contains`, `describe` |
 | Arithmetic        | `+`, `-`, `*`, `/`, `apply`, `minimum`, `maximum` |
-| Metrics           | `bertoluzza`, `rho2`, `hausdorff_sup`, `distance_matrix` |
+| Distances         | `bertoluzza`, `rho2`, `hausdorff_sup`, `grzegorzewski`, `signed_distance`, `hesamian`, `hesamian_fuzzy`, `fuzzy_absolute_error`, `distance_matrix` (see [Distances](#distances-between-fuzzy-numbers)) |
+| Operations        | `alpha_values`, `generalized_difference`, `fuzzy_abs` |
 | Statistics        | `mean`, `variance`, `median`, `epistemic_bootstrap`, `epistemic_estimate`, `epistemic_test`, `fit_epistemic` |
 | Theory            | `theory.extreme_parameters`, `theory.coverage_probability`, `theory.expected_membership`, `theory.endpoint_distribution` |
 | Validation & I/O  | `ks_check`, `coverage`, `is_nested`, `save`, `load`, `to_dataframe`, `from_dataframe` |
+
+## Distances between fuzzy numbers
+
+All distances are computed element-wise (A_i against B_i) and vectorised over the sample.
+Crisp distances return an array; fuzzy distances return an `AlphaCutSample`.
+
+| Function | Type | Definition | Reference |
+|----------|------|------------|-----------|
+| `bertoluzza(a, b, theta)` | crisp metric | [∫ (Δmid² + θ Δspr²) dα]^½ | Bertoluzza et al. (1995); Trutschnig et al. (2009) |
+| `rho2(a, b)` | crisp metric | `bertoluzza` with θ = 1 | Diamond & Kloeden (1990) |
+| `hausdorff_sup(a, b)` | crisp metric | sup_α max(\|ΔA^L_α\|, \|ΔA^U_α\|) | Puri & Ralescu (1986) |
+| `grzegorzewski(a, b, p, q)` | crisp metric | [(1−q)∫\|ΔA^L\|^p + q∫\|ΔA^U\|^p]^{1/p}, p ∈ [1, ∞] | Grzegorzewski (2004) |
+| `signed_distance(a, b)` | signed, ranking | ½∫ (A^L + A^U − B^L − B^U) dα | Yao & Wu (2000) |
+| `hesamian(a, b)` | crisp metric | ∫₀¹ ∫ \|A_β − B_β\| f_α(β) dβ dα on α-values | Hesamian (2021) |
+| `hesamian_fuzzy(a, b)` | fuzzy distance | fuzzy version of the above; core = `hesamian` | Hesamian (2021) |
+| `fuzzy_absolute_error(a, b)` | fuzzy distance | \|A ⊖_G B\| | Hesamian & Akbari (2018) |
+
+Here A_β denotes the *α-values* of A (`alpha_values`): A_β = A^L_{2β} for β ≤ ½ and
+A^U_{2(1−β)} for β ≥ ½. The generalised difference `generalized_difference(a, b)` has
+α-cuts [min f, max f] over β ∈ [α/2, 1 − α/2], where f(β) = A_β − B_β. Unlike the Hukuhara
+and generalised Hukuhara differences, it exists for every pair of fuzzy numbers.
+
+> **Note.** For Example 2 of Hesamian (2021), A = (7; 1.3, 0.7)_T and B = (3; 0.4, 0.2)_T, the
+> paper reports d_a = 3.898. Evaluating the paper's own definition (Theorem 1), both in
+> closed form and by direct double integration, gives 3.9667, which is the value this package
+> returns. The formulas for the generalised difference and the absolute value follow later
+> papers that restate Hesamian & Akbari (2018); the original article was not available to us.
 
 ## Theoretical background
 
@@ -236,7 +266,7 @@ pip install -e ".[test]"
 pytest
 ```
 
-The test suite (41 tests) runs on Python 3.10, 3.12 and 3.13 through continuous
+The test suite (49 tests) runs on Python 3.10, 3.12 and 3.13 through continuous
 integration. Each theorem in [`docs/theory.md`](docs/theory.md) has a corresponding
 numerical test.
 
@@ -245,7 +275,7 @@ numerical test.
 If you use `fuzzysample` in academic work, please cite it as follows:
 
 > AL-Mohamad, M. Y. (2026). *fuzzysample: Simulation and inference for random fuzzy
-> numbers from a given probability distribution* (Version 0.2.0) [Computer software].
+> numbers from a given probability distribution* (Version 0.3.0) [Computer software].
 > https://github.com/yamenetoo/fuzzysample
 
 ```bibtex
@@ -254,10 +284,19 @@ If you use `fuzzysample` in academic work, please cite it as follows:
   title   = {fuzzysample: Simulation and inference for random fuzzy numbers
              from a given probability distribution},
   year    = {2026},
-  version = {0.2.0},
+  version = {0.3.0},
   url     = {https://github.com/yamenetoo/fuzzysample}
 }
 ```
+
+## References for the distances
+
+- Bertoluzza, C., Corral, N., & Salas, A. (1995). On a new class of distances between fuzzy numbers. *Mathware & Soft Computing*, 2, 71–84.
+- Grzegorzewski, P. (2004). Distances between intuitionistic fuzzy sets and/or interval-valued fuzzy sets based on the Hausdorff metric. *Fuzzy Sets and Systems*, 148, 319–328.
+- Hesamian, G. (2021). A fuzzy distance measure for fuzzy numbers. *Control and Optimization in Applied Mathematics*, 5(1), 29–44.
+- Hesamian, G., & Akbari, M. G. (2018). Fuzzy absolute error distance measure based on a generalised difference operation. *International Journal of Systems Science*, 49(11), 2454–2462. https://doi.org/10.1080/00207721.2018.1505002
+- Trutschnig, W., González-Rodríguez, G., Colubi, A., & Gil, M. Á. (2009). A new family of metrics for compact, convex (fuzzy) sets based on a generalized concept of mid and spread. *Information Sciences*, 179, 3964–3972.
+- Yao, J.-S., & Wu, K. (2000). Ranking fuzzy numbers based on decomposition principle and signed distance. *Fuzzy Sets and Systems*, 116, 275–288.
 
 ## Contributing
 
