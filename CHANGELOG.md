@@ -1,5 +1,23 @@
 # Changelog
 
+## 0.4.2
+
+Robustness release; no change to results for valid inputs.
+
+- Clear errors instead of silent NaN or raw numpy messages:
+  - `variance` / `ivfn_variance` with n <= ddof;
+  - negative or non-integer `n` in the generators;
+  - NaN or infinite parameters, spreads or crisp data (`_draw`, `from_crisp`, `LRSample`,
+    `AlphaCutSample`);
+  - `apply` with a function that is not finite on the support (e.g. `log` of a number
+    whose support contains values <= 0);
+  - `triangular` / `trapezoidal` with unordered vertices (`a <= b <= c [<= d]`);
+  - distances between samples of different lengths (one side of length 1 still broadcasts).
+- `save` / `load` support `IVFNSample`.
+- `interval_valued(shrink=None)` now means Uniform(0.3, 0.9) (same default, no call in the signature).
+- Code passes `ruff` (E, F, W, B); lint step added to CI.
+- 8 new tests (65 in total).
+
 ## 0.4.1
 
 - Documentation restructured: concise README and a `docs/` site (user guide, distances,

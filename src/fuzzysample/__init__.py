@@ -17,7 +17,7 @@ Exact theory
 Checks
     is_nested, coverage, ks_check.
 """
-from . import arithmetic, distances, references, ivfn as ivfn_module, statistics, theory
+from . import arithmetic, distances, references, ivfn as ivfn_module, statistics, theory  # noqa: F401
 from .references import BIBTEX, cite
 from .ivfn import (IVFNSample, from_fuzzy, interval_valued, ivfn, ivfn_distance,
                    ivfn_hausdorff, ivfn_mean, ivfn_signed_distance, ivfn_variance)
@@ -33,7 +33,7 @@ from .statistics import (epistemic_bootstrap, epistemic_estimate, epistemic_test
                          fit_epistemic, mean, median, variance)
 from .validate import coverage, is_nested, ks_check
 
-__version__ = "0.4.1"
+__version__ = "0.4.2"
 
 __all__ = [
     "epistemic", "matched", "fuzzy_parameter", "piecewise", "from_crisp", "multivariate",

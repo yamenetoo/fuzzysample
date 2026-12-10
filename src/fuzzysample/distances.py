@@ -50,7 +50,15 @@ from scipy.integrate import trapezoid
 from .arithmetic import _cuts, _levels, _result
 
 
+def _check_lengths(a, b):
+    na = a.n if hasattr(a, "n") else np.size(a)
+    nb = b.n if hasattr(b, "n") else np.size(b)
+    if na != nb and 1 not in (na, nb):
+        raise ValueError(f"samples have lengths {na} and {nb}; they must be equal or one must be 1")
+
+
 def _grid(a, b, levels):
+    _check_lengths(a, b)
     al = _levels(a, b, levels=levels)
     (la, ua), (lb, ub) = _cuts(a, al), _cuts(b, al)
     return al, la, ua, lb, ub
@@ -134,6 +142,7 @@ def hesamian(a, b, nodes=64):
     with w(beta) = -4 beta - 2 log(1 - 2 beta) for beta < 1/2 (symmetric above);
     the log singularity is removed by beta = (1 - u^2)/2 and Gauss-Legendre.
     """
+    _check_lengths(a, b)
     u, wu = _gl(nodes)
     s = u**2                                   # s = 1 - 2 beta  (left half)
     weight = (-2 * (1 - s) - 4 * np.log(u)) * u * wu   # w ds/2 with ds = 2u du
@@ -166,6 +175,7 @@ def hesamian_fuzzy(a, b, levels=101, grid=1601):
     crisp distance d_a and it reduces to |a - b| for crisp a, b. Nesting is
     enforced by running minima/maxima when g is not monotone.
     """
+    _check_lengths(a, b)
     betas = np.linspace(0.0, 1.0, grid)
     _, va = alpha_values(a, betas)
     _, vb = alpha_values(b, betas)
@@ -198,6 +208,7 @@ def generalized_difference(a, b, levels=101, grid=1601):
     above. Unlike the (generalised) Hukuhara difference it always exists;
     A (-)_G A = 0, and A (-)_G B = A - b for crisp b.
     """
+    _check_lengths(a, b)
     if grid % 2 == 0:
         grid += 1
     betas = np.linspace(0.0, 1.0, grid)

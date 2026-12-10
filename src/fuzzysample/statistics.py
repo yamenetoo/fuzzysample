@@ -60,6 +60,8 @@ def mean(sample):
 
 def variance(sample, theta=1.0 / 3.0, ddof=1):
     """Frechet variance: average squared Bertoluzza distance to the fuzzy mean [Frechet1948; Korner1997]."""
+    if sample.n <= ddof:
+        raise ValueError(f"variance needs more than ddof={ddof} numbers, got n={sample.n}")
     d = bertoluzza(sample, mean(sample), theta=theta)
     return float(np.sum(d**2) / (sample.n - ddof))
 
@@ -128,7 +130,7 @@ def epistemic_test(sample, dist=None, other=None, B=200, test="ks", seed=None):
         ys = epistemic_bootstrap(other, B=B, seed=rng)
         tests = {"ks": stats.ks_2samp, "mannwhitney": stats.mannwhitneyu,
                  "ttest": stats.ttest_ind}
-        pv = np.array([tests[test](x, y).pvalue for x, y in zip(xs, ys)])
+        pv = np.array([tests[test](x, y).pvalue for x, y in zip(xs, ys, strict=False)])
     else:
         if dist is None:
             raise ValueError("give dist (one-sample) or other (two-sample)")
@@ -143,7 +145,7 @@ def epistemic_test(sample, dist=None, other=None, B=200, test="ks", seed=None):
 
 
 def fit_epistemic(sample, family, B=100, method="standard", seed=None, **fit_kwargs):
-    """Fit a scipy.stats family to fuzzy data by averaging MLE over bootstrap samples [GrzegorzewskiRomaniuk2022].
+    """Fit a scipy.stats family by averaging MLE over epistemic bootstrap samples [GrzegorzewskiRomaniuk2022].
 
     Returns a dict with the averaged parameters, their spread and replicates.
     """

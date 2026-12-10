@@ -130,7 +130,11 @@ def apply(a, func, increasing=True, levels=DEFAULT_LEVELS):
     """
     al = _levels(a, levels=levels)
     lo, up = a.alpha_cut(al)
-    flo, fup = func(lo), func(up)
+    with np.errstate(invalid="ignore", divide="ignore"):
+        flo, fup = func(lo), func(up)
+    if not (np.all(np.isfinite(flo)) and np.all(np.isfinite(fup))):
+        raise ValueError("the function is not finite on the support of every number "
+                         "(e.g. log of a number whose support contains values <= 0)")
     o = None if a.origin is None else func(a.origin)
     return _result(al, flo, fup, o) if increasing else _result(al, fup, flo, o)
 

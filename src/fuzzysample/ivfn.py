@@ -262,7 +262,7 @@ def from_fuzzy(sample, shrink=0.5, height=1.0, seed=None):
     return IVFNSample(sample, lower, height)
 
 
-def interval_valued(dist, n, method="matched", shrink=stats.uniform(0.3, 0.6), height=1.0,
+def interval_valued(dist, n, method="matched", shrink=None, height=1.0,
                     seed=None, **kwargs):
     """Random IVFNs whose upper membership functions come from a fuzzy generator.
 
@@ -272,7 +272,10 @@ def interval_valued(dist, n, method="matched", shrink=stats.uniform(0.3, 0.6), h
     characteristic ~ F) holds for the upper functions; the lower functions are
     obtained with :func:`from_fuzzy` and share the core. ``height`` may be a
     number in (0, 1] or a distribution, from which one height is drawn.
+    ``shrink`` defaults to Uniform(0.3, 0.9).
     """
+    if shrink is None:
+        shrink = stats.uniform(0.3, 0.6)
     from . import generators as g
 
     rng = _rng(seed)
@@ -332,6 +335,8 @@ def ivfn_mean(sample):
 
 def ivfn_variance(sample, ddof=1, **kwargs):
     """Fréchet variance: average squared ``ivfn_distance`` to the IVFN mean."""
+    if sample.n <= ddof:
+        raise ValueError(f"variance needs more than ddof={ddof} numbers, got n={sample.n}")
     d = ivfn_distance(sample, ivfn_mean(sample), **kwargs)
     return float(np.sum(d**2) / (sample.n - ddof))
 

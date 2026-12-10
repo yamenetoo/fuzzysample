@@ -44,7 +44,7 @@ def extreme_parameters(family, params, alphas, check=(0.05, 0.5, 0.95)):
     corners = list(itertools.product(*[(0, 1) if cuts[k][2] else (0,) for k in names]))
 
     def corner_values(c):
-        return {k: (cuts[k][0] if t == 0 else cuts[k][1]) for k, t in zip(names, c)}
+        return {k: (cuts[k][0] if t == 0 else cuts[k][1]) for k, t in zip(names, c, strict=False)}
 
     lo_idx = hi_idx = None
     for u in check:
@@ -58,8 +58,9 @@ def extreme_parameters(family, params, alphas, check=(0.05, 0.5, 0.95)):
             if np.any((li != lo_idx)[spread]) or np.any((hi != hi_idx)[spread]):
                 raise ValueError("the extreme corner depends on u: the quantile function "
                                  "is not monotone in a u-independent direction")
-    pick = lambda idx: {k: np.array([corner_values(corners[i])[k][j] for j, i in enumerate(idx)])
-                        for k in names}
+    def pick(idx):
+        return {k: np.array([corner_values(corners[i])[k][j] for j, i in enumerate(idx)])
+                            for k in names}
     return pick(lo_idx), pick(hi_idx)
 
 

@@ -93,7 +93,10 @@ class FuzzySample:
 
     @property
     def expected_value(self):
-        """Dubois-Prade expected value: integral over alpha of the cut midpoints [DuboisPrade1987; Heilpern1992]."""
+        """Dubois-Prade expected value: integral over alpha of the cut midpoints.
+
+        [DuboisPrade1987; Heilpern1992]
+        """
         return self._integrals()[1]
 
     @property
@@ -287,6 +290,8 @@ class LRSample(FuzzySample):
             raise ValueError("parameters must be scalars or 1-D arrays")
         (self.core_lower, self.core_upper, self.left_spread, self.right_spread,
          self.left_shape, self.right_shape) = (np.array(a) for a in arrs)
+        if not all(np.all(np.isfinite(a)) for a in arrs):
+            raise ValueError("LR parameters must be finite (no NaN or inf)")
         if np.any(self.core_lower > self.core_upper):
             raise ValueError("core_lower must not exceed core_upper")
         if np.any(self.left_spread < 0) or np.any(self.right_spread < 0):
@@ -330,25 +335,25 @@ class LRSample(FuzzySample):
         raise ValueError("unrecognised columns for an LR sample")
 
     def _integrals(self):
-        cl, cu, l, r = self.core_lower, self.core_upper, self.left_spread, self.right_spread
+        cl, cu, ls, r = self.core_lower, self.core_upper, self.left_spread, self.right_spread
         pl, pr = self.left_shape, self.right_shape
         e1l, e1r = pl / (pl + 1), pr / (pr + 1)  # integral of (1-a)^(1/p)
         e2l, e2r = pl / (pl + 2), pr / (pr + 2)  # integral of (1-a)^(2/p)
-        area = (cu - cl) + l * e1l + r * e1r
-        ev = 0.5 * (cl + cu) + 0.5 * (r * e1r - l * e1l)
+        area = (cu - cl) + ls * e1l + r * e1r
+        ev = 0.5 * (cl + cu) + 0.5 * (r * e1r - ls * e1l)
         xm = 0.5 * (cu**2 + 2 * cu * r * e1r + r**2 * e2r
-                    - cl**2 + 2 * cl * l * e1l - l**2 * e2l)
+                    - cl**2 + 2 * cl * ls * e1l - ls**2 * e2l)
         return area, ev, xm
 
     def membership(self, x, i=0):
         x = np.asarray(x, dtype=float)
         cl, cu = self.core_lower[i], self.core_upper[i]
-        l, r = self.left_spread[i], self.right_spread[i]
+        ls, r = self.left_spread[i], self.right_spread[i]
         mu = np.zeros_like(x)
         mu[(x >= cl) & (x <= cu)] = 1.0
-        if l > 0:
-            m = (x >= cl - l) & (x < cl)
-            mu[m] = 1.0 - ((cl - x[m]) / l) ** self.left_shape[i]
+        if ls > 0:
+            m = (x >= cl - ls) & (x < cl)
+            mu[m] = 1.0 - ((cl - x[m]) / ls) ** self.left_shape[i]
         if r > 0:
             m = (x > cu) & (x <= cu + r)
             mu[m] = 1.0 - ((x[m] - cu) / r) ** self.right_shape[i]
@@ -412,6 +417,9 @@ class AlphaCutSample(FuzzySample):
             raise ValueError("alphas must increase strictly from 0 to 1")
         if self.lower.shape != self.upper.shape or self.lower.shape[1] != a.size:
             raise ValueError("lower and upper must both have shape (n, len(alphas))")
+        if not (np.all(np.isfinite(self.lower)) and np.all(np.isfinite(self.upper))):
+            raise ValueError("alpha-cuts must be finite (no NaN or inf); check the inputs or "
+                             "the domain of the function applied")
         scale = tol * (1.0 + np.abs(self.lower).max() + np.abs(self.upper).max())
         if (np.any(np.diff(self.lower, axis=1) < -scale)
                 or np.any(np.diff(self.upper, axis=1) > scale)
@@ -479,7 +487,7 @@ class AlphaCutSample(FuzzySample):
                               np.atleast_2d(self.upper[idx]), origin=o, target=t, u=u)
 
     def to_dataframe(self):
-        """Alpha-cuts as a pandas DataFrame, columns ``lower_<alpha>`` and ``upper_<alpha>`` (needs pandas)."""
+        """Alpha-cuts as a pandas DataFrame, columns ``lower_<alpha>``/``upper_<alpha>`` (needs pandas)."""
         import pandas as pd
 
         cols = {}
@@ -500,12 +508,16 @@ class AlphaCutSample(FuzzySample):
 def triangular(a, b, c):
     """Triangular fuzzy numbers (a, b, c) with a <= b <= c."""
     a, b, c = (np.asarray(v, dtype=float) for v in (a, b, c))
+    if np.any(a > b) or np.any(b > c):
+        raise ValueError("triangular numbers need a <= b <= c")
     return LRSample(b, b, b - a, c - b)
 
 
 def trapezoidal(a, b, c, d):
     """Trapezoidal fuzzy numbers (a, b, c, d) with a <= b <= c <= d."""
     a, b, c, d = (np.asarray(v, dtype=float) for v in (a, b, c, d))
+    if np.any(a > b) or np.any(b > c) or np.any(c > d):
+        raise ValueError("trapezoidal numbers need a <= b <= c <= d")
     return LRSample(b, c, b - a, d - c)
 
 
@@ -530,8 +542,43 @@ def concat(samples):
                           origin=_join("origin"), target=_join("target"))
 
 
+def _pack(sample, prefix=""):
+    data = {prefix + "kind": np.array(type(sample).__name__)}
+    if isinstance(sample, LRSample):
+        for k in ("core_lower", "core_upper", "left_spread", "right_spread",
+                  "left_shape", "right_shape"):
+            data[prefix + k] = getattr(sample, k)
+    else:
+        data.update({prefix + "alphas": sample.alphas, prefix + "lower": sample.lower,
+                     prefix + "upper": sample.upper})
+        if sample.u is not None:
+            data[prefix + "u"] = sample.u
+    for k in ("origin", "target"):
+        if getattr(sample, k) is not None:
+            data[prefix + k] = getattr(sample, k)
+    return data
+
+
+def _unpack(d, prefix=""):
+    g = lambda k: d[prefix + k]  # noqa: E731
+    extra = {k: g(k) for k in ("origin", "target") if prefix + k in d}
+    if str(g("kind")) == "LRSample":
+        return LRSample(g("core_lower"), g("core_upper"), g("left_spread"), g("right_spread"),
+                        g("left_shape"), g("right_shape"), **extra)
+    return AlphaCutSample(g("alphas"), g("lower"), g("upper"),
+                          u=g("u") if prefix + "u" in d else None, **extra)
+
+
 def save(sample, path):
-    """Save a sample to a compressed ``.npz`` file."""
+    """Save a fuzzy or interval-valued fuzzy sample to a compressed ``.npz`` file."""
+    from .ivfn import IVFNSample
+
+    if isinstance(sample, IVFNSample):
+        data = {"kind": np.array("IVFNSample"), "height": np.array(sample.height)}
+        data.update(_pack(sample.upper, "upper__"))
+        data.update(_pack(sample.lower, "lower__"))
+        np.savez_compressed(path, **data)
+        return
     data = {"kind": np.array(type(sample).__name__)}
     if isinstance(sample, LRSample):
         for k in ("core_lower", "core_upper", "left_spread", "right_spread",
@@ -550,6 +597,10 @@ def save(sample, path):
 def load(path):
     """Load a sample written by :func:`save`."""
     with np.load(path) as d:
+        if str(d["kind"]) == "IVFNSample":
+            from .ivfn import IVFNSample
+
+            return IVFNSample(_unpack(d, "upper__"), _unpack(d, "lower__"), float(d["height"]))
         extra = {k: d[k] for k in ("origin", "target") if k in d}
         if str(d["kind"]) == "LRSample":
             return LRSample(d["core_lower"], d["core_upper"], d["left_spread"],

@@ -51,6 +51,12 @@ from .numbers import AlphaCutSample, FuzzySample, LRSample
 # ----------------------------------------------------------------------------
 # helpers
 # ----------------------------------------------------------------------------
+def _check_n(n):
+    if not isinstance(n, (int, np.integer)) or n < 0:
+        raise ValueError(f"n must be a non-negative integer, got {n!r}")
+    return int(n)
+
+
 def _rng(seed):
     return seed if isinstance(seed, np.random.Generator) else np.random.default_rng(seed)
 
@@ -118,6 +124,8 @@ def _draw(spec, size, rng, name="value", kind="nonneg", x=None):
         out = np.broadcast_to(np.asarray(spec, dtype=float), size).copy()
     if out.shape != size:
         out = np.broadcast_to(out, size).copy()
+    if not np.all(np.isfinite(out)):
+        raise ValueError(f"{name} contains NaN or infinite values")
     if kind == "positive" and np.any(out <= 0):
         raise ValueError(f"{name} must be positive")
     if kind == "nonneg" and np.any(out < 0):
@@ -159,6 +167,7 @@ def epistemic(dist, n, spread=None, left_spread=None, right_spread=None,
     >>> from scipy import stats
     >>> s = epistemic(stats.norm(10, 2), 500, spread=stats.expon(scale=0.5), seed=1)
     """
+    n = _check_n(n)
     rng = _rng(seed)
     dist = _resolve_dist(dist, dist_params)
     spread = stats.expon(scale=1.0) if spread is None and left_spread is None \
@@ -169,9 +178,9 @@ def epistemic(dist, n, spread=None, left_spread=None, right_spread=None,
     l0, r0 = _sides(spread, left_spread, right_spread, n, rng, "spread", x=x)
     pl, pr = _sides(shape, left_shape, right_shape, n, rng, "shape", kind="positive")
     c = x + eps
-    l = l0 + np.maximum(0.0, eps - w / 2)
-    r = r0 + np.maximum(0.0, -eps - w / 2)
-    return LRSample(c - w / 2, c + w / 2, l, r, pl, pr, origin=x)
+    ls = l0 + np.maximum(0.0, eps - w / 2)
+    rs = r0 + np.maximum(0.0, -eps - w / 2)
+    return LRSample(c - w / 2, c + w / 2, ls, rs, pl, pr, origin=x)
 
 
 # ----------------------------------------------------------------------------
@@ -187,15 +196,16 @@ def matched(dist, n, characteristic="centroid", spread=None, left_spread=None,
     translation-equivariant characteristic f (f(A + t) = f(A) + t): centroid,
     expected value, core or support midpoint, or a user callable.
     """
+    n = _check_n(n)
     rng = _rng(seed)
     dist = _resolve_dist(dist, dist_params)
     spread = stats.expon(scale=1.0) if spread is None and left_spread is None \
         and right_spread is None else spread
     target = _draw(dist, n, rng, "draw from dist", kind="any")
     w = _draw(core_width, n, rng, "core width", x=target)
-    l, r = _sides(spread, left_spread, right_spread, n, rng, "spread", x=target)
+    ls, rs = _sides(spread, left_spread, right_spread, n, rng, "spread", x=target)
     pl, pr = _sides(shape, left_shape, right_shape, n, rng, "shape", kind="positive")
-    base = LRSample(-w / 2, w / 2, l, r, pl, pr)
+    base = LRSample(-w / 2, w / 2, ls, rs, pl, pr)
     c0 = _check_equivariant(base, characteristic)
     out = base.shift(target - c0)
     out.target = target
@@ -247,6 +257,7 @@ def fuzzy_parameter(family, n, params, alphas=21, search="vertices", grid=9, see
     If every fuzzy parameter has a one-point core, ``sample.origin`` holds
     Q(U_i; theta_core): an exact sample from F(theta_core) lying in each core.
     """
+    n = _check_n(n)
     rng = _rng(seed)
     if isinstance(family, str):
         family = getattr(stats, family)
@@ -267,7 +278,7 @@ def fuzzy_parameter(family, n, params, alphas=21, search="vertices", grid=9, see
     with np.errstate(all="ignore"):
         for combo in itertools.product(*options):
             kw = {k: (cuts[k][0] + t * (cuts[k][1] - cuts[k][0]))[None, :]
-                  for k, t in zip(names, combo)}
+                  for k, t in zip(names, combo, strict=False)}
             q = family.ppf(u[:, None], **kw)
             lower = np.fmin(lower, q)
             upper = np.fmax(upper, q)
@@ -297,6 +308,7 @@ def piecewise(dist, n, knots=4, increment=None, left_increment=None, right_incre
     X_i ~ F (epistemic reading); any other translation-equivariant
     characteristic is matched to F exactly, as in :func:`matched`.
     """
+    n = _check_n(n)
     rng = _rng(seed)
     dist = _resolve_dist(dist, dist_params)
     if increment is None and left_increment is None and right_increment is None:
@@ -327,6 +339,8 @@ def from_crisp(x, method="epistemic", seed=None, **kwargs):
     """Fuzzify given crisp data ``x`` with :func:`epistemic` (x becomes the origin)
     or :func:`matched` (x becomes the matched characteristic)."""
     x = np.asarray(x, dtype=float).ravel()
+    if not np.all(np.isfinite(x)):
+        raise ValueError("crisp data must be finite; remove or impute NaN values first")
     gen = {"epistemic": epistemic, "matched": matched, "piecewise": piecewise}[method]
     return gen(lambda size, rng: x, x.size, seed=seed, **kwargs)
 

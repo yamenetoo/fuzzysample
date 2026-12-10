@@ -1,6 +1,6 @@
 # API reference
 
-*Generated from the docstrings of fuzzysample 0.4.1 by `tools/gen_api.py`.*
+*Generated from the docstrings of fuzzysample 0.4.2 by `tools/gen_api.py`.*
 
 Everything listed here is importable from the top-level package, e.g. `fuzzysample.hesamian`, except the arithmetic functions, which are used through the operators `+ - * /` or as `fuzzysample.arithmetic.<name>`.
 
@@ -26,7 +26,7 @@ Common interface of a sample of ``n`` fuzzy numbers.
 | `core` | 1-cuts ``(lower, upper)``: the set of points with membership one. |
 | `support` | 0-cuts ``(lower, upper)``: the closure of the set of points with positive membership. |
 | `area` | Area under the membership function (the number's 'cardinality'). |
-| `expected_value` | Dubois-Prade expected value: integral over alpha of the cut midpoints [[DuboisPrade1987](references.md#duboisprade1987); [Heilpern1992](references.md#heilpern1992)]. |
+| `expected_value` | Dubois-Prade expected value: integral over alpha of the cut midpoints. |
 | `centroid` | Centre of gravity of the membership function (crisp numbers: their value). |
 | `core_midpoint` | Midpoint of the core. |
 | `support_midpoint` | Midpoint of the support. |
@@ -86,7 +86,7 @@ for that representation.
 | `n` | Number of fuzzy numbers in the sample. |
 | `alpha_cut` | Return ``(lower, upper)``: shape (n,) for a scalar alpha, (n, K) for K levels. |
 | `shift` | Translate number i by t[i]. |
-| `to_dataframe` | Alpha-cuts as a pandas DataFrame, columns ``lower_<alpha>`` and ``upper_<alpha>`` (needs pandas). |
+| `to_dataframe` | Alpha-cuts as a pandas DataFrame, columns ``lower_<alpha>``/``upper_<alpha>`` (needs pandas). |
 
 ### `triangular`
 
@@ -118,7 +118,7 @@ Join several samples into one (same class; alpha-cut samples need equal levels).
 function save(sample, path)
 ```
 
-Save a sample to a compressed ``.npz`` file.
+Save a fuzzy or interval-valued fuzzy sample to a compressed ``.npz`` file.
 
 ### `load`
 
@@ -503,7 +503,7 @@ numbers are first resampled with replacement (Efron step), as in the
 ### `epistemic_estimate`
 
 ```python
-function epistemic_estimate(sample, statistic=<function mean at 0x7f7cd1fcf970>, B=500, method='standard', seed=None)
+function epistemic_estimate(sample, statistic=<function mean at 0x7feb527d4570>, B=500, method='standard', seed=None)
 ```
 
 Point estimate (average over bootstrap crisp samples) and its spread [[GrzegorzewskiRomaniuk2022](references.md#grzegorzewskiromaniuk2022)].
@@ -529,7 +529,7 @@ decision depends on the imprecision of the data.
 function fit_epistemic(sample, family, B=100, method='standard', seed=None, **fit_kwargs)
 ```
 
-Fit a scipy.stats family to fuzzy data by averaging MLE over bootstrap samples [[GrzegorzewskiRomaniuk2022](references.md#grzegorzewskiromaniuk2022)].
+Fit a scipy.stats family by averaging MLE over epistemic bootstrap samples [[GrzegorzewskiRomaniuk2022](references.md#grzegorzewskiromaniuk2022)].
 
 Returns a dict with the averaged parameters, their spread and replicates.
 
@@ -589,7 +589,7 @@ the same core as the original number. For LR numbers this is exact
 ### `interval_valued`
 
 ```python
-function interval_valued(dist, n, method='matched', shrink=<scipy.stats._distn_infrastructure.rv_continuous_frozen object at 0x7f7cc53e2e40>, height=1.0, seed=None, **kwargs)
+function interval_valued(dist, n, method='matched', shrink=None, height=1.0, seed=None, **kwargs)
 ```
 
 Random IVFNs whose upper membership functions come from a fuzzy generator.
@@ -600,6 +600,7 @@ The property guaranteed by that generator (crisp origin ~ F, or a matched
 characteristic ~ F) holds for the upper functions; the lower functions are
 obtained with :func:`from_fuzzy` and share the core. ``height`` may be a
 number in (0, 1] or a distribution, from which one height is drawn.
+``shrink`` defaults to Uniform(0.3, 0.9).
 
 ### `ivfn_distance`
 
