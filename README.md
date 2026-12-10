@@ -257,12 +257,6 @@ A^U_{2(1−β)} for β ≥ ½. The generalised difference `generalized_differenc
 α-cuts [min f, max f] over β ∈ [α/2, 1 − α/2], where f(β) = A_β − B_β. Unlike the Hukuhara
 and generalised Hukuhara differences, it exists for every pair of fuzzy numbers.
 
-> **Note.** For Example 2 of Hesamian (2020), A = (7; 1.3, 0.7)_T and B = (3; 0.4, 0.2)_T, the
-> paper reports d_a = 3.898. Evaluating the paper's own definition (Theorem 1), both in
-> closed form and by direct double integration, gives 3.9667, which is the value this package
-> returns. The formulas for the generalised difference and the absolute value follow later
-> papers that restate Hesamian & Akbari (2018); the original article was not available to us.
-
 ## Theoretical background
 
 Formal statements and proofs are given in [`docs/theory.md`](docs/theory.md). The two
