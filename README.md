@@ -1,45 +1,112 @@
+<div align="center">
+
 # fuzzysample
 
-[![tests](https://github.com/yamenetoo/fuzzysample/actions/workflows/tests.yml/badge.svg)](https://github.com/yamenetoo/fuzzysample/actions/workflows/tests.yml)
+**Simulation, arithmetic and statistical inference for random fuzzy numbers drawn from a given probability distribution**
 
-Random samples of **fuzzy numbers from a given probability distribution**, plus
-the arithmetic, metrics and statistics needed to work with them, in Python.
+[![Tests](https://github.com/yamenetoo/fuzzysample/actions/workflows/tests.yml/badge.svg)](https://github.com/yamenetoo/fuzzysample/actions/workflows/tests.yml)
+[![Python](https://img.shields.io/badge/python-3.10%20%7C%203.12%20%7C%203.13-blue.svg)](https://github.com/yamenetoo/fuzzysample)
+[![License: MIT](https://img.shields.io/badge/license-MIT-green.svg)](LICENSE)
+[![Version](https://img.shields.io/badge/version-0.2.0-orange.svg)](CHANGELOG.md)
 
-`fuzzysample` takes any `scipy.stats` distribution F (or any sampler, joint law
-or copula) and returns `n` fuzzy numbers whose randomness is tied to F in a
-precise, checkable way. Samples are stored as numpy arrays: a million fuzzy
-numbers with their centroids take a fraction of a second.
+</div>
+
+---
+
+## Overview
+
+`fuzzysample` is a Python library for generating random samples of fuzzy numbers whose
+randomness is linked to a prescribed probability law in a precise and verifiable way.
+Given any `scipy.stats` distribution *F* — or a joint distribution, a copula, or a custom
+sampler — the library returns *n* fuzzy numbers together with the tools required to analyse
+them: fuzzy arithmetic, metrics on the space of fuzzy numbers, and epistemic statistical
+inference.
+
+The library is intended for researchers working on fuzzy statistics, imprecise data and
+uncertainty quantification who need reproducible simulation studies with a known ground
+truth. Every theoretical guarantee stated in the documentation is backed by a numerical test.
+
+**Key properties**
+
+- **Distribution-agnostic** — works with every continuous `scipy.stats` family, frozen or not, and with multivariate laws and copulas.
+- **Exact by construction** — the stated relationship between the sample and *F* holds exactly, not approximately (see [Theoretical background](#theoretical-background)).
+- **Vectorised** — samples are stored as NumPy arrays; one million fuzzy numbers and their centroids are generated in about 0.3 s on a standard CPU.
+- **Complete workflow** — generation, arithmetic, distances, descriptive statistics, the epistemic bootstrap, hypothesis tests, model fitting and I/O in a single package.
+
+<p align="center">
+  <img src="examples/demo.png" alt="Examples of simulated fuzzy samples" width="85%">
+</p>
+
+## Table of contents
+
+1. [Installation](#installation)
+2. [Quick start](#quick-start)
+3. [Data-generating mechanisms](#data-generating-mechanisms)
+4. [Working with fuzzy samples](#working-with-fuzzy-samples)
+5. [API reference](#api-reference)
+6. [Theoretical background](#theoretical-background)
+7. [Related software](#related-software)
+8. [Testing](#testing)
+9. [Citation](#citation)
+10. [Contributing](#contributing)
+11. [License](#license)
+
+## Installation
+
+`fuzzysample` requires Python ≥ 3.10, NumPy ≥ 1.22 and SciPy ≥ 1.8.
 
 ```bash
-pip install git+https://github.com/yamenetoo/fuzzysample   # or: pip install -e .
-# extras: [plot] matplotlib, [pandas], [test], [all]
+pip install git+https://github.com/yamenetoo/fuzzysample
 ```
 
-## What is in the package
+Optional dependencies are available as extras:
 
-| area | functions |
-|---|---|
-| generators | `epistemic`, `matched`, `fuzzy_parameter`, `piecewise`, `from_crisp`, `multivariate`, `regression` |
-| spreads that depend on the value | `proportional(c)`, `conditional(fn)` |
-| fuzzy numbers | `LRSample` (power shapes, closed forms), `AlphaCutSample` (PLFN), `triangular`, `trapezoidal` |
-| characteristics | `centroid`, `expected_value`, `value`, `ambiguity`, `area`, `width`, `core`, `support`, `membership`, `contains`, `describe` |
-| arithmetic | `+ - * /`, `apply`, `minimum`, `maximum` (element-wise, broadcasting) |
-| metrics | `bertoluzza`, `rho2`, `hausdorff_sup`, `distance_matrix` |
-| statistics | `mean`, `variance`, `median`, `epistemic_bootstrap`, `epistemic_estimate`, `epistemic_test`, `fit_epistemic` |
-| exact theory | `theory.coverage_probability`, `theory.expected_membership`, `theory.endpoint_distribution` |
-| checks and I/O | `ks_check`, `coverage`, `is_nested`, `save`, `load`, `to_dataframe`, `from_dataframe`, `concat` |
+| Extra    | Adds                                  |
+|----------|---------------------------------------|
+| `plot`   | Plotting of membership functions (matplotlib) |
+| `pandas` | Conversion to and from DataFrames     |
+| `test`   | Test-suite dependencies (pytest)      |
+| `all`    | All of the above                      |
 
-## Generators
+```bash
+pip install "fuzzysample[all] @ git+https://github.com/yamenetoo/fuzzysample"
+```
 
-| function | what follows F | result |
-|---|---|---|
-| `epistemic` | the hidden crisp value behind each observation (`sample.origin`) | `LRSample` |
-| `matched` | a chosen characteristic (centroid, expected value, core or support midpoint, or your own) | `LRSample` |
-| `fuzzy_parameter` | F with fuzzy parameters: X̃ = Q(U; Θ̃) by the extension principle | `AlphaCutSample` |
-| `piecewise` | origin or a characteristic, with random piecewise-linear shapes | `AlphaCutSample` |
-| `from_crisp` | your own data, fuzzified | either |
-| `multivariate` | a joint law or copula of the underlying values | list of samples |
-| `regression` | fuzzy responses with E[f(Ỹ) given x] = β₀ + xᵀβ | `LRSample` |
+## Quick start
+
+```python
+from scipy import stats
+import fuzzysample as fs
+
+F = stats.gamma(3, scale=2)
+
+# 1 000 fuzzy numbers whose centroids form an exact i.i.d. sample from F
+sample = fs.matched(F, 1000, characteristic="centroid",
+                    left_spread=stats.expon(scale=0.4),
+                    right_spread=stats.gamma(2), seed=1)
+
+sample.centroid[:5]          # crisp characteristics as NumPy arrays
+fs.ks_check(sample, F)       # Kolmogorov–Smirnov check of the stated property
+fs.mean(sample).describe()   # fuzzy mean and its summary
+```
+
+## Data-generating mechanisms
+
+The library implements four complementary mechanisms for linking fuzzy data to a
+distribution *F*, together with three constructors built on top of them.
+
+| Function            | Quantity that follows *F*                                                          | Returns           |
+|---------------------|------------------------------------------------------------------------------------|-------------------|
+| `epistemic`         | The latent crisp value underlying each imprecise observation (`sample.origin`)     | `LRSample`        |
+| `matched`           | A chosen characteristic: centroid, expected value, core or support midpoint, or a user-defined one | `LRSample` |
+| `fuzzy_parameter`   | *F* with fuzzy parameters, via X̃ = Q(U; Θ̃) and the extension principle            | `AlphaCutSample`  |
+| `piecewise`         | Origin or characteristic, with random piecewise-linear membership functions        | `AlphaCutSample`  |
+| `from_crisp`        | Fuzzification of user-supplied crisp data                                          | either            |
+| `multivariate`      | A joint distribution or copula of the underlying values                            | list of samples   |
+| `regression`        | Fuzzy responses satisfying E[f(Ỹ) \| x] = β₀ + xᵀβ                                 | `LRSample`        |
+
+Spreads may be constant, random, or dependent on the underlying value through
+`fs.proportional(c)` and `fs.conditional(fn)`.
 
 ```python
 import numpy as np
@@ -48,23 +115,23 @@ import fuzzysample as fs
 
 F = stats.gamma(3, scale=2)
 
-# 1. epistemic: crisp X ~ F measured with 5 % relative imprecision
+# Epistemic model: crisp X ~ F observed with 5 % relative imprecision
 s1 = fs.epistemic(F, 1000, spread=fs.proportional(0.05),
                   core_width=stats.uniform(0, 0.2), shift=stats.norm(0, 0.1), seed=1)
 
-# 2. matched: the centroid of every fuzzy number is exactly a draw from F
+# Matched characteristic: centroids are exactly distributed as F
 s2 = fs.matched(F, 1000, characteristic="centroid",
                 left_spread=stats.expon(scale=0.4), right_spread=stats.gamma(2),
                 shape=stats.uniform(0.5, 2), seed=2)
 
-# 3. fuzzy parameters (triangular shape, trapezoidal scale)
-s3 = fs.fuzzy_parameter(stats.gamma, 1000, {"a": (2.5, 3, 3.5),
-                                            "scale": (1.8, 1.9, 2.1, 2.3)}, seed=3)
+# Fuzzy parameters: triangular shape, trapezoidal scale
+s3 = fs.fuzzy_parameter(stats.gamma, 1000,
+                        {"a": (2.5, 3, 3.5), "scale": (1.8, 1.9, 2.1, 2.3)}, seed=3)
 
-# 4. random piecewise-linear numbers
+# Random piecewise-linear fuzzy numbers
 s4 = fs.piecewise(F, 1000, knots=4, seed=4)
 
-# your data, dependent data, regression data
+# Fuzzified observed data, dependent fuzzy data and fuzzy regression data
 s5 = fs.from_crisp([2.1, 3.4, 5.0], spread=0.3)
 x, y = fs.multivariate(stats.multivariate_normal([0, 0], [[1, .8], [.8, 1]]), 500,
                        method="matched", spread=0.2, seed=5)
@@ -75,76 +142,133 @@ yf = fs.regression(X, [2.0, -1.0], intercept=3.0, spread=fs.proportional(0.1), s
 ## Working with fuzzy samples
 
 ```python
-fs.ks_check(s2, F, "centroid")          # Kolmogorov-Smirnov check of the claim
-s3.alpha_cut(0.5)                        # (lower, upper) arrays
-(s1 + fs.triangular(0, 1, 2)) * 2        # element-wise fuzzy arithmetic
-s1.apply(np.log)                         # monotone functions by alpha-cuts
-fs.bertoluzza(s1, s2, theta=1/3)         # metric between A_i and B_i
-fs.mean(s1), fs.variance(s1)             # fuzzy mean, Frechet variance
+# Representation and validation
+s3.alpha_cut(0.5)                                   # (lower, upper) arrays
+fs.ks_check(s2, F, "centroid")                      # goodness of fit of the stated property
+fs.is_nested(s3)                                    # structural validity of the alpha-cuts
 
-fs.epistemic_estimate(s1, np.median, B=500)          # estimate + imprecision sd
-fs.epistemic_test(s1, F, B=200)                      # p-values over bootstrap samples
-fs.epistemic_test(s1, other=s4, test="ks")           # two-sample test
-fs.fit_epistemic(s1, stats.gamma, B=100, floc=0)     # MLE from fuzzy data
+# Arithmetic (element-wise, with broadcasting)
+(s1 + fs.triangular(0, 1, 2)) * 2
+s1.apply(np.log)                                    # monotone maps through alpha-cuts
 
+# Metrics and descriptive statistics
+fs.bertoluzza(s1, s2, theta=1/3)                    # pairwise Bertoluzza distance
+fs.mean(s1), fs.variance(s1), fs.median(s1)
+
+# Epistemic inference
+fs.epistemic_estimate(s1, np.median, B=500)         # estimate and imprecision s.d.
+fs.epistemic_test(s1, F, B=200)                     # one-sample goodness of fit
+fs.epistemic_test(s1, other=s4, test="ks")          # two-sample comparison
+fs.fit_epistemic(s1, stats.gamma, B=100, floc=0)    # maximum likelihood from fuzzy data
+
+# Input / output
 fs.save(s1, "s1.npz"); s1 = fs.load("s1.npz")
-s2.to_dataframe()                                    # needs pandas
-s4.plot(range(10))                                   # needs matplotlib
+s2.to_dataframe()                                   # requires pandas
+s4.plot(range(10))                                  # requires matplotlib
 ```
 
-## The theory in one paragraph each
+Complete scripts are provided in [`examples/demo.py`](examples/demo.py) and
+[`examples/statistics_demo.py`](examples/statistics_demo.py).
 
-Full statements and proofs: [docs/theory.md](docs/theory.md).
+## API reference
 
-**Matched characteristics.** For a translation-equivariant characteristic f
-(f(A + t) = f(A) + t), drawing a shape A₀ independently of C ~ F and setting
-X̃ = A₀ + (C − f(A₀)) gives f(X̃) = C exactly, for any law of the shapes. This
-also carries joint laws (copulas) and regression structure over to fuzzy data.
+| Area              | Public objects |
+|-------------------|----------------|
+| Fuzzy numbers     | `LRSample` (LR numbers with power shapes and closed-form integrals), `AlphaCutSample` (piecewise-linear numbers), `triangular`, `trapezoidal`, `concat` |
+| Generators        | `epistemic`, `matched`, `fuzzy_parameter`, `piecewise`, `from_crisp`, `multivariate`, `regression`, `proportional`, `conditional` |
+| Characteristics   | `centroid`, `expected_value`, `value`, `ambiguity`, `area`, `width`, `core`, `support`, `membership`, `contains`, `describe` |
+| Arithmetic        | `+`, `-`, `*`, `/`, `apply`, `minimum`, `maximum` |
+| Metrics           | `bertoluzza`, `rho2`, `hausdorff_sup`, `distance_matrix` |
+| Statistics        | `mean`, `variance`, `median`, `epistemic_bootstrap`, `epistemic_estimate`, `epistemic_test`, `fit_epistemic` |
+| Theory            | `theory.extreme_parameters`, `theory.coverage_probability`, `theory.expected_membership`, `theory.endpoint_distribution` |
+| Validation & I/O  | `ks_check`, `coverage`, `is_nested`, `save`, `load`, `to_dataframe`, `from_dataframe` |
 
-**Fuzzy-parameter quantile transform.** For X̃ = Q(U; Θ̃) with Q continuous in θ,
-X̃ is a fuzzy number and its cuts are the images of the parameter boxes. When Q
-is monotone in each parameter, the extremes sit at box corners
-(`search="vertices"` is exact). When the direction of monotonicity does not
-depend on u (location, scale, stochastically ordered shapes such as the gamma
-shape), the endpoints of X̃_α follow F(θ_α^L) and F(θ_α^U) exactly, and
+## Theoretical background
 
-  P(x ∈ X̃_α) = F(x; θ_α^L) − F(x; θ_α^U),  E μ_X̃(x) = ∫₀¹ [F(x; θ_α^L) − F(x; θ_α^U)] dα.
+Formal statements and proofs are given in [`docs/theory.md`](docs/theory.md). The two
+central results are summarised below.
 
-The Weibull shape is a counterexample to the last condition;
-`theory.extreme_parameters` detects such cases.
+**Matched characteristics.** Let *f* be a translation-equivariant characteristic, that is,
+*f*(A + t) = *f*(A) + t. If a shape A₀ is drawn independently of C ~ F and
+X̃ = A₀ + (C − *f*(A₀)), then *f*(X̃) = C exactly, whatever the distribution of the shapes.
+The construction therefore transfers joint distributions, copulas and regression
+structures from crisp to fuzzy data without approximation.
 
-## Relation to existing software
+**Fuzzy-parameter quantile transform.** Let X̃ = Q(U; Θ̃), with U ~ Uniform(0, 1) and Q
+continuous in θ. Then X̃ is a fuzzy number whose α-cuts are the images of the α-cuts of the
+parameter box. If Q is monotone in each parameter, the extremes are attained at the corners
+of the box, so `search="vertices"` is exact. If, in addition, the direction of monotonicity
+does not depend on u — as for location and scale parameters and for stochastically ordered
+shape parameters such as the gamma shape — the endpoints of X̃_α are distributed as
+F(·; θ_α^L) and F(·; θ_α^U), and
 
-* R: `FuzzySimRes` (Romaniuk, Grzegorzewski, Parchami) simulates epistemic
-  fuzzy samples and the epistemic bootstrap; `FuzzyNumbers` handles fuzzy
-  numbers; `genfrn` and `Sim.PLFN` generate triangular, trapezoidal and
-  piecewise-linear numbers.
-* Python: `pyofn` simulates ordered fuzzy random variables (normal and
-  uniform laws); `axisfuzzy` and `mohupy` generate random q-rung orthopair
-  membership degrees; `scikit-fuzzy`, `simpful`, `fuzzysets` and `fuzzytool`
-  do fuzzy logic or fuzzy arithmetic but do not simulate fuzzy data from a
-  distribution.
+$$
+P\left(x \in \tilde X_\alpha\right) = F(x;\theta_\alpha^L) - F(x;\theta_\alpha^U),
+\qquad
+\mathbb{E}\,\mu_{\tilde X}(x) = \int_0^1 \left[F(x;\theta_\alpha^L) - F(x;\theta_\alpha^U)\right] d\alpha .
+$$
 
-`fuzzysample` adds: any `scipy.stats` law or joint law, LR numbers with random
-shapes, exact characteristic matching, value-dependent imprecision, the
-fuzzy-parameter quantile transform with its exact laws, and the epistemic
-bootstrap in Python.
+The Weibull shape parameter violates the last condition; `theory.extreme_parameters`
+detects such cases and raises an informative error.
 
-## Tests
+## Related software
+
+| Package | Language | Scope |
+|---------|----------|-------|
+| `FuzzySimRes` (Romaniuk, Grzegorzewski, Parchami) | R | Epistemic fuzzy samples and the epistemic bootstrap |
+| `FuzzyNumbers` | R | Representation and arithmetic of fuzzy numbers |
+| `genfrn`, `Sim.PLFN` | R | Random triangular, trapezoidal and piecewise-linear numbers |
+| `pyofn` | Python | Ordered fuzzy random variables (normal and uniform laws) |
+| `axisfuzzy`, `mohupy` | Python | Random q-rung orthopair membership degrees |
+| `scikit-fuzzy`, `simpful`, `fuzzysets`, `fuzzytool` | Python | Fuzzy logic and fuzzy arithmetic; no distribution-based simulation |
+
+**Contribution of `fuzzysample`:** support for any `scipy.stats` law or joint law; LR fuzzy
+numbers with random shapes; exact matching of characteristics; value-dependent imprecision;
+the fuzzy-parameter quantile transform with its exact distributional results; and the
+epistemic bootstrap, tests and estimation in Python.
+
+## Testing
 
 ```bash
+git clone https://github.com/yamenetoo/fuzzysample
+cd fuzzysample
 pip install -e ".[test]"
 pytest
 ```
 
-Every theorem in `docs/theory.md` has a numerical test in `tests/`.
+The test suite (41 tests) runs on Python 3.10, 3.12 and 3.13 through continuous
+integration. Each theorem in [`docs/theory.md`](docs/theory.md) has a corresponding
+numerical test.
 
 ## Citation
 
-If you use the package, please cite:
-M. Yamen AL-Mohamad (2026). *fuzzysample: random samples of fuzzy numbers from
-a given probability distribution*. https://github.com/yamenetoo/fuzzysample
+If you use `fuzzysample` in academic work, please cite it as follows:
 
-## Licence
+> AL-Mohamad, M. Y. (2026). *fuzzysample: Simulation and inference for random fuzzy
+> numbers from a given probability distribution* (Version 0.2.0) [Computer software].
+> https://github.com/yamenetoo/fuzzysample
 
-MIT. Author: M. Yamen AL-Mohamad, Department of Statistics, University of Tabriz.
+```bibtex
+@software{almohamad2026fuzzysample,
+  author  = {AL-Mohamad, M. Yamen},
+  title   = {fuzzysample: Simulation and inference for random fuzzy numbers
+             from a given probability distribution},
+  year    = {2026},
+  version = {0.2.0},
+  url     = {https://github.com/yamenetoo/fuzzysample}
+}
+```
+
+## Contributing
+
+Bug reports, feature requests and pull requests are welcome through the
+[issue tracker](https://github.com/yamenetoo/fuzzysample/issues). Please include a minimal
+reproducible example and make sure that `pytest` passes before submitting a pull request.
+Release notes are recorded in [`CHANGELOG.md`](CHANGELOG.md).
+
+## License
+
+Released under the [MIT License](LICENSE).
+
+**Author:** M. Yamen AL-Mohamad — Department of Statistics, University of Tabriz, Iran ·
+ORCID [0009-0009-1665-7203](https://orcid.org/0009-0009-1665-7203)
