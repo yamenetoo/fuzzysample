@@ -19,7 +19,7 @@
   `contains`, `describe`, per-row alpha-cuts.
 * I/O: `save`/`load` (.npz), `from_dataframe`, `concat`.
 * docs/theory.md with statements and proofs; GitHub Actions tests on
-  Python 3.9, 3.11 and 3.13.
+  Python 3.10, 3.12 and 3.13.
 
 ## 0.1.0
 * LR and alpha-cut samples; generators `epistemic`, `matched`,

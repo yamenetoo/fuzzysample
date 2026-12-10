@@ -7,7 +7,7 @@ name = "fuzzysample"
 version = "0.2.0"
 description = "Random samples of fuzzy numbers from a given probability distribution"
 readme = "README.md"
-requires-python = ">=3.9"
+requires-python = ">=3.10"
 license = { text = "MIT" }
 authors = [{ name = "M. Yamen AL-Mohamad", email = "yamenmohamad@tabrizu.ac.ir" }]
 keywords = ["fuzzy numbers", "fuzzy random variables", "simulation", "epistemic data", "statistics"]
