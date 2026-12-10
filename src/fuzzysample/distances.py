@@ -7,10 +7,10 @@ With mid(alpha) = (lower + upper) / 2 and spr(alpha) = (upper - lower) / 2:
 * ``rho2``        the L2 metric, d_theta with theta = 1
   (= sqrt of half the integral of squared endpoint differences);
 * ``hausdorff_sup`` d_inf(A, B) = sup_alpha max(|lower_A - lower_B|, |upper_A - upper_B|);
-* ``grzegorzewski`` the L_p family D_{p,q} on endpoints (Grzegorzewski 2004);
+* ``grzegorzewski`` the L_p family D_{p,q} on endpoints (Grzegorzewski 1998);
 * ``signed_distance`` Yao & Wu (2000) signed distance;
 * ``alpha_values`` and ``hesamian`` the alpha-value representation and the
-  integral distance d_a of Hesamian (2021), with its fuzzy version
+  integral distance d_a of Hesamian (2020), with its fuzzy version
   ``hesamian_fuzzy``;
 * ``generalized_difference``, ``fuzzy_abs`` and ``fuzzy_absolute_error``
   after Hesamian & Akbari (2018).
@@ -52,7 +52,7 @@ def hausdorff_sup(a, b, levels=401):
 
 
 def grzegorzewski(a, b, p=2.0, q=0.5, levels=401):
-    """L_p distance D_{p,q} of Grzegorzewski (2004) on alpha-cut endpoints.
+    """L_p distance D_{p,q} of Grzegorzewski (1998) on alpha-cut endpoints.
 
     D_{p,q}(A, B) = [ (1 - q) int |A^L - B^L|^p + q int |A^U - B^U|^p ]^(1/p),
     1 <= p < inf, 0 <= q <= 1; p = inf gives
@@ -77,7 +77,7 @@ def signed_distance(a, b, levels=401):
 
 
 # ----------------------------------------------------------------------------
-# alpha-values (Hesamian 2021; Hesamian & Akbari 2018)
+# alpha-values (Hesamian 2020; Hesamian & Akbari 2018)
 # ----------------------------------------------------------------------------
 def alpha_values(a, betas=None):
     """alpha-values of a fuzzy number: one non-decreasing function on [0, 1].
@@ -101,7 +101,7 @@ def _gl(m=64):
 
 
 def hesamian(a, b, nodes=64):
-    """Crisp distance d_a of Hesamian (2021), Theorem 1.
+    """Crisp distance d_a of Hesamian (2020), Theorem 1.
 
     d_a(A, B) = int_0^1 g(alpha) d alpha,
     g(alpha) = int_{alpha/2}^{1-alpha/2} |A_beta - B_beta| f_alpha(beta) d beta,
@@ -135,7 +135,7 @@ def _g_matrix(betas, alphas):
 
 
 def hesamian_fuzzy(a, b, levels=101, grid=1601):
-    """Fuzzy distance tilde d_a of Hesamian (2021), Lemma 2, as an AlphaCutSample.
+    """Fuzzy distance tilde d_a of Hesamian (2020), Lemma 2, as an AlphaCutSample.
 
     In alpha-values, (tilde d_a)_alpha is the average of g over [0, 2 alpha]
     (alpha <= 1/2) or over [2 alpha - 1, 1] (alpha >= 1/2), so its core is the

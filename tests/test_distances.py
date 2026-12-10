@@ -4,7 +4,7 @@ from scipy import stats
 
 import fuzzysample as fs
 
-A1 = fs.LRSample(7, 7, 1.3, 0.7)          # (7; 1.3, 0.7)_T  -- Hesamian (2021), Example 2
+A1 = fs.LRSample(7, 7, 1.3, 0.7)          # (7; 1.3, 0.7)_T  -- Hesamian (2020), Example 2
 A2 = fs.LRSample(3, 3, 0.4, 0.2)
 
 

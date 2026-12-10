@@ -3,7 +3,7 @@
 ## 0.3.0
 
 - Distances between fuzzy numbers: `grzegorzewski` (L_p family D_{p,q}), `signed_distance`
-  (Yao & Wu 2000), `hesamian` and the fuzzy-valued `hesamian_fuzzy` (Hesamian 2021),
+  (Yao & Wu 2000), `hesamian` and the fuzzy-valued `hesamian_fuzzy` (Hesamian 2020),
   `fuzzy_absolute_error` (Hesamian & Akbari 2018).
 - Operations: `alpha_values`, `generalized_difference` (always-existing difference),
   `fuzzy_abs`.

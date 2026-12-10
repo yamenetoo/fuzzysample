@@ -153,7 +153,7 @@ s1.apply(np.log)                                    # monotone maps through alph
 
 # Metrics and descriptive statistics
 fs.bertoluzza(s1, s2, theta=1/3)                    # pairwise Bertoluzza distance
-fs.hesamian(s1, s2)                                 # Hesamian (2021) integral distance
+fs.hesamian(s1, s2)                                 # Hesamian (2020) integral distance
 fs.fuzzy_absolute_error(s1, s2)                     # fuzzy-valued distance |A (-)_G B|
 fs.mean(s1), fs.variance(s1), fs.median(s1)
 
@@ -196,10 +196,10 @@ Crisp distances return an array; fuzzy distances return an `AlphaCutSample`.
 | `bertoluzza(a, b, theta)` | crisp metric | [∫ (Δmid² + θ Δspr²) dα]^½ | Bertoluzza et al. (1995); Trutschnig et al. (2009) |
 | `rho2(a, b)` | crisp metric | `bertoluzza` with θ = 1 | Diamond & Kloeden (1990) |
 | `hausdorff_sup(a, b)` | crisp metric | sup_α max(\|ΔA^L_α\|, \|ΔA^U_α\|) | Puri & Ralescu (1986) |
-| `grzegorzewski(a, b, p, q)` | crisp metric | [(1−q)∫\|ΔA^L\|^p + q∫\|ΔA^U\|^p]^{1/p}, p ∈ [1, ∞] | Grzegorzewski (2004) |
+| `grzegorzewski(a, b, p, q)` | crisp metric | [(1−q)∫\|ΔA^L\|^p + q∫\|ΔA^U\|^p]^{1/p}, p ∈ [1, ∞] | Grzegorzewski (1998) |
 | `signed_distance(a, b)` | signed, ranking | ½∫ (A^L + A^U − B^L − B^U) dα | Yao & Wu (2000) |
-| `hesamian(a, b)` | crisp metric | ∫₀¹ ∫ \|A_β − B_β\| f_α(β) dβ dα on α-values | Hesamian (2021) |
-| `hesamian_fuzzy(a, b)` | fuzzy distance | fuzzy version of the above; core = `hesamian` | Hesamian (2021) |
+| `hesamian(a, b)` | crisp metric | ∫₀¹ ∫ \|A_β − B_β\| f_α(β) dβ dα on α-values | Hesamian (2020) |
+| `hesamian_fuzzy(a, b)` | fuzzy distance | fuzzy version of the above; core = `hesamian` | Hesamian (2020) |
 | `fuzzy_absolute_error(a, b)` | fuzzy distance | \|A ⊖_G B\| | Hesamian & Akbari (2018) |
 
 Here A_β denotes the *α-values* of A (`alpha_values`): A_β = A^L_{2β} for β ≤ ½ and
@@ -207,7 +207,7 @@ A^U_{2(1−β)} for β ≥ ½. The generalised difference `generalized_differenc
 α-cuts [min f, max f] over β ∈ [α/2, 1 − α/2], where f(β) = A_β − B_β. Unlike the Hukuhara
 and generalised Hukuhara differences, it exists for every pair of fuzzy numbers.
 
-> **Note.** For Example 2 of Hesamian (2021), A = (7; 1.3, 0.7)_T and B = (3; 0.4, 0.2)_T, the
+> **Note.** For Example 2 of Hesamian (2020), A = (7; 1.3, 0.7)_T and B = (3; 0.4, 0.2)_T, the
 > paper reports d_a = 3.898. Evaluating the paper's own definition (Theorem 1), both in
 > closed form and by direct double integration, gives 3.9667, which is the value this package
 > returns. The formulas for the generalised difference and the absolute value follow later
@@ -292,8 +292,8 @@ If you use `fuzzysample` in academic work, please cite it as follows:
 ## References for the distances
 
 - Bertoluzza, C., Corral, N., & Salas, A. (1995). On a new class of distances between fuzzy numbers. *Mathware & Soft Computing*, 2, 71–84.
-- Grzegorzewski, P. (2004). Distances between intuitionistic fuzzy sets and/or interval-valued fuzzy sets based on the Hausdorff metric. *Fuzzy Sets and Systems*, 148, 319–328.
-- Hesamian, G. (2021). A fuzzy distance measure for fuzzy numbers. *Control and Optimization in Applied Mathematics*, 5(1), 29–44.
+- Grzegorzewski, P. (1998). Metrics and orders in space of fuzzy numbers. *Fuzzy Sets and Systems*, 97(1), 83–94.
+- Hesamian, G. (2020). A fuzzy distance measure for fuzzy numbers. *Control and Optimization in Applied Mathematics*, 5(1).
 - Hesamian, G., & Akbari, M. G. (2018). Fuzzy absolute error distance measure based on a generalised difference operation. *International Journal of Systems Science*, 49(11), 2454–2462. https://doi.org/10.1080/00207721.2018.1505002
 - Trutschnig, W., González-Rodríguez, G., Colubi, A., & Gil, M. Á. (2009). A new family of metrics for compact, convex (fuzzy) sets based on a generalized concept of mid and spread. *Information Sciences*, 179, 3964–3972.
 - Yao, J.-S., & Wu, K. (2000). Ranking fuzzy numbers based on decomposition principle and signed distance. *Fuzzy Sets and Systems*, 116, 275–288.
