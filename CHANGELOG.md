@@ -2,6 +2,11 @@
 
 ## 0.4.1
 
+- Documentation restructured: concise README and a `docs/` site (user guide, distances,
+  interval-valued fuzzy numbers, theory, generated API reference, references).
+- `tools/gen_api.py` generates `docs/api.md` from the docstrings; all public members documented.
+- `CITATION.cff`, `CONTRIBUTING.md` and issue templates.
+
 - Every module now ends its docstring with a *References* section, and functions cite the
   works they implement by key (e.g. `[HesamianAkbari2018]`).
 - New `fuzzysample.references` module: `REFERENCES` (36 entries), `cite(key)`, `BIBTEX`.

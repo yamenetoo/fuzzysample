@@ -1,0 +1,24 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite it as below."
+type: software
+title: "fuzzysample: Random fuzzy numbers from a given probability distribution"
+abstract: >-
+  A Python library for simulating samples of fuzzy and interval-valued fuzzy numbers whose
+  randomness is tied to a given probability distribution, with fuzzy arithmetic, distances
+  and statistical inference for imprecise data.
+authors:
+  - family-names: AL-Mohamad
+    given-names: M. Yamen
+    affiliation: "Department of Statistics, University of Tabriz"
+    orcid: "https://orcid.org/0009-0009-1665-7203"
+version: 0.4.1
+date-released: 2026-12-11
+license: MIT
+repository-code: "https://github.com/yamenetoo/fuzzysample"
+keywords:
+  - fuzzy numbers
+  - fuzzy statistics
+  - simulation
+  - imprecise data
+  - interval-valued fuzzy numbers
+  - epistemic bootstrap

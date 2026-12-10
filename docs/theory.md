@@ -144,29 +144,7 @@ crisp samples feed any classical estimator or test (`epistemic_estimate`,
 `epistemic_test`, following Grzegorzewski & Romaniuk 2024, and `fit_epistemic`); the spread of the results over bootstrap
 replicates measures how much the conclusion depends on the imprecision.
 
-## References
-
-* Bertoluzza C., Corral N., Salas A. (1995). On a new class of distances
-  between fuzzy numbers. *Mathware & Soft Computing* 2, 71–84.
-* Delgado M., Vila M. A., Voxman W. (1998). On a canonical representation of
-  fuzzy numbers. *Fuzzy Sets and Systems* 93, 125–135.
-* Grzegorzewski P., Romaniuk M. (2022). Bootstrap methods for epistemic fuzzy
-  data. *Int. J. Applied Mathematics and Computer Science* 32, 285–297.
-* Grzegorzewski P., Romaniuk M. (2024). Bootstrapped tests for epistemic fuzzy
-  data. *Int. J. Applied Mathematics and Computer Science* 34, 277–289.
-* Nguyen H. T. (1978). A note on the extension principle for fuzzy sets.
-  *J. Mathematical Analysis and Applications* 64, 369–380.
-* Puri M. L., Ralescu D. A. (1986). Fuzzy random variables. *J. Mathematical
-  Analysis and Applications* 114, 409–422.
-* Romaniuk M., Grzegorzewski P., Parchami A. (2024). FuzzySimRes: Epistemic
-  bootstrap – an efficient tool for statistical inference based on imprecise
-  data. *The R Journal* 16(1).
-* Trutschnig W., González-Rodríguez G., Colubi A., Gil M. Á. (2009). A new
-  family of metrics for compact, convex (fuzzy) sets based on a generalized
-  concept of mid and spread. *Information Sciences* 179, 3964–3972.
-
-
-## Interval-valued fuzzy numbers
+## 7. Interval-valued fuzzy numbers
 
 An IVFN is a pair (Ã⁻, Ã⁺) with μ⁻ = h·μ₀ ≤ μ⁺, μ₀ and μ⁺ normal fuzzy numbers and
 0 < h ≤ 1. Equivalently, for every α ≤ h the α-cut of Ã⁻ (the α/h-cut of μ₀) is contained
@@ -191,3 +169,12 @@ by interval arithmetic, the result is again an IVFN.
 D = [w d(Ã⁺, B̃⁺)^p + (1 − w) d(Ã⁻, B̃⁻)^p]^{1/p} + (1 − w)|h_A − h_B| is a pseudo-metric on IVFNs
 (Minkowski's inequality), and a metric when 0 < w < 1. In this formula the lower functions
 are compared at the common height.
+
+## 8. References
+
+See [References](references.md).
+
+
+---
+
+[Documentation home](index.md) · [User guide](user-guide.md) · [Distances](distances.md) · [Interval-valued fuzzy numbers](ivfn.md) · [Theory](theory.md) · [API reference](api.md) · [References](references.md)

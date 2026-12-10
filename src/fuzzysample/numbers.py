@@ -54,6 +54,7 @@ class FuzzySample:
     # --- to be provided by subclasses ---------------------------------
     @property
     def n(self) -> int:  # pragma: no cover - abstract
+        """Number of fuzzy numbers in the sample."""
         raise NotImplementedError
 
     def alpha_cut(self, alpha):  # pragma: no cover - abstract
@@ -77,10 +78,12 @@ class FuzzySample:
 
     @property
     def core(self):
+        """1-cuts ``(lower, upper)``: the set of points with membership one."""
         return self.alpha_cut(1.0)
 
     @property
     def support(self):
+        """0-cuts ``(lower, upper)``: the closure of the set of points with positive membership."""
         return self.alpha_cut(0.0)
 
     @property
@@ -104,11 +107,13 @@ class FuzzySample:
 
     @property
     def core_midpoint(self):
+        """Midpoint of the core."""
         lo, up = self.core
         return 0.5 * (lo + up)
 
     @property
     def support_midpoint(self):
+        """Midpoint of the support."""
         lo, up = self.support
         return 0.5 * (lo + up)
 
@@ -293,6 +298,7 @@ class LRSample(FuzzySample):
 
     @property
     def n(self):
+        """Number of fuzzy numbers in the sample."""
         return self.core_lower.size
 
     def alpha_cut(self, alpha):
@@ -364,10 +370,12 @@ class LRSample(FuzzySample):
 
     @property
     def is_triangular(self):
+        """True if every number is triangular or trapezoidal (both shape exponents equal to 1)."""
         return bool(np.all(self.core_lower == self.core_upper)
                     and np.all(self.left_shape == 1) and np.all(self.right_shape == 1))
 
     def to_dataframe(self):
+        """Parameters as a pandas DataFrame (needs pandas)."""
         import pandas as pd
 
         df = pd.DataFrame({
@@ -415,6 +423,7 @@ class AlphaCutSample(FuzzySample):
 
     @property
     def n(self):
+        """Number of fuzzy numbers in the sample."""
         return self.lower.shape[0]
 
     def alpha_cut(self, alpha):
@@ -470,6 +479,7 @@ class AlphaCutSample(FuzzySample):
                               np.atleast_2d(self.upper[idx]), origin=o, target=t, u=u)
 
     def to_dataframe(self):
+        """Alpha-cuts as a pandas DataFrame, columns ``lower_<alpha>`` and ``upper_<alpha>`` (needs pandas)."""
         import pandas as pd
 
         cols = {}

@@ -22,7 +22,9 @@ classifiers = [
 
 [project.urls]
 Homepage = "https://github.com/yamenetoo/fuzzysample"
+Documentation = "https://github.com/yamenetoo/fuzzysample/tree/main/docs"
 Issues = "https://github.com/yamenetoo/fuzzysample/issues"
+Changelog = "https://github.com/yamenetoo/fuzzysample/blob/main/CHANGELOG.md"
 
 [project.optional-dependencies]
 plot = ["matplotlib"]

@@ -89,6 +89,7 @@ class IVFNSample:
     # ------------------------------------------------------------------ basics
     @property
     def n(self):
+        """Number of IVFNs in the sample."""
         return self.upper.n
 
     def __len__(self):
@@ -130,10 +131,12 @@ class IVFNSample:
     # --------------------------------------------------------- characteristics
     @property
     def centroid_upper(self):
+        """Centroids of the upper membership functions."""
         return self.upper.centroid
 
     @property
     def centroid_lower(self):
+        """Centroids of the lower membership functions (unaffected by the height)."""
         return self.lower.centroid          # unaffected by the height scaling
 
     @property
@@ -156,6 +159,7 @@ class IVFNSample:
         return 0.5 * (ds.signed_distance(self.lower, 0.0) + ds.signed_distance(self.upper, 0.0))
 
     def describe(self):
+        """Short numerical summary of the sample (a dict)."""
         def s(v):
             return {"mean": float(np.mean(v)), "sd": float(np.std(v)),
                     "min": float(np.min(v)), "max": float(np.max(v))}
