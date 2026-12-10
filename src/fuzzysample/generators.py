@@ -1,0 +1,257 @@
+"""Four ways of generating a sample of fuzzy numbers from a given distribution F.
+
+==================  ==============================================  =================
+function            what follows F                                  returns
+==================  ==============================================  =================
+epistemic           the hidden crisp value (``origin``) behind      LRSample
+                    each fuzzy observation
+matched             a chosen characteristic of each fuzzy number    LRSample
+                    (centroid, expected value, core midpoint, ...)
+fuzzy_parameter     X~ = Q(U; Theta~): F with fuzzy parameters,     AlphaCutSample
+                    propagated by the extension principle
+piecewise           origin or a characteristic, with random         AlphaCutSample
+                    piecewise-linear shapes (PLFN)
+==================  ==============================================  =================
+
+``dist`` arguments accept a frozen ``scipy.stats`` distribution, the name of a
+``scipy.stats`` distribution together with ``dist_params``, or any callable
+``f(size, rng) -> array``. Spread, width and shape arguments accept a
+non-negative number (constant), a frozen distribution, a callable, or None.
+"""
+from __future__ import annotations
+
+import itertools
+
+import numpy as np
+from scipy import stats
+
+from .numbers import AlphaCutSample, LRSample
+
+
+# ----------------------------------------------------------------------------
+# helpers
+# ----------------------------------------------------------------------------
+def _rng(seed):
+    return seed if isinstance(seed, np.random.Generator) else np.random.default_rng(seed)
+
+
+def _resolve_dist(dist, dist_params=None):
+    if isinstance(dist, str):
+        family = getattr(stats, dist, None)
+        if family is None:
+            raise ValueError(f"scipy.stats has no distribution named {dist!r}")
+        return family(**(dist_params or {}))
+    if dist_params:
+        raise ValueError("dist_params is only used when dist is a name")
+    return dist
+
+
+def _draw(spec, size, rng, name="value", kind="nonneg"):
+    """Draw ``size`` values from a number / frozen distribution / callable / None.
+
+    ``kind`` is "any", "nonneg" or "positive" and is checked on the result.
+    """
+    if spec is None:
+        out = np.zeros(size)
+    elif np.ndim(spec) == 0 and isinstance(spec, (int, float, np.number)):
+        out = np.full(size, float(spec))
+    elif hasattr(spec, "rvs"):
+        out = np.asarray(spec.rvs(size=size, random_state=rng), dtype=float)
+    elif callable(spec):
+        out = np.asarray(spec(size, rng), dtype=float)
+    else:
+        out = np.broadcast_to(np.asarray(spec, dtype=float), size).copy()
+    if out.shape != tuple(np.atleast_1d(size)):
+        out = np.broadcast_to(out, size).copy()
+    if kind == "positive" and np.any(out <= 0):
+        raise ValueError(f"{name} must be positive")
+    if kind == "nonneg" and np.any(out < 0):
+        raise ValueError(f"{name} must be non-negative; use a distribution on [0, inf)")
+    return out
+
+
+def _sides(both, left, right, size, rng, name, kind="nonneg"):
+    left = both if left is None else left
+    right = both if right is None else right
+    return (_draw(left, size, rng, f"left {name}", kind),
+            _draw(right, size, rng, f"right {name}", kind))
+
+
+def _check_equivariant(sample, characteristic):
+    c0 = sample.characteristic(characteristic)
+    c1 = sample.shift(1.0).characteristic(characteristic)
+    if not np.allclose(c1 - c0, 1.0, atol=1e-8):
+        raise ValueError("the characteristic is not translation-equivariant "
+                         "(f(A + t) = f(A) + t), so it cannot be matched by shifting")
+    return c0
+
+
+# ----------------------------------------------------------------------------
+# 1. epistemic fuzzy data
+# ----------------------------------------------------------------------------
+def epistemic(dist, n, spread=None, left_spread=None, right_spread=None,
+              core_width=0.0, shift=None, shape=1.0, left_shape=None, right_shape=None,
+              dist_params=None, seed=None):
+    """Fuzzy perceptions of a crisp sample X_1..X_n ~ F.
+
+    Each X_i (stored as ``sample.origin``) is observed as an LR fuzzy number
+    whose core has width ``core_width`` and is centred at ``X_i + eps_i``
+    (``eps_i`` drawn from ``shift``, default 0). Spreads are enlarged when
+    needed so that X_i always lies in the support.
+
+    Example
+    -------
+    >>> from scipy import stats
+    >>> s = epistemic(stats.norm(10, 2), 500, spread=stats.expon(scale=0.5), seed=1)
+    """
+    rng = _rng(seed)
+    dist = _resolve_dist(dist, dist_params)
+    spread = stats.expon(scale=1.0) if spread is None and left_spread is None \
+        and right_spread is None else spread
+    x = _draw(dist, n, rng, "draw from dist", kind="any")
+    w = _draw(core_width, n, rng, "core width")
+    eps = _draw(shift, n, rng, "shift", kind="any")
+    l0, r0 = _sides(spread, left_spread, right_spread, n, rng, "spread")
+    pl, pr = _sides(shape, left_shape, right_shape, n, rng, "shape", kind="positive")
+    c = x + eps
+    l = l0 + np.maximum(0.0, eps - w / 2)
+    r = r0 + np.maximum(0.0, -eps - w / 2)
+    return LRSample(c - w / 2, c + w / 2, l, r, pl, pr, origin=x)
+
+
+# ----------------------------------------------------------------------------
+# 2. characteristic-matched fuzzy random variables
+# ----------------------------------------------------------------------------
+def matched(dist, n, characteristic="centroid", spread=None, left_spread=None,
+            right_spread=None, core_width=0.0, shape=1.0, left_shape=None,
+            right_shape=None, dist_params=None, seed=None):
+    """Fuzzy numbers whose ``characteristic`` is distributed exactly as F.
+
+    Shape and spreads are drawn first, independently of F; each number is then
+    translated so that its characteristic equals C_i ~ F. This works for any
+    translation-equivariant characteristic f (f(A + t) = f(A) + t): centroid,
+    expected value, core or support midpoint, or a user callable.
+    """
+    rng = _rng(seed)
+    dist = _resolve_dist(dist, dist_params)
+    spread = stats.expon(scale=1.0) if spread is None and left_spread is None \
+        and right_spread is None else spread
+    target = _draw(dist, n, rng, "draw from dist", kind="any")
+    w = _draw(core_width, n, rng, "core width")
+    l, r = _sides(spread, left_spread, right_spread, n, rng, "spread")
+    pl, pr = _sides(shape, left_shape, right_shape, n, rng, "shape", kind="positive")
+    base = LRSample(-w / 2, w / 2, l, r, pl, pr)
+    c0 = _check_equivariant(base, characteristic)
+    out = base.shift(target - c0)
+    out.target = target
+    return out
+
+
+# ----------------------------------------------------------------------------
+# 3. fuzzy-parameter quantile transform
+# ----------------------------------------------------------------------------
+def _param_cut(spec, alphas):
+    """Alpha-cuts of a parameter: crisp number, (a, b, c) triangle or (a, b, c, d) trapezoid."""
+    if np.ndim(spec) == 0:
+        v = np.full(alphas.size, float(spec))
+        return v, v, False
+    spec = tuple(float(s) for s in spec)
+    if len(spec) == 3:
+        a, b, c = spec
+        d, c = c, b
+    elif len(spec) == 4:
+        a, b, c, d = spec
+    else:
+        raise ValueError("a fuzzy parameter is (a, b, c) or (a, b, c, d)")
+    if not a <= b <= c <= d:
+        raise ValueError(f"fuzzy parameter {spec} is not ordered")
+    return a + (b - a) * alphas, d - (d - c) * alphas, True
+
+
+def fuzzy_parameter(family, n, params, alphas=21, search="vertices", grid=9, seed=None):
+    """X~_i = Q(U_i; Theta~): the quantile function of F with fuzzy parameters.
+
+    ``family`` is a ``scipy.stats`` distribution (or its name); ``params`` maps
+    each parameter name (shape names, ``loc``, ``scale``) to a crisp number or a
+    triangular ``(a, b, c)`` / trapezoidal ``(a, b, c, d)`` fuzzy number.
+
+    By the extension principle, the alpha-cut of X~_i is the range of
+    ``Q(U_i; theta)`` over the alpha-cut box of the parameters. With
+    ``search="vertices"`` only the box corners are evaluated: exact whenever Q
+    is monotone in each parameter (true for location, scale and most shape
+    parameters). ``search="grid"`` evaluates ``grid`` points per fuzzy
+    parameter for non-monotone cases.
+
+    If every fuzzy parameter has a one-point core, ``sample.origin`` holds
+    Q(U_i; theta_core): an exact sample from F(theta_core) lying in each core.
+    """
+    rng = _rng(seed)
+    if isinstance(family, str):
+        family = getattr(stats, family)
+    alphas = np.linspace(0, 1, alphas) if np.ndim(alphas) == 0 else np.asarray(alphas, float)
+    u = rng.uniform(size=n)
+
+    cuts = {k: _param_cut(v, alphas) for k, v in params.items()}
+    names = list(cuts)
+    if search == "vertices":
+        options = [(0.0, 1.0) if cuts[k][2] else (0.0,) for k in names]
+    elif search == "grid":
+        options = [tuple(np.linspace(0, 1, grid)) if cuts[k][2] else (0.0,) for k in names]
+    else:
+        raise ValueError("search must be 'vertices' or 'grid'")
+
+    lower = np.full((n, alphas.size), np.inf)
+    upper = np.full((n, alphas.size), -np.inf)
+    with np.errstate(all="ignore"):
+        for combo in itertools.product(*options):
+            kw = {k: (cuts[k][0] + t * (cuts[k][1] - cuts[k][0]))[None, :]
+                  for k, t in zip(names, combo)}
+            q = family.ppf(u[:, None], **kw)
+            lower = np.fmin(lower, q)
+            upper = np.fmax(upper, q)
+    if not (np.all(np.isfinite(lower)) and np.all(np.isfinite(upper))):
+        raise ValueError("quantile function returned non-finite values; "
+                         "check that every parameter cut lies in the valid range")
+    # points of a higher cut also belong to every lower cut: enforce nesting
+    lower = np.minimum.accumulate(lower[:, ::-1], axis=1)[:, ::-1]
+    upper = np.maximum.accumulate(upper[:, ::-1], axis=1)[:, ::-1]
+
+    origin = None
+    if all(cuts[k][0][-1] == cuts[k][1][-1] for k in names):
+        origin = family.ppf(u, **{k: cuts[k][0][-1] for k in names})
+    return AlphaCutSample(alphas, lower, upper, origin=origin, u=u)
+
+
+# ----------------------------------------------------------------------------
+# 4. random piecewise-linear fuzzy numbers
+# ----------------------------------------------------------------------------
+def piecewise(dist, n, knots=4, increment=None, left_increment=None, right_increment=None,
+              core_width=0.0, characteristic="origin", dist_params=None, seed=None):
+    """Random piecewise-linear fuzzy numbers (PLFN) with ``knots`` + 1 alpha levels.
+
+    Starting from the core, each lower (upper) alpha-cut endpoint moves left
+    (right) by an independent random ``increment``, so the shapes themselves
+    are random. With ``characteristic="origin"`` the core is centred at
+    X_i ~ F (epistemic reading); any other translation-equivariant
+    characteristic is matched to F exactly, as in :func:`matched`.
+    """
+    rng = _rng(seed)
+    dist = _resolve_dist(dist, dist_params)
+    if increment is None and left_increment is None and right_increment is None:
+        increment = stats.expon(scale=1.0 / knots)
+    alphas = np.linspace(0, 1, knots + 1)
+    w = _draw(core_width, n, rng, "core width")
+    dl, dr = _sides(increment, left_increment, right_increment, (n, knots), rng, "increment")
+    lower = -w[:, None] / 2 - np.concatenate([np.cumsum(dl[:, ::-1], axis=1)[:, ::-1],
+                                              np.zeros((n, 1))], axis=1)
+    upper = w[:, None] / 2 + np.concatenate([np.cumsum(dr[:, ::-1], axis=1)[:, ::-1],
+                                             np.zeros((n, 1))], axis=1)
+    value = _draw(dist, n, rng, "draw from dist", kind="any")
+    if characteristic == "origin":
+        base = AlphaCutSample(alphas, lower, upper, origin=np.zeros(n))
+        return base.shift(value)
+    base = AlphaCutSample(alphas, lower, upper)
+    c0 = _check_equivariant(base, characteristic)
+    out = base.shift(value - c0)
+    out.target = value
+    return out
