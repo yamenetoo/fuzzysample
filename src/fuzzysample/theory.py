@@ -10,6 +10,13 @@ does not depend on u, docs/theory.md (Theorem 4) shows
 where theta_alpha^L (theta_alpha^U) is the corner of the parameter cut that
 gives the lowest (highest) quantile. The lower and upper endpoints of
 X~_alpha follow F(theta_alpha^L) and F(theta_alpha^U) exactly.
+
+References
+----------
+[Zadeh1975] Zadeh, L. A. (1975). The concept of a linguistic variable and its
+    application to approximate reasoning - I. Information Sciences, 8(3), 199-249.
+[Nguyen1978] Nguyen, H. T. (1978). A note on the extension principle for fuzzy sets.
+    Journal of Mathematical Analysis and Applications, 64(2), 369-380.
 """
 from __future__ import annotations
 
@@ -67,7 +74,7 @@ def coverage_probability(x, alpha, family, params):
 
 
 def expected_membership(x, family, params, levels=201):
-    """E[mu_X~(x)]: the mean membership function of X~ = Q(U; Theta~)."""
+    """E[mu_X~(x)]: the mean membership function of X~ = Q(U; Theta~) (docs/theory.md, Theorem 4)."""
     if isinstance(family, str):
         family = getattr(stats, family)
     alphas = np.linspace(0, 1, levels)

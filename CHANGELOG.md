@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.4.1
+
+- Every module now ends its docstring with a *References* section, and functions cite the
+  works they implement by key (e.g. `[HesamianAkbari2018]`).
+- New `fuzzysample.references` module: `REFERENCES` (36 entries), `cite(key)`, `BIBTEX`.
+- README: complete, grouped reference list.
+
 ## 0.4.0
 
 - Interval-valued fuzzy numbers: `IVFNSample` (lower function of height h <= 1 inside a

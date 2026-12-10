@@ -17,6 +17,26 @@ piecewise           origin or a characteristic, with random         AlphaCutSamp
 ``scipy.stats`` distribution together with ``dist_params``, or any callable
 ``f(size, rng) -> array``. Spread, width and shape arguments accept a
 non-negative number (constant), a frozen distribution, a callable, or None.
+
+References
+----------
+[Kwakernaak1978] Kwakernaak, H. (1978). Fuzzy random variables - I. Definitions and
+    theorems. Information Sciences, 15(1), 1-29.
+[PuriRalescu1986] Puri, M. L., & Ralescu, D. A. (1986). Fuzzy random variables. Journal
+    of Mathematical Analysis and Applications, 114(2), 409-422.
+[CousoDubois2014] Couso, I., & Dubois, D. (2014). Statistical reasoning with set-valued
+    information: Ontic vs. epistemic views. International Journal of Approximate
+    Reasoning, 55(7), 1502-1518.
+[Zadeh1975] Zadeh, L. A. (1975). The concept of a linguistic variable and its
+    application to approximate reasoning - I. Information Sciences, 8(3), 199-249.
+[Nguyen1978] Nguyen, H. T. (1978). A note on the extension principle for fuzzy sets.
+    Journal of Mathematical Analysis and Applications, 64(2), 369-380.
+[Nelsen2006] Nelsen, R. B. (2006). An Introduction to Copulas (2nd ed.). Springer.
+[Coroianu2013] Coroianu, L., Gagolewski, M., & Grzegorzewski, P. (2013). Nearest
+    piecewise linear approximation of fuzzy numbers. Fuzzy Sets and Systems, 233, 26-51.
+[Romaniuk2024] Romaniuk, M., Grzegorzewski, P., & Parchami, A. (2024). FuzzySimRes:
+    Epistemic bootstrap - an efficient tool for statistical inference based on imprecise
+    data. The R Journal, 16(1).
 """
 from __future__ import annotations
 
@@ -127,7 +147,7 @@ def _check_equivariant(sample, characteristic):
 def epistemic(dist, n, spread=None, left_spread=None, right_spread=None,
               core_width=0.0, shift=None, shape=1.0, left_shape=None, right_shape=None,
               dist_params=None, seed=None):
-    """Fuzzy perceptions of a crisp sample X_1..X_n ~ F.
+    """Fuzzy perceptions of a crisp sample X_1..X_n ~ F [Kwakernaak1978; CousoDubois2014].
 
     Each X_i (stored as ``sample.origin``) is observed as an LR fuzzy number
     whose core has width ``core_width`` and is centred at ``X_i + eps_i``
@@ -160,7 +180,7 @@ def epistemic(dist, n, spread=None, left_spread=None, right_spread=None,
 def matched(dist, n, characteristic="centroid", spread=None, left_spread=None,
             right_spread=None, core_width=0.0, shape=1.0, left_shape=None,
             right_shape=None, dist_params=None, seed=None):
-    """Fuzzy numbers whose ``characteristic`` is distributed exactly as F.
+    """Fuzzy numbers whose ``characteristic`` is distributed exactly as F [PuriRalescu1986].
 
     Shape and spreads are drawn first, independently of F; each number is then
     translated so that its characteristic equals C_i ~ F. This works for any
@@ -209,7 +229,7 @@ def _param_cut(spec, alphas):
 
 
 def fuzzy_parameter(family, n, params, alphas=21, search="vertices", grid=9, seed=None):
-    """X~_i = Q(U_i; Theta~): the quantile function of F with fuzzy parameters.
+    """X~_i = Q(U_i; Theta~): the quantile function of F with fuzzy parameters [Zadeh1975; Nguyen1978].
 
     ``family`` is a ``scipy.stats`` distribution (or its name, or any object
     with a vectorised ``ppf``); ``params`` maps each parameter name (shape
@@ -269,7 +289,7 @@ def fuzzy_parameter(family, n, params, alphas=21, search="vertices", grid=9, see
 # ----------------------------------------------------------------------------
 def piecewise(dist, n, knots=4, increment=None, left_increment=None, right_increment=None,
               core_width=0.0, characteristic="origin", dist_params=None, seed=None):
-    """Random piecewise-linear fuzzy numbers (PLFN) with ``knots`` + 1 alpha levels.
+    """Random piecewise-linear fuzzy numbers (PLFN) with ``knots`` + 1 alpha levels [Coroianu2013].
 
     Starting from the core, each lower (upper) alpha-cut endpoint moves left
     (right) by an independent random ``increment``, so the shapes themselves
@@ -312,7 +332,7 @@ def from_crisp(x, method="epistemic", seed=None, **kwargs):
 
 
 def multivariate(dist, n, method="epistemic", seed=None, **kwargs):
-    """Fuzzy samples whose underlying crisp vectors follow a joint law.
+    """Fuzzy samples whose underlying crisp vectors follow a joint law or copula [Nelsen2006].
 
     ``dist`` is a frozen multivariate scipy distribution (e.g.
     ``multivariate_normal``) or a callable ``f(size, rng) -> (size, d)``; any

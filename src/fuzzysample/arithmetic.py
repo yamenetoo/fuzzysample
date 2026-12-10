@@ -7,6 +7,15 @@ arrays of length n are accepted wherever a fuzzy operand is.
 LR results are kept in closed LR form when that is exact (sums of LR numbers
 with equal shape exponents, scaling, negation); otherwise the result is an
 :class:`~fuzzysample.numbers.AlphaCutSample` on a fine grid of levels.
+
+References
+----------
+[Zadeh1975] Zadeh, L. A. (1975). The concept of a linguistic variable and its
+    application to approximate reasoning - I. Information Sciences, 8(3), 199-249.
+[Nguyen1978] Nguyen, H. T. (1978). A note on the extension principle for fuzzy sets.
+    Journal of Mathematical Analysis and Applications, 64(2), 369-380.
+[DuboisPrade1978] Dubois, D., & Prade, H. (1978). Operations on fuzzy numbers.
+    International Journal of Systems Science, 9(6), 613-626.
 """
 from __future__ import annotations
 
@@ -73,7 +82,7 @@ def neg(a):
 
 
 def mul(a, b):
-    """A * B. Crisp factors scale; fuzzy factors use the four endpoint products."""
+    """A * B. Crisp factors scale; fuzzy factors use the four endpoint products [DuboisPrade1978]."""
     if not isinstance(a, FuzzySample):
         a, b = b, a
     if not isinstance(b, FuzzySample):
@@ -114,7 +123,7 @@ def div(a, b):
 
 
 def apply(a, func, increasing=True, levels=DEFAULT_LEVELS):
-    """f(A) for a continuous monotone f, applied cut by cut.
+    """f(A) for a continuous monotone f, applied cut by cut [Nguyen1978].
 
     For an increasing f the cut is [f(lower), f(upper)]; for a decreasing f
     it is [f(upper), f(lower)].

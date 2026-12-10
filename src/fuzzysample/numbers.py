@@ -11,6 +11,22 @@ Two representations are provided:
 
 Both store ``n`` fuzzy numbers at once, so a sample of 10^6 numbers is a
 handful of numpy arrays, not a list of objects.
+
+References
+----------
+[Zadeh1965] Zadeh, L. A. (1965). Fuzzy sets. Information and Control, 8(3), 338-353.
+[DuboisPrade1978] Dubois, D., & Prade, H. (1978). Operations on fuzzy numbers.
+    International Journal of Systems Science, 9(6), 613-626.
+[DuboisPrade1987] Dubois, D., & Prade, H. (1987). The mean value of a fuzzy number.
+    Fuzzy Sets and Systems, 24(3), 279-300.
+[Heilpern1992] Heilpern, S. (1992). The expected value of a fuzzy number. Fuzzy Sets and
+    Systems, 47(1), 81-86.
+[DelgadoVilaVoxman1998] Delgado, M., Vila, M. A., & Voxman, W. (1998). On a canonical
+    representation of fuzzy numbers. Fuzzy Sets and Systems, 93(1), 125-135.
+[Coroianu2013] Coroianu, L., Gagolewski, M., & Grzegorzewski, P. (2013). Nearest
+    piecewise linear approximation of fuzzy numbers. Fuzzy Sets and Systems, 233, 26-51.
+[Harris2020] Harris, C. R., et al. (2020). Array programming with NumPy. Nature, 585,
+    357-362.
 """
 from __future__ import annotations
 
@@ -74,7 +90,7 @@ class FuzzySample:
 
     @property
     def expected_value(self):
-        """Dubois-Prade expected value: integral over alpha of the cut midpoints."""
+        """Dubois-Prade expected value: integral over alpha of the cut midpoints [DuboisPrade1987; Heilpern1992]."""
         return self._integrals()[1]
 
     @property
@@ -106,12 +122,12 @@ class FuzzySample:
 
     @property
     def value(self):
-        """Delgado-Vila-Voxman value: integral of alpha * (lower + upper)."""
+        """Delgado-Vila-Voxman value: integral of alpha * (lower + upper) [DelgadoVilaVoxman1998]."""
         return self._weighted(lambda a: a)[0]
 
     @property
     def ambiguity(self):
-        """Delgado-Vila-Voxman ambiguity: integral of alpha * (upper - lower)."""
+        """Delgado-Vila-Voxman ambiguity: integral of alpha * (upper - lower) [DelgadoVilaVoxman1998]."""
         return self._weighted(lambda a: a)[1]
 
     @property
@@ -182,7 +198,7 @@ class FuzzySample:
         return div(other, self)
 
     def apply(self, func, increasing=True, levels=101):
-        """Image of every number under a monotone function (extension principle)."""
+        """Image of every number under a monotone function (extension principle) [Zadeh1975; Nguyen1978]."""
         from .arithmetic import apply
         return apply(self, func, increasing=increasing, levels=levels)
 
@@ -245,7 +261,7 @@ class FuzzySample:
 
 
 class LRSample(FuzzySample):
-    """``n`` LR fuzzy numbers with power shapes.
+    """``n`` LR fuzzy numbers with power shapes [DuboisPrade1978].
 
     Number i has core ``[core_lower[i], core_upper[i]]``, spreads
     ``left_spread[i], right_spread[i] >= 0`` and alpha-cuts::
@@ -371,7 +387,7 @@ class LRSample(FuzzySample):
 
 
 class AlphaCutSample(FuzzySample):
-    """``n`` fuzzy numbers given by alpha-cuts on common levels.
+    """``n`` fuzzy numbers given by alpha-cuts on common levels (PLFN) [Coroianu2013].
 
     ``alphas`` must increase strictly from 0 to 1; ``lower`` and ``upper`` have
     shape (n, K). Between levels the cuts are linearly interpolated, so the

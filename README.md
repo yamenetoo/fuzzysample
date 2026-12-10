@@ -7,7 +7,7 @@
 [![Tests](https://github.com/yamenetoo/fuzzysample/actions/workflows/tests.yml/badge.svg)](https://github.com/yamenetoo/fuzzysample/actions/workflows/tests.yml)
 [![Python](https://img.shields.io/badge/python-3.10%20%7C%203.12%20%7C%203.13-blue.svg)](https://github.com/yamenetoo/fuzzysample)
 [![License: MIT](https://img.shields.io/badge/license-MIT-green.svg)](LICENSE)
-[![Version](https://img.shields.io/badge/version-0.4.0-orange.svg)](CHANGELOG.md)
+[![Version](https://img.shields.io/badge/version-0.4.1-orange.svg)](CHANGELOG.md)
 
 </div>
 
@@ -45,12 +45,14 @@ truth. Every theoretical guarantee stated in the documentation is backed by a nu
 4. [Working with fuzzy samples](#working-with-fuzzy-samples)
 5. [Interval-valued fuzzy numbers](#interval-valued-fuzzy-numbers)
 6. [API reference](#api-reference)
-7. [Theoretical background](#theoretical-background)
-8. [Related software](#related-software)
-9. [Testing](#testing)
-10. [Citation](#citation)
-11. [Contributing](#contributing)
-12. [License](#license)
+7. [Distances between fuzzy numbers](#distances-between-fuzzy-numbers)
+8. [Theoretical background](#theoretical-background)
+9. [Related software](#related-software)
+10. [Testing](#testing)
+11. [Citation](#citation)
+12. [References](#references)
+13. [Contributing](#contributing)
+14. [License](#license)
 
 ## Installation
 
@@ -241,14 +243,14 @@ Crisp distances return an array; fuzzy distances return an `AlphaCutSample`.
 
 | Function | Type | Definition | Reference |
 |----------|------|------------|-----------|
-| `bertoluzza(a, b, theta)` | crisp metric | [∫ (Δmid² + θ Δspr²) dα]^½ | Bertoluzza et al. (1995); Trutschnig et al. (2009) |
-| `rho2(a, b)` | crisp metric | `bertoluzza` with θ = 1 | Diamond & Kloeden (1990) |
-| `hausdorff_sup(a, b)` | crisp metric | sup_α max(\|ΔA^L_α\|, \|ΔA^U_α\|) | Puri & Ralescu (1986) |
-| `grzegorzewski(a, b, p, q)` | crisp metric | [(1−q)∫\|ΔA^L\|^p + q∫\|ΔA^U\|^p]^{1/p}, p ∈ [1, ∞] | Grzegorzewski (1998) |
-| `signed_distance(a, b)` | signed, ranking | ½∫ (A^L + A^U − B^L − B^U) dα | Yao & Wu (2000) |
-| `hesamian(a, b)` | crisp metric | ∫₀¹ ∫ \|A_β − B_β\| f_α(β) dβ dα on α-values | Hesamian (2020) |
-| `hesamian_fuzzy(a, b)` | fuzzy distance | fuzzy version of the above; core = `hesamian` | Hesamian (2020) |
-| `fuzzy_absolute_error(a, b)` | fuzzy distance | \|A ⊖_G B\| | Hesamian & Akbari (2018) |
+| `bertoluzza(a, b, theta)` | crisp metric | [∫ (Δmid² + θ Δspr²) dα]^½ | [Bertoluzza1995], [Trutschnig2009] |
+| `rho2(a, b)` | crisp metric | `bertoluzza` with θ = 1 | [DiamondKloeden1990] |
+| `hausdorff_sup(a, b)` | crisp metric | sup_α max(\|ΔA^L_α\|, \|ΔA^U_α\|) | [PuriRalescu1986] |
+| `grzegorzewski(a, b, p, q)` | crisp metric | [(1−q)∫\|ΔA^L\|^p + q∫\|ΔA^U\|^p]^{1/p}, p ∈ [1, ∞] | [Grzegorzewski1998] |
+| `signed_distance(a, b)` | signed, ranking | ½∫ (A^L + A^U − B^L − B^U) dα | [YaoWu2000] |
+| `hesamian(a, b)` | crisp metric | ∫₀¹ ∫ \|A_β − B_β\| f_α(β) dβ dα on α-values | [Hesamian2020] |
+| `hesamian_fuzzy(a, b)` | fuzzy distance | fuzzy version of the above; core = `hesamian` | [Hesamian2020] |
+| `fuzzy_absolute_error(a, b)` | fuzzy distance | \|A ⊖_G B\| | [HesamianAkbari2018] |
 
 Here A_β denotes the *α-values* of A (`alpha_values`): A_β = A^L_{2β} for β ≤ ½ and
 A^U_{2(1−β)} for β ≥ ½. The generalised difference `generalized_difference(a, b)` has
@@ -314,16 +316,18 @@ pip install -e ".[test]"
 pytest
 ```
 
-The test suite (56 tests) runs on Python 3.10, 3.12 and 3.13 through continuous
+The test suite (57 tests) runs on Python 3.10, 3.12 and 3.13 through continuous
 integration. Each theorem in [`docs/theory.md`](docs/theory.md) has a corresponding
 numerical test.
 
 ## Citation
 
-If you use `fuzzysample` in academic work, please cite it as follows:
+If you use `fuzzysample` in academic work, please cite it as follows (also available as
+`fuzzysample.cite()` and `fuzzysample.BIBTEX`), together with the original works behind the
+methods you use (see [References](#references)):
 
 > AL-Mohamad, M. Y. (2026). *fuzzysample: Simulation and inference for random fuzzy
-> numbers from a given probability distribution* (Version 0.4.0) [Computer software].
+> numbers from a given probability distribution* (Version 0.4.1) [Computer software].
 > https://github.com/yamenetoo/fuzzysample
 
 ```bibtex
@@ -332,19 +336,70 @@ If you use `fuzzysample` in academic work, please cite it as follows:
   title   = {fuzzysample: Simulation and inference for random fuzzy numbers
              from a given probability distribution},
   year    = {2026},
-  version = {0.4.0},
+  version = {0.4.1},
   url     = {https://github.com/yamenetoo/fuzzysample}
 }
 ```
 
-## References for the distances
+## References
 
-- Bertoluzza, C., Corral, N., & Salas, A. (1995). On a new class of distances between fuzzy numbers. *Mathware & Soft Computing*, 2, 71–84.
-- Grzegorzewski, P. (1998). Metrics and orders in space of fuzzy numbers. *Fuzzy Sets and Systems*, 97(1), 83–94.
-- Hesamian, G. (2020). A fuzzy distance measure for fuzzy numbers. *Control and Optimization in Applied Mathematics*, 5(1).
-- Hesamian, G., & Akbari, M. G. (2018). Fuzzy absolute error distance measure based on a generalised difference operation. *International Journal of Systems Science*, 49(11), 2454–2462. https://doi.org/10.1080/00207721.2018.1505002
-- Trutschnig, W., González-Rodríguez, G., Colubi, A., & Gil, M. Á. (2009). A new family of metrics for compact, convex (fuzzy) sets based on a generalized concept of mid and spread. *Information Sciences*, 179, 3964–3972.
-- Yao, J.-S., & Wu, K. (2000). Ranking fuzzy numbers based on decomposition principle and signed distance. *Fuzzy Sets and Systems*, 116, 275–288.
+Source code docstrings cite these works by key, e.g. `[HesamianAkbari2018]`. The full
+reference for any key is returned by `fuzzysample.cite(key)`; `fuzzysample.cite()` returns
+the citation of the package itself.
+
+### Fuzzy sets, fuzzy numbers and the extension principle
+
+- **[Zadeh1965]** Zadeh, L. A. (1965). Fuzzy sets. Information and Control, 8(3), 338-353.
+- **[Zadeh1975]** Zadeh, L. A. (1975). The concept of a linguistic variable and its application to approximate reasoning – I. Information Sciences, 8(3), 199-249.
+- **[Nguyen1978]** Nguyen, H. T. (1978). A note on the extension principle for fuzzy sets. Journal of Mathematical Analysis and Applications, 64(2), 369-380.
+- **[DuboisPrade1978]** Dubois, D., & Prade, H. (1978). Operations on fuzzy numbers. International Journal of Systems Science, 9(6), 613-626.
+- **[DuboisPrade1987]** Dubois, D., & Prade, H. (1987). The mean value of a fuzzy number. Fuzzy Sets and Systems, 24(3), 279-300.
+- **[Heilpern1992]** Heilpern, S. (1992). The expected value of a fuzzy number. Fuzzy Sets and Systems, 47(1), 81-86.
+- **[DelgadoVilaVoxman1998]** Delgado, M., Vila, M. A., & Voxman, W. (1998). On a canonical representation of fuzzy numbers. Fuzzy Sets and Systems, 93(1), 125-135.
+- **[Coroianu2013]** Coroianu, L., Gagolewski, M., & Grzegorzewski, P. (2013). Nearest piecewise linear approximation of fuzzy numbers. Fuzzy Sets and Systems, 233, 26-51.
+- **[Hukuhara1967]** Hukuhara, M. (1967). Integration des applications mesurables dont la valeur est un compact convexe. Funkcialaj Ekvacioj, 10, 205-223.
+- **[Stefanini2010]** Stefanini, L. (2010). A generalization of Hukuhara difference and division for interval and fuzzy arithmetic. Fuzzy Sets and Systems, 161(11), 1564-1584.
+
+### Fuzzy random variables: ontic and epistemic views
+
+- **[Kwakernaak1978]** Kwakernaak, H. (1978). Fuzzy random variables – I. Definitions and theorems. Information Sciences, 15(1), 1-29.
+- **[PuriRalescu1986]** Puri, M. L., & Ralescu, D. A. (1986). Fuzzy random variables. Journal of Mathematical Analysis and Applications, 114(2), 409-422.
+- **[CousoDubois2014]** Couso, I., & Dubois, D. (2014). Statistical reasoning with set-valued information: Ontic vs. epistemic views. International Journal of Approximate Reasoning, 55(7), 1502-1518.
+
+### Distances and differences of fuzzy numbers
+
+- **[DiamondKloeden1990]** Diamond, P., & Kloeden, P. (1990). Metric spaces of fuzzy sets. Fuzzy Sets and Systems, 35(2), 241-249.
+- **[Bertoluzza1995]** Bertoluzza, C., Corral, N., & Salas, A. (1995). On a new class of distances between fuzzy numbers. Mathware & Soft Computing, 2(2), 71-84.
+- **[Grzegorzewski1998]** Grzegorzewski, P. (1998). Metrics and orders in space of fuzzy numbers. Fuzzy Sets and Systems, 97(1), 83-94.
+- **[YaoWu2000]** Yao, J.-S., & Wu, K. (2000). Ranking fuzzy numbers based on decomposition principle and signed distance. Fuzzy Sets and Systems, 116(2), 275-288.
+- **[Trutschnig2009]** Trutschnig, W., Gonzalez-Rodriguez, G., Colubi, A., & Gil, M. A. (2009). A new family of metrics for compact, convex (fuzzy) sets based on a generalized concept of mid and spread. Information Sciences, 179(23), 3964-3972.
+- **[HesamianAkbari2018]** Hesamian, G., & Akbari, M. G. (2018). Fuzzy absolute error distance measure based on a generalised difference operation. International Journal of Systems Science, 49(11), 2454-2462. [https://doi.org/10.1080/00207721.2018.1505002](https://doi.org/10.1080/00207721.2018.1505002)
+- **[Hesamian2020]** Hesamian, G. (2020). A fuzzy distance measure for fuzzy numbers. Control and Optimization in Applied Mathematics, 5(1).
+
+### Statistics of fuzzy data and the epistemic bootstrap
+
+- **[Frechet1948]** Frechet, M. (1948). Les elements aleatoires de nature quelconque dans un espace distancie. Annales de l'Institut Henri Poincare, 10(4), 215-310.
+- **[Korner1997]** Korner, R. (1997). On the variance of fuzzy random variables. Fuzzy Sets and Systems, 92(1), 83-93.
+- **[Sinova2012]** Sinova, B., Gil, M. A., Colubi, A., & Van Aelst, S. (2012). The median of a random fuzzy number. The 1-norm distance approach. Fuzzy Sets and Systems, 200, 99-115.
+- **[Efron1979]** Efron, B. (1979). Bootstrap methods: Another look at the jackknife. The Annals of Statistics, 7(1), 1-26.
+- **[GrzegorzewskiRomaniuk2022]** Grzegorzewski, P., & Romaniuk, M. (2022). Bootstrap methods for epistemic fuzzy data. International Journal of Applied Mathematics and Computer Science, 32(2), 285-297. [https://doi.org/10.34768/amcs-2022-0021](https://doi.org/10.34768/amcs-2022-0021)
+- **[GrzegorzewskiRomaniuk2024]** Grzegorzewski, P., & Romaniuk, M. (2024). Bootstrapped tests for epistemic fuzzy data. International Journal of Applied Mathematics and Computer Science, 34(2), 277-289.
+- **[Romaniuk2024]** Romaniuk, M., Grzegorzewski, P., & Parchami, A. (2024). FuzzySimRes: Epistemic bootstrap – an efficient tool for statistical inference based on imprecise data. The R Journal, 16(1).
+- **[Nelsen2006]** Nelsen, R. B. (2006). An Introduction to Copulas (2nd ed.). Springer.
+
+### Interval-valued fuzzy numbers
+
+- **[Gorzalczany1987]** Gorzalczany, M. B. (1987). A method of inference in approximate reasoning based on interval-valued fuzzy sets. Fuzzy Sets and Systems, 21(1), 1-17.
+- **[WangLi1998]** Wang, G., & Li, X. (1998). The applications of interval-valued fuzzy numbers and interval-distribution numbers. Fuzzy Sets and Systems, 98(3), 331-335.
+- **[Mendel2006]** Mendel, J. M., John, R. I., & Liu, F. (2006). Interval type-2 fuzzy logic systems made simple. IEEE Transactions on Fuzzy Systems, 14(6), 808-821.
+- **[Torkian2014]** Torkian, F., Arefi, M., & Akbari, M. G. (2014). Multivariate least squares regression using interval-valued fuzzy data and based on extended Yao-Wu signed distance. International Journal of Computational Intelligence Systems, 7(1), 172-185.
+- **[AkbariHesamian2018]** Akbari, M. G., & Hesamian, G. (2018). Signed-distance measures oriented to rank interval-valued fuzzy numbers. IEEE Transactions on Fuzzy Systems, 26(6), 3506-3513.
+- **[HesamianAkbari2020]** Hesamian, G., & Akbari, M. G. (2020). An interval-valued fuzzy distance measure between two interval-valued fuzzy numbers. Computational and Applied Mathematics, 39(1). [https://doi.org/10.1007/s40314-019-1005-3](https://doi.org/10.1007/s40314-019-1005-3)
+
+### Software
+
+- **[Harris2020]** Harris, C. R., et al. (2020). Array programming with NumPy. Nature, 585, 357-362.
+- **[Virtanen2020]** Virtanen, P., et al. (2020). SciPy 1.0: Fundamental algorithms for scientific computing in Python. Nature Methods, 17, 261-272.
 
 ## Contributing
 

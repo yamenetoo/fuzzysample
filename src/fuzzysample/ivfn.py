@@ -15,6 +15,27 @@ h = 1 and Ã⁻ = Ã⁺ an IVFN reduces to an ordinary fuzzy number.
 
 Arithmetic follows the extension principle applied to the lower and upper
 functions separately (lower height of a result = min of the heights).
+
+References
+----------
+[Gorzalczany1987] Gorzalczany, M. B. (1987). A method of inference in approximate
+    reasoning based on interval-valued fuzzy sets. Fuzzy Sets and Systems, 21(1), 1-17.
+[WangLi1998] Wang, G., & Li, X. (1998). The applications of interval-valued fuzzy
+    numbers and interval-distribution numbers. Fuzzy Sets and Systems, 98(3), 331-335.
+[Mendel2006] Mendel, J. M., John, R. I., & Liu, F. (2006). Interval type-2 fuzzy logic
+    systems made simple. IEEE Transactions on Fuzzy Systems, 14(6), 808-821.
+[YaoWu2000] Yao, J.-S., & Wu, K. (2000). Ranking fuzzy numbers based on decomposition
+    principle and signed distance. Fuzzy Sets and Systems, 116(2), 275-288.
+[Torkian2014] Torkian, F., Arefi, M., & Akbari, M. G. (2014). Multivariate least squares
+    regression using interval-valued fuzzy data and based on extended Yao-Wu signed
+    distance. International Journal of Computational Intelligence Systems, 7(1),
+    172-185.
+[AkbariHesamian2018] Akbari, M. G., & Hesamian, G. (2018). Signed-distance measures
+    oriented to rank interval-valued fuzzy numbers. IEEE Transactions on Fuzzy Systems,
+    26(6), 3506-3513.
+[HesamianAkbari2020] Hesamian, G., & Akbari, M. G. (2020). An interval-valued fuzzy
+    distance measure between two interval-valued fuzzy numbers. Computational and
+    Applied Mathematics, 39(1). https://doi.org/10.1007/s40314-019-1005-3
 """
 from __future__ import annotations
 
@@ -42,7 +63,8 @@ def _rescale(lower, h_old, h_new, levels=_LEVELS):
 
 
 class IVFNSample:
-    """``n`` interval-valued fuzzy numbers [lower, upper] with lower height ``height``."""
+    """``n`` interval-valued fuzzy numbers [lower, upper] with lower height ``height``
+    [Gorzalczany1987; WangLi1998]."""
 
     def __init__(self, upper, lower=None, height=1.0, check=True, tol=1e-9):
         if not isinstance(upper, FuzzySample):
@@ -121,7 +143,7 @@ class IVFNSample:
 
     @property
     def fou_area(self):
-        """Area of the footprint of uncertainty: ∫ (μ⁺ − μ⁻) dx."""
+        """Area of the footprint of uncertainty: ∫ (μ⁺ − μ⁻) dx [Mendel2006]."""
         return self.upper.area - self.height * self.lower.area
 
     @property
@@ -130,7 +152,7 @@ class IVFNSample:
         return self.lower.expected_value, self.upper.expected_value
 
     def signed_value(self):
-        """Signed distance from 0: mean of the Yao–Wu values of the two functions."""
+        """Signed distance from 0: mean of the Yao–Wu values of the two functions [YaoWu2000; Torkian2014]."""
         return 0.5 * (ds.signed_distance(self.lower, 0.0) + ds.signed_distance(self.upper, 0.0))
 
     def describe(self):
@@ -289,7 +311,10 @@ def ivfn_hausdorff(a, b):
 
 
 def ivfn_signed_distance(a, b):
-    """Signed distance: mean of the Yao–Wu signed distances of the two functions."""
+    """Signed distance: mean of the Yao–Wu signed distances of the two functions
+    [YaoWu2000; Torkian2014]. For the alpha-beta-value signed distances of
+    [AkbariHesamian2018] and the interval-valued fuzzy distance of [HesamianAkbari2020],
+    see those papers."""
     a, b = _as_ivfn(a), _as_ivfn(b)
     return 0.5 * (ds.signed_distance(a.lower, b.lower) + ds.signed_distance(a.upper, b.upper))
 

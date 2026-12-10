@@ -6,6 +6,32 @@
 * Epistemic view (a fuzzy number is an imprecise perception of a crisp value):
   the epistemic bootstrap of Grzegorzewski & Romaniuk, which turns the fuzzy
   sample into many crisp samples, and estimates and tests built on it.
+
+References
+----------
+[PuriRalescu1986] Puri, M. L., & Ralescu, D. A. (1986). Fuzzy random variables. Journal
+    of Mathematical Analysis and Applications, 114(2), 409-422.
+[Frechet1948] Frechet, M. (1948). Les elements aleatoires de nature quelconque dans un
+    espace distancie. Annales de l'Institut Henri Poincare, 10(4), 215-310.
+[Korner1997] Korner, R. (1997). On the variance of fuzzy random variables. Fuzzy Sets
+    and Systems, 92(1), 83-93.
+[Sinova2012] Sinova, B., Gil, M. A., Colubi, A., & Van Aelst, S. (2012). The median of a
+    random fuzzy number. The 1-norm distance approach. Fuzzy Sets and Systems, 200,
+    99-115.
+[Efron1979] Efron, B. (1979). Bootstrap methods: Another look at the jackknife. The
+    Annals of Statistics, 7(1), 1-26.
+[CousoDubois2014] Couso, I., & Dubois, D. (2014). Statistical reasoning with set-valued
+    information: Ontic vs. epistemic views. International Journal of Approximate
+    Reasoning, 55(7), 1502-1518.
+[GrzegorzewskiRomaniuk2022] Grzegorzewski, P., & Romaniuk, M. (2022). Bootstrap methods
+    for epistemic fuzzy data. International Journal of Applied Mathematics and Computer
+    Science, 32(2), 285-297. https://doi.org/10.34768/amcs-2022-0021
+[GrzegorzewskiRomaniuk2024] Grzegorzewski, P., & Romaniuk, M. (2024). Bootstrapped tests
+    for epistemic fuzzy data. International Journal of Applied Mathematics and Computer
+    Science, 34(2), 277-289.
+[Romaniuk2024] Romaniuk, M., Grzegorzewski, P., & Parchami, A. (2024). FuzzySimRes:
+    Epistemic bootstrap - an efficient tool for statistical inference based on imprecise
+    data. The R Journal, 16(1).
 """
 from __future__ import annotations
 
@@ -21,7 +47,7 @@ from .numbers import AlphaCutSample, LRSample
 # ontic statistics
 # ----------------------------------------------------------------------------
 def mean(sample):
-    """Fuzzy (Aumann) sample mean: the cut-wise average, a single fuzzy number."""
+    """Fuzzy (Aumann) sample mean: the cut-wise average, a single fuzzy number [PuriRalescu1986]."""
     if isinstance(sample, LRSample) and np.unique(sample.left_shape).size == 1 \
             and np.unique(sample.right_shape).size == 1:
         return LRSample(sample.core_lower.mean(), sample.core_upper.mean(),
@@ -33,13 +59,13 @@ def mean(sample):
 
 
 def variance(sample, theta=1.0 / 3.0, ddof=1):
-    """Frechet variance: average squared Bertoluzza distance to the fuzzy mean."""
+    """Frechet variance: average squared Bertoluzza distance to the fuzzy mean [Frechet1948; Korner1997]."""
     d = bertoluzza(sample, mean(sample), theta=theta)
     return float(np.sum(d**2) / (sample.n - ddof))
 
 
 def median(sample, levels=None):
-    """Cut-wise median of the endpoints (a fuzzy number)."""
+    """Cut-wise median of the endpoints (a fuzzy number) [Sinova2012]."""
     al = _levels(sample) if levels is None else np.linspace(0, 1, levels)
     lo, up = sample.alpha_cut(al)
     return AlphaCutSample(al, np.median(lo, axis=0, keepdims=True),
@@ -50,7 +76,7 @@ def median(sample, levels=None):
 # epistemic bootstrap
 # ----------------------------------------------------------------------------
 def epistemic_bootstrap(sample, B=1, method="standard", resample=False, seed=None):
-    """Crisp samples drawn from a fuzzy sample (shape (B, n)).
+    """Crisp samples drawn from a fuzzy sample (shape (B, n)) [GrzegorzewskiRomaniuk2022; Efron1979].
 
     For each number a level alpha ~ U(0, 1) is drawn, then a point uniformly
     in that alpha-cut ("standard"). With ``method="antithetic"`` each draw x is
@@ -79,7 +105,7 @@ def epistemic_bootstrap(sample, B=1, method="standard", resample=False, seed=Non
 
 
 def epistemic_estimate(sample, statistic=np.mean, B=500, method="standard", seed=None):
-    """Point estimate (average over bootstrap crisp samples) and its spread.
+    """Point estimate (average over bootstrap crisp samples) and its spread [GrzegorzewskiRomaniuk2022].
 
     Returns a dict with ``estimate``, ``sd`` (spread caused by imprecision)
     and the ``replicates``.
@@ -90,7 +116,7 @@ def epistemic_estimate(sample, statistic=np.mean, B=500, method="standard", seed
 
 
 def epistemic_test(sample, dist=None, other=None, B=200, test="ks", seed=None):
-    """Goodness-of-fit (one sample, ``dist``) or two-sample (``other``) test.
+    """Goodness-of-fit (one sample, ``dist``) or two-sample (``other``) test [GrzegorzewskiRomaniuk2024].
 
     The test is run on B epistemic-bootstrap crisp samples; the result reports
     the mean and median p-value and the range of p-values, i.e. how much the
@@ -117,7 +143,7 @@ def epistemic_test(sample, dist=None, other=None, B=200, test="ks", seed=None):
 
 
 def fit_epistemic(sample, family, B=100, method="standard", seed=None, **fit_kwargs):
-    """Fit a scipy.stats family to fuzzy data by averaging MLE over bootstrap samples.
+    """Fit a scipy.stats family to fuzzy data by averaging MLE over bootstrap samples [GrzegorzewskiRomaniuk2022].
 
     Returns a dict with the averaged parameters, their spread and replicates.
     """

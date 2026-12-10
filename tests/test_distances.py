@@ -79,3 +79,10 @@ def test_distance_matrix_names():
     for m in fs.distances.METRICS:
         D = fs.distance_matrix(s, metric=m)
         assert D.shape == (5, 5) and np.allclose(np.diag(D), 0, atol=1e-9)
+
+
+def test_references():
+    assert "Hesamian" in fs.cite("HesamianAkbari2018")
+    assert "fuzzysample" in fs.cite() and "@software" in fs.BIBTEX
+    with pytest.raises(KeyError):
+        fs.cite("Nobody1900")

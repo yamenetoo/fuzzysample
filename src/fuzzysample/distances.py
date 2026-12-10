@@ -17,6 +17,30 @@ With mid(alpha) = (lower + upper) / 2 and spr(alpha) = (upper - lower) / 2:
 
 Every function works element-wise (A_i against B_i, with broadcasting of
 length-1 samples) and integrates on a fine grid of levels.
+
+References
+----------
+[DiamondKloeden1990] Diamond, P., & Kloeden, P. (1990). Metric spaces of fuzzy sets.
+    Fuzzy Sets and Systems, 35(2), 241-249.
+[Bertoluzza1995] Bertoluzza, C., Corral, N., & Salas, A. (1995). On a new class of
+    distances between fuzzy numbers. Mathware & Soft Computing, 2(2), 71-84.
+[Grzegorzewski1998] Grzegorzewski, P. (1998). Metrics and orders in space of fuzzy
+    numbers. Fuzzy Sets and Systems, 97(1), 83-94.
+[YaoWu2000] Yao, J.-S., & Wu, K. (2000). Ranking fuzzy numbers based on decomposition
+    principle and signed distance. Fuzzy Sets and Systems, 116(2), 275-288.
+[Trutschnig2009] Trutschnig, W., Gonzalez-Rodriguez, G., Colubi, A., & Gil, M. A.
+    (2009). A new family of metrics for compact, convex (fuzzy) sets based on a
+    generalized concept of mid and spread. Information Sciences, 179(23), 3964-3972.
+[Hukuhara1967] Hukuhara, M. (1967). Integration des applications mesurables dont la
+    valeur est un compact convexe. Funkcialaj Ekvacioj, 10, 205-223.
+[Stefanini2010] Stefanini, L. (2010). A generalization of Hukuhara difference and
+    division for interval and fuzzy arithmetic. Fuzzy Sets and Systems, 161(11),
+    1564-1584.
+[HesamianAkbari2018] Hesamian, G., & Akbari, M. G. (2018). Fuzzy absolute error distance
+    measure based on a generalised difference operation. International Journal of
+    Systems Science, 49(11), 2454-2462. https://doi.org/10.1080/00207721.2018.1505002
+[Hesamian2020] Hesamian, G. (2020). A fuzzy distance measure for fuzzy numbers. Control
+    and Optimization in Applied Mathematics, 5(1).
 """
 from __future__ import annotations
 
@@ -33,7 +57,7 @@ def _grid(a, b, levels):
 
 
 def bertoluzza(a, b, theta=1.0 / 3.0, levels=401):
-    """Bertoluzza-type mid/spread distance d_theta (theta > 0)."""
+    """Bertoluzza-type mid/spread distance d_theta (theta > 0) [Bertoluzza1995; Trutschnig2009]."""
     al, la, ua, lb, ub = _grid(a, b, levels)
     dmid = (la + ua - lb - ub) / 2
     dspr = (ua - la - ub + lb) / 2
@@ -41,18 +65,18 @@ def bertoluzza(a, b, theta=1.0 / 3.0, levels=401):
 
 
 def rho2(a, b, levels=401):
-    """L2 metric between fuzzy numbers (d_theta with theta = 1)."""
+    """L2 metric between fuzzy numbers (d_theta with theta = 1) [DiamondKloeden1990]."""
     return bertoluzza(a, b, theta=1.0, levels=levels)
 
 
 def hausdorff_sup(a, b, levels=401):
-    """Supremum over alpha of the Hausdorff distance between the alpha-cuts."""
+    """Supremum over alpha of the Hausdorff distance between the alpha-cuts [PuriRalescu1986]."""
     _, la, ua, lb, ub = _grid(a, b, levels)
     return np.max(np.maximum(np.abs(la - lb), np.abs(ua - ub)), axis=1)
 
 
 def grzegorzewski(a, b, p=2.0, q=0.5, levels=401):
-    """L_p distance D_{p,q} of Grzegorzewski (1998) on alpha-cut endpoints.
+    """L_p distance D_{p,q} of Grzegorzewski (1998) on alpha-cut endpoints [Grzegorzewski1998].
 
     D_{p,q}(A, B) = [ (1 - q) int |A^L - B^L|^p + q int |A^U - B^U|^p ]^(1/p),
     1 <= p < inf, 0 <= q <= 1; p = inf gives
@@ -68,7 +92,7 @@ def grzegorzewski(a, b, p=2.0, q=0.5, levels=401):
 
 
 def signed_distance(a, b, levels=401):
-    """Signed distance of Yao & Wu (2000): 1/2 int (A^L + A^U - B^L - B^U) d alpha.
+    """Signed distance of Yao & Wu (2000) [YaoWu2000]: 1/2 int (A^L + A^U - B^L - B^U) d alpha.
 
     Positive when A lies to the right of B; d(A, 0) ranks fuzzy numbers.
     """
@@ -80,7 +104,7 @@ def signed_distance(a, b, levels=401):
 # alpha-values (Hesamian 2020; Hesamian & Akbari 2018)
 # ----------------------------------------------------------------------------
 def alpha_values(a, betas=None):
-    """alpha-values of a fuzzy number: one non-decreasing function on [0, 1].
+    """alpha-values of a fuzzy number: one non-decreasing function on [0, 1] [Hesamian2020].
 
     A_beta = A^L_{2 beta} for beta <= 1/2 and A^U_{2(1 - beta)} for beta >= 1/2,
     so A_0 and A_1 are the ends of the support and A_{1/2} the core.
@@ -101,7 +125,7 @@ def _gl(m=64):
 
 
 def hesamian(a, b, nodes=64):
-    """Crisp distance d_a of Hesamian (2020), Theorem 1.
+    """Crisp distance d_a of Hesamian (2020), Theorem 1 [Hesamian2020].
 
     d_a(A, B) = int_0^1 g(alpha) d alpha,
     g(alpha) = int_{alpha/2}^{1-alpha/2} |A_beta - B_beta| f_alpha(beta) d beta,
@@ -135,7 +159,7 @@ def _g_matrix(betas, alphas):
 
 
 def hesamian_fuzzy(a, b, levels=101, grid=1601):
-    """Fuzzy distance tilde d_a of Hesamian (2020), Lemma 2, as an AlphaCutSample.
+    """Fuzzy distance tilde d_a of Hesamian (2020), Lemma 2, as an AlphaCutSample [Hesamian2020].
 
     In alpha-values, (tilde d_a)_alpha is the average of g over [0, 2 alpha]
     (alpha <= 1/2) or over [2 alpha - 1, 1] (alpha >= 1/2), so its core is the
@@ -164,7 +188,9 @@ def hesamian_fuzzy(a, b, levels=101, grid=1601):
 
 
 def generalized_difference(a, b, levels=101, grid=1601):
-    """Generalised difference A (-)_G B (Hesamian & Akbari 2018) as an AlphaCutSample.
+    """Generalised difference A (-)_G B (Hesamian & Akbari 2018) as an AlphaCutSample
+    [HesamianAkbari2018]; compare the (generalised) Hukuhara difference [Hukuhara1967;
+    Stefanini2010].
 
     With f(beta) = A_beta - B_beta in alpha-values, the alpha-cut of A (-)_G B is
     [min f, max f] over beta in [alpha/2, 1 - alpha/2]: the alpha-values are
@@ -191,7 +217,7 @@ def generalized_difference(a, b, levels=101, grid=1601):
 
 
 def fuzzy_abs(a, levels=101):
-    """Absolute value |A| by alpha-cuts: |[l, u]| = [max(0, l, -u), max(|l|, |u|)]."""
+    """Absolute value |A| by alpha-cuts: |[l, u]| = [max(0, l, -u), max(|l|, |u|)] [HesamianAkbari2018]."""
     al = _levels(a, levels=levels)
     lo, up = _cuts(a, al)
     lower = np.maximum(0.0, np.maximum(lo, -up))
@@ -200,7 +226,7 @@ def fuzzy_abs(a, levels=101):
 
 
 def fuzzy_absolute_error(a, b, levels=101, grid=1601):
-    """Fuzzy absolute error distance |A (-)_G B| (Hesamian & Akbari 2018), a fuzzy number."""
+    """Fuzzy absolute error distance |A (-)_G B|, a fuzzy number [HesamianAkbari2018]."""
     return fuzzy_abs(generalized_difference(a, b, levels=levels, grid=grid), levels=levels)
 
 

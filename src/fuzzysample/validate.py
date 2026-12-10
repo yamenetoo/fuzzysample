@@ -1,4 +1,9 @@
-"""Checks that a generated fuzzy sample does what it claims."""
+"""Checks that a generated fuzzy sample does what it claims.
+References
+----------
+[Virtanen2020] Virtanen, P., et al. (2020). SciPy 1.0: Fundamental algorithms for
+    scientific computing in Python. Nature Methods, 17, 261-272.
+"""
 from __future__ import annotations
 
 import numpy as np
