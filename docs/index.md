@@ -1,3 +1,5 @@
+<p align="center"><img src="logo/icon.svg" alt="fuzzysample logo" width="120"></p>
+
 # fuzzysample documentation
 
 `fuzzysample` simulates samples of fuzzy numbers whose randomness is tied to a given probability distribution in an exact and verifiable way, and provides the arithmetic, distances and statistical methods needed to analyse them.

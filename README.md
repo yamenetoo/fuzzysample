@@ -1,6 +1,9 @@
 <div align="center">
 
-# fuzzysample
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/logo/logo-dark.svg">
+  <img src="docs/logo/logo-light.svg" alt="fuzzysample" width="520">
+</picture>
 
 **Random fuzzy numbers from a given probability distribution: simulation, arithmetic and inference in Python**
 
