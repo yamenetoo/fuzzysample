@@ -1,4 +1,4 @@
-<p align="center"><img src="logo/icon.svg" alt="fuzzysample logo" width="120"></p>
+<p align="center"><img src="../logo/icon.svg" alt="fuzzysample logo" width="120"></p>
 
 # مستندات fuzzysample
 
