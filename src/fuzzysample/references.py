@@ -131,6 +131,81 @@ REFERENCES = {
                   "Sets and Systems, 95(3), 307-317."),
     "AbbasbandyAsady2006": ("Abbasbandy, S., & Asady, B. (2006). Ranking of fuzzy numbers by sign distance."
                             " Information Sciences, 176(16), 2405-2416."),
+    # --- Parchami and co-authors: fuzzy statistics and fuzzy quality ------------
+    "ParchamiCalculator2019": ("Parchami, A. (2019). Calculator for fuzzy numbers. Complex & "
+                               "Intelligent Systems, 5(3), 331-342."),
+    "ParchamiPackages2017": ("Parchami, A. (2017). FPV, Fuzzy.p.value and FuzzyNumbers.Ext.2. "
+                             "R packages, CRAN."),
+    "FilzmoserViertl2004": ("Filzmoser, P., & Viertl, R. (2004). Testing hypotheses with fuzzy data: "
+                            "The fuzzy p-value. Metrika, 59(1), 21-29."),
+    "Parchami2010": ("Parchami, A., Taheri, S. M., & Mashinchi, M. (2010). Fuzzy p-value in testing "
+                     "fuzzy hypotheses with crisp data. Statistical Papers, 51(1), 209-226."),
+    "Parchami2012": ("Parchami, A., Taheri, S. M., & Mashinchi, M. (2012). Testing fuzzy hypotheses "
+                     "based on vague observations: A p-value approach. Statistical Papers, 53(2), "
+                     "469-484."),
+    "ParchamiTaheri2016": ("Parchami, A., Taheri, S. M., Sadeghpour Gildeh, B., & Mashinchi, M. "
+                           "(2016). A simple but efficient approach for testing fuzzy hypotheses. "
+                           "Journal of Uncertainty Analysis and Applications, 4, 2."),
+    "ParchamiDecision2020": ("Parchami, A. (2020). Fuzzy decision in testing hypotheses by fuzzy "
+                             "data: Two case studies. Iranian Journal of Fuzzy Systems, 17(5), "
+                             "127-136."),
+    "Kane1986": ("Kane, V. E. (1986). Process capability indices. Journal of Quality Technology, "
+                 "18(1), 41-52."),
+    "Chan1988": ("Chan, L. K., Cheng, S. W., & Spiring, F. A. (1988). A new measure of process "
+                 "capability: Cpm. Journal of Quality Technology, 20(3), 162-175."),
+    "Bissell1990": ("Bissell, A. F. (1990). How reliable is your capability index? Journal of the "
+                    "Royal Statistical Society C, 39(3), 331-340."),
+    "Boyles1991": ("Boyles, R. A. (1991). The Taguchi capability index. Journal of Quality "
+                   "Technology, 23(1), 17-26."),
+    "Buckley2006": "Buckley, J. J. (2006). Fuzzy Probability and Statistics. Springer.",
+    "Parchami2005": ("Parchami, A., Mashinchi, M., Yavari, A. R., & Maleki, H. R. (2005). Process "
+                     "capability indices as fuzzy numbers. Austrian Journal of Statistics, 34(4), "
+                     "391-402."),
+    "Parchami2007": ("Parchami, A., & Mashinchi, M. (2007). Fuzzy estimation for process capability "
+                     "indices. Information Sciences, 177(6), 1452-1462."),
+    "ParchamiTesting2009": ("Parchami, A., & Mashinchi, M. (2009). Testing the capability of fuzzy "
+                            "processes. Quality Technology & Quantitative Management, 6(2), 125-136."),
+    "ParchamiNewGen2010": ("Parchami, A., & Mashinchi, M. (2010). A new generation of process "
+                           "capability indices. Journal of Applied Statistics, 37(1), 77-89."),
+    "ParchamiNewGen2014": ("Parchami, A., Sadeghpour-Gildeh, B., Nourbakhsh, M., & Mashinchi, M. "
+                           "(2014). A new generation of process capability indices based on fuzzy "
+                           "measurements. Journal of Applied Statistics, 41(5), 1122-1136."),
+    "Ramezani2011": ("Ramezani, Z., Parchami, A., & Mashinchi, M. (2011). Fuzzy confidence regions "
+                     "for the Taguchi capability index. International Journal of Systems Science, "
+                     "42(6), 977-987."),
+    "Fisher1925": "Fisher, R. A. (1925). Statistical Methods for Research Workers. Oliver & Boyd.",
+    "Nourbakhsh2013": ("Nourbakhsh, M., Mashinchi, M., & Parchami, A. (2013). Analysis of variance "
+                       "based on fuzzy observations. International Journal of Systems Science, "
+                       "44(4), 714-726."),
+    "ParchamiANOVA2017": ("Parchami, A., Nourbakhsh, M., & Mashinchi, M. (2017). Analysis of "
+                          "variance in uncertain environments. Complex & Intelligent Systems, 3(3), "
+                          "189-196."),
+    "ParchamiQuality2016": ("Parchami, A., Sadeghpour Gildeh, B., & Mashinchi, M. (2016). Why fuzzy "
+                            "quality? International Journal for Quality Research, 10(3), 457-470."),
+    "ParchamiCharts2024": ("Parchami, A., Amirzadeh, V., Iranmanesh, H., & Ghaderi, F. (2024). "
+                           "Percentile-based X-bar and R control charts for triangular fuzzy "
+                           "quality. Iranian Journal of Fuzzy Systems, 21(3), 91-101."),
+    "Ghaderi2025": ("Ghaderi, F., Parchami, A., Amirzadeh, V., & Iranmanesh, H. (2025). Construction "
+                    "of X-bar - R control charts using beta distribution for triangular fuzzy "
+                    "quality. Iranian Journal of Fuzzy Systems, 22(1), 49-69."),
+    "Khalilpoor2025": ("Khalilpoor, P., Parchami, A., & Pourmousa, R. (2025). Density estimation "
+                       "based on fuzzy data by inspiration of kernel estimation method. Iranian "
+                       "Journal of Mathematical Sciences and Informatics (accepted). SSRN 4801965."),
+    "Khalilpoor2026": ("Khalilpoor, P., Parchami, A., & Pourmousa, R. (2026). Modeling bivariate "
+                       "distributions with triangular fuzzy data and its application in hydrological "
+                       "studies: A copula-based approach. Iranian Journal of Fuzzy Systems, 23(3), "
+                       "1-13."),
+    "Zadeh1968": ("Zadeh, L. A. (1968). Probability measures of fuzzy events. Journal of "
+                  "Mathematical Analysis and Applications, 23(2), 421-427."),
+    "Dempster1977": ("Dempster, A. P., Laird, N. M., & Rubin, D. B. (1977). Maximum likelihood from "
+                     "incomplete data via the EM algorithm. Journal of the Royal Statistical "
+                     "Society B, 39(1), 1-38."),
+    "Denoeux2011": ("Denoeux, T. (2011). Maximum likelihood estimation from fuzzy data using the EM "
+                    "algorithm. Fuzzy Sets and Systems, 183(1), 72-91."),
+    "ParchamiEM2019": ("Parchami, A. (2019). EM algorithm based on fuzzy observations. Fuzzy Systems "
+                       "and its Applications, 1(2), 35-44."),
+    "ParchamiEM2023": ("Parchami, A. (2023). Implementation of EM algorithm based on non-precise "
+                       "observations. Journal of Mahani Mathematical Research, 12(2), 503-512."),
     # --- software --------------------------------------------------------------
     "Harris2020": ("Harris, C. R., et al. (2020). Array programming with NumPy. Nature, 585, "
                    "357-362."),

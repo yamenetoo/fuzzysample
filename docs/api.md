@@ -1,10 +1,10 @@
 # API reference
 
-*Generated from the docstrings of fuzzysample 0.6.2 by `tools/gen_api.py`.*
+*Generated from the docstrings of fuzzysample 0.7.0 by `tools/gen_api.py`.*
 
 Everything listed here is importable from the top-level package, e.g. `fuzzysample.hesamian`, except the arithmetic functions, which are used through the operators `+ - * /` or as `fuzzysample.arithmetic.<name>`.
 
-**Contents:** [Fuzzy number containers](#fuzzy-number-containers) · [Generators](#generators) · [Arithmetic](#arithmetic) · [Distances and operations](#distances-and-operations) · [Statistics](#statistics) · [Interval-valued fuzzy numbers](#interval-valued-fuzzy-numbers) · [Intuitionistic fuzzy numbers](#intuitionistic-fuzzy-numbers) · [Fuzzy regression](#fuzzy-regression) · [Ranking](#ranking) · [Exact theory](#exact-theory) · [Validation](#validation) · [References](#references)
+**Contents:** [Fuzzy number containers](#fuzzy-number-containers) · [Generators](#generators) · [Arithmetic](#arithmetic) · [Distances and operations](#distances-and-operations) · [Statistics](#statistics) · [Interval-valued fuzzy numbers](#interval-valued-fuzzy-numbers) · [Intuitionistic fuzzy numbers](#intuitionistic-fuzzy-numbers) · [Fuzzy regression](#fuzzy-regression) · [Ranking](#ranking) · [Extension principle](#extension-principle) · [Fuzzy hypothesis testing](#fuzzy-hypothesis-testing) · [Process capability](#process-capability) · [Fuzzy ANOVA](#fuzzy-anova) · [Fuzzy quality control](#fuzzy-quality-control) · [Fuzzy density estimation](#fuzzy-density-estimation) · [Likelihood with fuzzy data](#likelihood-with-fuzzy-data) · [Exact theory](#exact-theory) · [Validation](#validation) · [References](#references)
 
 ## Fuzzy number containers
 
@@ -503,7 +503,7 @@ numbers are first resampled with replacement (Efron step), as in the
 ### `epistemic_estimate`
 
 ```python
-function epistemic_estimate(sample, statistic=<function mean at 0x7f27c15d0cf0>, B=500, method='standard', seed=None)
+function epistemic_estimate(sample, statistic=<function mean at 0x7f154a3d1fb0>, B=500, method='standard', seed=None)
 ```
 
 Point estimate (average over bootstrap crisp samples) and its spread [[GrzegorzewskiRomaniuk2022](references.md#grzegorzewskiromaniuk2022)].
@@ -937,6 +937,458 @@ function preference_matrix(sample, levels=401)
 ```
 
 Matrix P with P[i, j] = Pos(A_i >= A_j) for every pair in the sample [[DuboisPrade1983](references.md#duboisprade1983)].
+
+## Extension principle
+
+Module `fuzzysample.extension`.
+
+### `extend`
+
+```python
+function extend(func, *operands, levels=51, monotone=None, grid=7, polish=None)
+```
+
+Apply a crisp function to fuzzy (or crisp) operands by the extension principle.
+
+Parameters
+----------
+func : callable
+    Function of ``len(operands)`` real arguments; it must broadcast over arrays.
+*operands : FuzzySample or array_like
+    Fuzzy samples (of length n, or 1 to broadcast) and crisp scalars or arrays.
+levels : int or array_like
+    Number of equally spaced alpha levels in [0, 1], or the levels themselves.
+monotone : sequence of {+1, -1}, optional
+    Direction in which ``func`` moves with each argument; exact and fast when known.
+grid : int
+    Grid points per argument for the general (non-monotone) search.
+polish : bool, optional
+    Refine the grid extremes with L-BFGS-B. Defaults to True when there are at
+    most 600 (number, level) boxes, False above (the grid alone is then used).
+
+Returns
+-------
+AlphaCutSample
+    The fuzzy values ``func(A_i, B_i, ...)``, i = 1..n, with nested alpha-cuts.
+
+Examples
+--------
+>>> import fuzzysample as fs
+>>> A, B = fs.triangular(1, 2, 3), fs.triangular(-1, 0, 1)
+>>> C = fs.extend(lambda a, b: a * a + b, A, B)   # [[ParchamiCalculator2019](references.md#parchamicalculator2019)]
+
+### `interval_range`
+
+```python
+function interval_range(func, lows, highs, monotone=None, grid=7, polish=True)
+```
+
+Range ``[min, max]`` of ``func`` over boxes ``prod [lows[j], highs[j]]``.
+
+``lows`` and ``highs`` are sequences (one per argument) of equal-shape arrays;
+``func`` must accept and broadcast arrays. Returns ``(lower, upper)`` arrays.
+
+## Fuzzy hypothesis testing
+
+Module `fuzzysample.testing`.
+
+### `fuzzy_p_value`
+
+```python
+function fuzzy_p_value(p_value, t, h0b, sig=0.05, levels=51, monotone=None, grid=9)
+```
+
+Fuzzy p-value of a test with fuzzy data and / or fuzzy hypotheses.
+
+Parameters
+----------
+p_value : callable
+    ``p_value(t, theta0)``: the classical p-value for observed statistic ``t``
+    and null boundary ``theta0`` (vectorised).
+t : FuzzySample or float
+    Observed test statistic, crisp or fuzzy (fuzzy data) [[Parchami2012](references.md#parchami2012)].
+h0b : FuzzySample or float
+    Boundary of the null hypothesis, crisp or fuzzy (fuzzy hypothesis) [[Parchami2010](references.md#parchami2010)].
+sig : FuzzySample or float
+    Significance level, crisp or fuzzy.
+monotone : (int, int), optional
+    Directions of ``p_value`` in ``t`` and ``theta0`` if known (exact cuts).
+
+Returns
+-------
+FuzzyTestResult
+
+Examples
+--------
+Lamp lifetimes, sigma = 120, n = 36 [[ParchamiPackages2017](references.md#parchamipackages2017)]:
+
+>>> import fuzzysample as fs
+>>> from scipy.stats import norm
+>>> t = fs.triangular(1315, 1327, 1342); h0 = fs.triangular(1275, 1300, 1325)
+>>> pv = lambda t, m: norm.sf((t - m) / (120 / 6))
+>>> res = fs.fuzzy_p_value(pv, t, h0, sig=fs.triangular(0, 0.05, 0.1))
+
+### `normal_mean_test`
+
+```python
+function normal_mean_test(t, h0b, sd, n, alternative='two-sided', sig=0.05, known_sd=True, levels=51)
+```
+
+Fuzzy p-value test for a normal mean [[Parchami2010](references.md#parchami2010); [Parchami2012](references.md#parchami2012); [ParchamiPackages2017](references.md#parchamipackages2017)].
+
+``t`` is the (crisp or fuzzy) observed sample mean, ``h0b`` the (crisp or fuzzy)
+boundary ``mu0`` of H0, ``sd`` the standard deviation (known, or the sample
+standard deviation when ``known_sd=False``, giving a t-test with n - 1 df).
+``alternative`` is ``"greater"`` (H1: mu > mu0), ``"less"`` or ``"two-sided"``.
+
+### `poisson_test`
+
+```python
+function poisson_test(t, h0b, n=1, alternative='greater', sig=0.05, levels=51)
+```
+
+Fuzzy p-value test for a Poisson mean with a fuzzy boundary [[ParchamiPackages2017](references.md#parchamipackages2017)].
+
+``t`` is the observed total count over ``n`` units (crisp, or fuzzy for vague
+counts) and ``h0b`` the boundary ``lambda0`` per unit. The p-value of
+H1: lambda > lambda0 is ``P(T >= t)`` with ``T ~ Poisson(n * lambda0)``.
+Fuzzy counts are handled through the continuous extension
+``P(T >= t) = Gamma-cdf(n lambda0; shape=t)`` (the regularised incomplete gamma).
+
+### `compare_fuzzy`
+
+```python
+function compare_fuzzy(p, sig, levels=51)
+```
+
+Degrees ``D(P > S)`` and ``D(S > P)`` of a fuzzy p-value against a significance level.
+
+``p`` and ``sig`` are single fuzzy numbers or crisp values. Returns
+``(delta_ps, delta_sp, degree_p_greater)`` [[Parchami2012](references.md#parchami2012); [ParchamiPackages2017](references.md#parchamipackages2017)].
+
+### `weighted_p_value_test`
+
+```python
+function weighted_p_value_test(h0, h1, cdf, bounds, alternative='greater', boundary0=None, boundary1=None, points=4001)
+```
+
+Test fuzzy hypotheses with crisp data by weighted p-values [[ParchamiTaheri2016](references.md#parchamitaheri2016)].
+
+Parameters
+----------
+h0, h1 : callable
+    Membership functions of the null and alternative hypotheses on the parameter.
+cdf : callable
+    ``cdf(theta)`` = ``P_theta(T <= t_obs)`` for the observed statistic (vectorised).
+bounds : (float, float)
+    Parameter range carrying the hypotheses' boundaries.
+alternative : {"greater", "less", "two-sided"}
+    Rejection region of H0 against H1: ``T >= t`` (greater), ``T <= t`` (less) or
+    both tails. The test of H1 against H0 uses the reversed one-sided region.
+boundary0, boundary1 : callable, optional
+    Boundaries to use instead of those derived from ``h0`` and ``h1``.
+
+### `weighted_normal_mean_test`
+
+```python
+function weighted_normal_mean_test(xbar, h0, h1, sd, n, bounds, alternative='greater', **kwargs)
+```
+
+Weighted p-value test for a normal mean with known ``sd`` [[ParchamiTaheri2016](references.md#parchamitaheri2016)].
+
+### `FuzzyTestResult`
+
+```python
+class FuzzyTestResult(p_value: 'FuzzySample', significance: 'object', delta_ps: 'float', delta_sp: 'float', degree_h0: 'float', degree_h1: 'float') -> None
+```
+
+Outcome of a fuzzy p-value test.
+
+| Member | Description |
+|---|---|
+| `decision` | ``"H0"`` or ``"H1"``: the hypothesis accepted. |
+| `degree` | Acceptance degree of the accepted hypothesis. |
+| `core` | Core (1-cut) of the fuzzy p-value. |
+| `support` | Support (0-cut) of the fuzzy p-value. |
+
+### `WeightedTestResult`
+
+```python
+class WeightedTestResult(p01: 'float', p10: 'float') -> None
+```
+
+Outcome of the weighted p-value test [[ParchamiTaheri2016](references.md#parchamitaheri2016)].
+
+| Member | Description |
+|---|---|
+| `decision` |  |
+| `confidence` |  |
+
+## Process capability
+
+Module `fuzzysample.capability`.
+
+### `capability_indices`
+
+```python
+function capability_indices(mean, sd, lsl, usl, target=None, indices=('cp', 'cpu', 'cpl', 'cpk', 'cpm', 'cpmk'), levels=51)
+```
+
+Capability indices with fuzzy (or crisp) inputs [[Parchami2005](references.md#parchami2005); [ParchamiNewGen2010](references.md#parchaminewgen2010)].
+
+``mean``, ``sd``, ``lsl``, ``usl`` and ``target`` may each be a crisp value or a
+single fuzzy number (for example fuzzy specification limits given by experts,
+or a fuzzy process mean). ``target`` defaults to the midpoint ``(lsl + usl) / 2``
+of the cores. Returns a dict ``{index: fuzzy number}``; with all inputs crisp the
+values are the classical indices [[Kane1986](references.md#kane1986); [Chan1988](references.md#chan1988)].
+
+### `fuzzy_estimate`
+
+```python
+function fuzzy_estimate(x, index='cp', lsl=None, usl=None, target=None, alpha0=0.01, levels=51)
+```
+
+Buckley-type fuzzy estimator of a capability index from crisp data [[Parchami2007](references.md#parchami2007)].
+
+``index`` is one of ``"cp"``, ``"cpk"``, ``"cpm"``, ``"mean"``, ``"variance"``.
+The cut at membership 0 is the ``(1 - alpha0)`` confidence interval and the cut at
+membership 1 is the degenerate "0 % interval": the point estimate for the mean and
+Cpk, and the median-unbiased value (e.g. ``Cp_hat sqrt(chi2_{0.5, n-1} / (n - 1))``)
+for the chi-square based Cp, Cpm and variance [[Buckley2006](references.md#buckley2006)]. Intervals: Cp exact (chi-square),
+Cpk Bissell's normal approximation [[Bissell1990](references.md#bissell1990)], Cpm Boyles' chi-square
+approximation [[Boyles1991](references.md#boyles1991); [Ramezani2011](references.md#ramezani2011)], mean Student t, variance chi-square.
+
+### `buckley_estimator`
+
+```python
+function buckley_estimator(ci, alpha0=0.01, levels=51)
+```
+
+Stack confidence intervals into a fuzzy estimator [[Buckley2006](references.md#buckley2006)].
+
+``ci(alpha)`` must return the ``(1 - alpha)`` confidence interval ``(lo, up)``
+for ``alpha`` in ``[alpha0, 1]`` (at ``alpha = 1`` a degenerate interval). The
+membership level ``a`` in [0, 1] is mapped to ``alpha = alpha0 + a (1 - alpha0)``.
+
+### `capability_test`
+
+```python
+function capability_test(x, lsl, usl, c0, sig=0.05, levels=51)
+```
+
+Test ``H0: Cp <= c0`` against ``H1: Cp > c0`` by a fuzzy p-value [[ParchamiTesting2009](references.md#parchamitesting2009)].
+
+``c0`` (the capability boundary, e.g. "about 1.33"), ``lsl`` and ``usl`` may be
+crisp or fuzzy. With ``C = (usl - lsl) / (6 s)`` the p-value at ``c0`` is
+``P(chi2_{n-1} <= (n - 1) c0^2 / C^2)``; it is extended to fuzzy inputs and
+compared with ``sig`` as in :func:`fuzzysample.testing.fuzzy_p_value`.
+
+## Fuzzy ANOVA
+
+Module `fuzzysample.anova`.
+
+### `fuzzy_anova`
+
+```python
+function fuzzy_anova(groups, spreads=None, shape='triangular', m=1.0)
+```
+
+One-way ANOVA for symmetric fuzzy observations [[ParchamiANOVA2017](references.md#parchamianova2017)].
+
+Parameters
+----------
+groups : list
+    One entry per group: an :class:`LRSample` of symmetric triangular numbers, or an
+    array of centres (with the matching spreads in ``spreads``).
+spreads : list of array_like, optional
+    Spreads per group when ``groups`` holds centres (default: zero, i.e. crisp data).
+shape : {"triangular", "normal"}
+    Symmetric triangular ``T(y, s)`` or normal ``N(y, s)`` fuzzy numbers.
+m : float
+    Exponent of the weight ``g(alpha) = (m + 1) / 2 alpha^m`` in the distance.
+
+### `fuzzy_anova_cuts`
+
+```python
+function fuzzy_anova_cuts(groups, sig=0.05, levels=51)
+```
+
+Cut-wise one-way ANOVA with a fuzzy p-value (see the module notes).
+
+``groups`` is a list of fuzzy samples (any representation). For every alpha the
+classical ANOVA p-value is computed on the lower ends and on the upper ends of
+the alpha-cuts; the fuzzy p-value's alpha-cut is the range of these p-values over
+all levels at or above alpha. Returns a :class:`FuzzyTestResult`.
+
+### `AnovaResult`
+
+```python
+class AnovaResult(sst: 'float', sstr: 'float', sse: 'float', df_treatment: 'int', df_error: 'int', f: 'float', p_value: 'float') -> None
+```
+
+ANOVA table of :func:`fuzzy_anova`.
+
+| Member | Description |
+|---|---|
+| `mstr` |  |
+| `mse` |  |
+| `decision` | ``"H0"`` (equal means) or ``"H1"`` at level ``sig``. |
+| `table` | The ANOVA table as a dict of rows. |
+
+## Fuzzy quality control
+
+Module `fuzzysample.quality`.
+
+### `quality_degree`
+
+```python
+function quality_degree(x, lsl, target, usl)
+```
+
+Degree of belonging of measurements ``x`` to the fuzzy quality ``Tr(lsl, target, usl)``.
+
+### `quality_charts`
+
+```python
+function quality_charts(x, lsl, target, usl, method='beta-mle', p=0.0027, bandwidth=None)
+```
+
+X-bar and R charts for triangular fuzzy quality [[ParchamiCharts2024](references.md#parchamicharts2024); [Ghaderi2025](references.md#ghaderi2025)].
+
+Parameters
+----------
+x : array_like, shape (m, n)
+    ``m`` subgroups of ``n`` crisp measurements (one subgroup per row).
+lsl, target, usl : float
+    The triangular fuzzy quality ``Tr(lsl, target, usl)``.
+method : {"beta-mle", "beta-mom", "empirical", "kde"}
+    How the distribution of the charted statistics is estimated.
+p : float
+    False-alarm rate; the limits are the ``p/2``, ``1/2`` and ``1 - p/2`` quantiles.
+
+### `fit_beta`
+
+```python
+function fit_beta(v, method='mle')
+```
+
+Fit a beta distribution to values in (0, 1); returns ``(a, b)`` [[Ghaderi2025](references.md#ghaderi2025)].
+
+``method="mom"`` uses ``a = m (m (1 - m) / s^2 - 1)``, ``b = (1 - m)(m (1 - m) / s^2 - 1)``
+with the sample mean ``m`` and variance ``s^2`` (n - 1); ``"mle"`` maximises the beta
+log-likelihood starting from the moment estimates.
+
+### `QualityChart`
+
+```python
+class QualityChart(degrees: 'np.ndarray', means: 'np.ndarray', ranges: 'np.ndarray', xbar: 'ChartLimits', r: 'ChartLimits', method: 'str', extra: 'dict' = <factory>) -> None
+```
+
+X-bar and R charts of the degrees of conformity to a fuzzy quality.
+
+| Member | Description |
+|---|---|
+| `signals` | Indices of subgroups out of control on the X-bar and on the R chart. |
+| `plot` |  |
+
+## Fuzzy density estimation
+
+Module `fuzzysample.density`.
+
+### `FuzzyKDE`
+
+```python
+class FuzzyKDE(sample, bandwidth=None, levels=201)
+```
+
+Kernel-inspired density estimate from a fuzzy sample [[Khalilpoor2025](references.md#khalilpoor2025)].
+
+Parameters
+----------
+sample : FuzzySample
+    Fuzzy observations (each with positive area, unless ``bandwidth`` is given).
+bandwidth : float, optional
+    Standard deviation of an extra Gaussian kernel convolved with every
+    normalised membership function (default: none).
+levels : int
+    Alpha levels used to integrate over the cuts.
+
+| Member | Description |
+|---|---|
+| `pdf` | Estimated density at ``t``. |
+| `cdf` | Estimated distribution function at ``t``. |
+| `ppf` | Quantiles of the estimated distribution (numerical inversion). |
+| `mean` | Mean of the estimated density: the average centroid of the observations. |
+| `sample_values` | Draw crisp values from the estimated density. |
+
+### `FuzzyCopulaDensity`
+
+```python
+class FuzzyCopulaDensity(x, y, family='auto', levels=201)
+```
+
+Bivariate density from fuzzy pairs via a copula [[Khalilpoor2026](references.md#khalilpoor2026)].
+
+Parameters
+----------
+x, y : FuzzySample
+    Paired fuzzy observations of the two variables.
+family : {"auto", "fgm", "amh", "gaussian"}
+    Copula family; ``"auto"`` applies the paper's rule on ``theta``.
+
+| Member | Description |
+|---|---|
+| `copula_density` |  |
+| `copula_cdf` |  |
+| `pdf` | Joint density ``c(F_X(x), F_Y(y)) f_X(x) f_Y(y)``. |
+| `cdf` | Joint distribution function ``C(F_X(x), F_Y(y))``. |
+
+## Likelihood with fuzzy data
+
+Module `fuzzysample.likelihood`.
+
+### `fuzzy_event_probability`
+
+```python
+function fuzzy_event_probability(dist, event, levels=101)
+```
+
+Zadeh probability ``int mu dF`` of each fuzzy number in ``event`` under ``dist``.
+
+``dist`` is a frozen ``scipy.stats`` distribution [[Zadeh1968](references.md#zadeh1968)].
+
+### `fuzzy_loglik`
+
+```python
+function fuzzy_loglik(dist, sample, levels=101)
+```
+
+Log-likelihood of a fuzzy sample under a frozen distribution [[Denoeux2011](references.md#denoeux2011)].
+
+Observations with zero spread (crisp values) contribute ``log f(x)``.
+
+### `fuzzy_mle`
+
+```python
+function fuzzy_mle(family, sample, x0=None, levels=101, positive=None)
+```
+
+Maximum likelihood estimate of a ``scipy.stats`` family from fuzzy data [[Denoeux2011](references.md#denoeux2011)].
+
+``family`` is an unfrozen continuous distribution (e.g. ``scipy.stats.norm``).
+``x0`` are starting parameters in scipy order (shapes, loc, scale); by default
+the family's MLE fitted to the centroids. ``positive`` flags parameters that must
+stay positive (default: shapes and scale). Returns ``(params, loglik)``.
+
+### `fuzzy_em_normal`
+
+```python
+function fuzzy_em_normal(sample, mean=None, sd=None, tol=1e-09, max_iter=1000, levels=101)
+```
+
+EM algorithm for a normal sample observed as fuzzy numbers [[ParchamiEM2019](references.md#parchamiem2019); [Denoeux2011](references.md#denoeux2011)].
+
+Returns an :class:`EMResult` with the estimates and the log-likelihood path.
 
 ## Exact theory
 

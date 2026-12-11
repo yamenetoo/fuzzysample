@@ -42,6 +42,7 @@ analyse them: fuzzy arithmetic, metrics, and statistical inference for imprecise
 - **Distances.** Bertoluzza, $L_2$, Hausdorff, Grzegorzewski $D_{p,q}$, the Yao–Wu signed distance, and the crisp and fuzzy-valued distances of Hesamian and Hesamian & Akbari ([overview](https://yamenetoo.github.io/fuzzysample/distances/)).
 - **Fuzzy regression.** Tanaka's possibilistic model, least squares in Diamond's metric (linear and doubly linear spreads), and alpha-cut quantile regression, with one `fit`/`predict`/`score` interface ([guide](https://yamenetoo.github.io/fuzzysample/regression/)).
 - **Ranking.** Yager, centroid, Cheng, Liou–Wang, Abbasbandy–Asady and Chen indices, sorting, and Dubois–Prade possibility degrees ([guide](https://yamenetoo.github.io/fuzzysample/ranking/)).
+- **Fuzzy statistics and fuzzy quality (methods of A. Parchami and co-authors).** An extension-principle calculator; fuzzy p-values for fuzzy data and fuzzy hypotheses and weighted p-value tests; fuzzy capability indices, Buckley-type fuzzy estimators and capability tests; fuzzy ANOVA; percentile-based control charts for fuzzy quality; the membership-kernel density estimator and its copula extension; and fuzzy maximum likelihood with the EM algorithm ([guide](https://yamenetoo.github.io/fuzzysample/parchami/)).
 - **Inference.** Aumann mean, Fréchet variance, median, and the epistemic bootstrap with estimation, goodness-of-fit and two-sample tests, and maximum-likelihood fitting.
 - **Fast and traceable.** Samples are NumPy arrays ($10^6$ fuzzy numbers in about 0.3 s), and every method cites its source in its docstring.
 
@@ -103,7 +104,7 @@ several formats.
   author  = {AL-Mohamad, M. Yamen and Parchami, Abbas},
   title   = {fuzzysample: Random fuzzy numbers from a given probability distribution},
   year    = {2026},
-  version = {0.6.2},
+  version = {0.7.0},
   url     = {https://github.com/yamenetoo/fuzzysample}
 }
 ```

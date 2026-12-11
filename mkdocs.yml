@@ -58,6 +58,7 @@ plugins:
             Distances: المسافات
             Fuzzy regression: الانحدار الضبابي
             Ranking: الترتيب
+            Fuzzy statistics and quality: الإحصاء والجودة الضبابية
             Interval-valued fuzzy numbers: الأعداد الضبابية ذات القيم الفترية
             Intuitionistic fuzzy numbers: الأعداد الضبابية الحدسية
             Theory: النظرية
@@ -74,6 +75,7 @@ plugins:
             Distances: فاصله‌ها
             Fuzzy regression: رگرسیون فازی
             Ranking: رتبه‌بندی
+            Fuzzy statistics and quality: آمار و کیفیت فازی
             Interval-valued fuzzy numbers: اعداد فازی بازه‌ای
             Intuitionistic fuzzy numbers: اعداد فازی شهودی
             Theory: نظریه
@@ -90,6 +92,7 @@ nav:
   - Distances: distances.md
   - Fuzzy regression: regression.md
   - Ranking: ranking.md
+  - Fuzzy statistics and quality: parchami.md
   - Interval-valued fuzzy numbers: ivfn.md
   - Intuitionistic fuzzy numbers: ifn.md
   - Theory: theory.md

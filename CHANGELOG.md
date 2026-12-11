@@ -1,5 +1,28 @@
 # Changelog
 
+## 0.7.0
+
+New methods from the work of Abbas Parchami and co-authors (new guide page
+"Fuzzy statistics and quality"). Each function cites its source in its docstring.
+
+- `extension`: `extend` applies any continuous function to fuzzy arguments by the extension
+  principle (exact for monotone functions, grid search plus optimiser otherwise).
+- `testing`: fuzzy p-values for fuzzy data and/or fuzzy hypotheses with the
+  Delta_PS/Delta_SP decision rule (`fuzzy_p_value`, `normal_mean_test`, `poisson_test`,
+  `compare_fuzzy`), and weighted p-value tests of fuzzy hypotheses with a confidence factor
+  (`weighted_p_value_test`, `weighted_normal_mean_test`).
+- `capability`: fuzzy capability indices with fuzzy specification limits, Buckley-type fuzzy
+  estimators of Cp, Cpk, Cpm, the mean and the variance, and a fuzzy capability test.
+- `anova`: one-way ANOVA for symmetric triangular or normal fuzzy observations
+  (`fuzzy_anova`), and a cut-wise variant with a fuzzy p-value (`fuzzy_anova_cuts`).
+- `quality`: degrees of fuzzy quality and percentile-based X-bar and R charts (beta, empirical
+  and kernel estimates).
+- `density`: the membership-kernel density estimator `FuzzyKDE` and the copula bivariate
+  density `FuzzyCopulaDensity`.
+- `likelihood`: Zadeh probability of fuzzy events, fuzzy maximum likelihood for any
+  `scipy.stats` family, and the EM algorithm for the normal model.
+- 42 new tests, including the numerical examples of the source papers where available.
+
 ## 0.6.2
 
 - Abbas Parchami (Department of Statistics, Shahid Bahonar University of Kerman) joins as

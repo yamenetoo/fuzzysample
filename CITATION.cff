@@ -14,7 +14,7 @@ authors:
   - family-names: Parchami
     given-names: Abbas
     affiliation: "Department of Statistics, Shahid Bahonar University of Kerman"
-version: 0.6.2
+version: 0.7.0
 date-released: 2026-12-11
 license: MIT
 repository-code: "https://github.com/yamenetoo/fuzzysample"
