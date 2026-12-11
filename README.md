@@ -82,6 +82,34 @@ fs.hesamian(X[:3], Y[:3])                   # distances between fuzzy observatio
 The [user guide](https://yamenetoo.github.io/fuzzysample/user-guide/) covers each generator, arithmetic, distances,
 interval-valued data and inference in detail.
 
+### Fuzzy statistics and fuzzy quality
+
+```python
+# Fuzzy p-value: fuzzy observed mean, fuzzy hypothesis "mu is about 1300", fuzzy level
+res = fs.normal_mean_test(fs.triangular(1315, 1327, 1342), fs.triangular(1275, 1300, 1325),
+                          sd=120, n=36, alternative="greater", sig=fs.triangular(0, 0.05, 0.1))
+res.decision, res.degree                    # ('H0', 0.854)
+
+# Extension principle: any function of fuzzy arguments
+fs.extend(lambda a, b: a**2 + b, fs.triangular(1, 2, 3), fs.triangular(-1, 0, 1))
+
+# Fuzzy capability indices with fuzzy specification limits "about 7" and "about 13"
+x = stats.norm(10, 0.5).rvs(50, random_state=1)
+ci = fs.capability_indices(x.mean(), x.std(ddof=1), fs.triangular(6.5, 7, 7.5),
+                           fs.triangular(12.5, 13, 13.5), target=10)
+
+# Control charts for fuzzy quality Tr(1, 1.5, 2), beta percentile limits
+chart = fs.quality_charts(stats.norm(1.5, 0.12).rvs((25, 5), random_state=2),
+                          lsl=1, target=1.5, usl=2, method="beta-mle")
+
+# Density estimation and maximum likelihood from fuzzy data
+fs.FuzzyKDE(Y).pdf([4, 6, 8])
+fs.fuzzy_em_normal(Y).mean
+```
+
+These methods follow the work of A. Parchami and co-authors; see the
+[fuzzy statistics guide](https://yamenetoo.github.io/fuzzysample/parchami/).
+
 ## Related software
 
 In R, [FuzzySimRes](https://CRAN.R-project.org/package=FuzzySimRes) provides epistemic fuzzy
