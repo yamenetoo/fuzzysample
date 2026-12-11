@@ -31,7 +31,3 @@
 ```bash
 python tools/gen_api.py
 ```
-
----
-
-[Documentation home](index.md) · [User guide](user-guide.md) · [Distances](distances.md) · [Interval-valued fuzzy numbers](ivfn.md) · [Theory](theory.md) · [API reference](api.md) · [References](references.md)

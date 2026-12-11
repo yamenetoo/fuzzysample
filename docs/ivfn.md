@@ -2,12 +2,7 @@
 
 Support for interval-valued fuzzy numbers (IVFNs) [[Gorzalczany1987](references.md#gorzalczany1987); [WangLi1998](references.md#wangli1998)]: containers, random generation, arithmetic, distances and statistics.
 
-An interval-valued fuzzy number (IVFN) Ã = [Ã⁻, Ã⁺] assigns to every x an interval of
-membership degrees [μ⁻(x), μ⁺(x)]. In `fuzzysample` the upper function μ⁺ is a normal fuzzy
-number, and the lower function is μ⁻ = h·μ₀ with μ₀ normal and height 0 < h ≤ 1, subject to
-μ⁻ ≤ μ⁺. The region between the two functions is the *footprint of uncertainty* (FOU).
-`IVFNSample` stores a sample of IVFNs; any `LRSample` or `AlphaCutSample` can serve as either
-function.
+An interval-valued fuzzy number (IVFN) $\tilde A = [\tilde A^-, \tilde A^+]$ assigns to every $x$ an interval of membership degrees $[\mu^-(x), \mu^+(x)]$. In `fuzzysample` the upper function $\mu^+$ is a normal fuzzy number, and the lower function is $\mu^- = h\,\mu_0$ with $\mu_0$ normal and height $0 < h \le 1$, subject to $\mu^- \le \mu^+$. The region between the two functions is the *footprint of uncertainty* (FOU). `IVFNSample` stores a sample of IVFNs; any `LRSample` or `AlphaCutSample` can serve as either function.
 
 ```python
 from scipy import stats
@@ -32,23 +27,18 @@ s.plot(range(5))                                             # FOU plot
 
 | Function | Description |
 |----------|-------------|
-| `IVFNSample(upper, lower, height)` | Sample of IVFNs; validates μ⁻ ≤ μ⁺ |
+| `IVFNSample(upper, lower, height)` | Sample of IVFNs; validates $\mu^- \le \mu^+$ |
 | `ivfn(upper, lower, height)` | One triangular or trapezoidal IVFN |
 | `from_fuzzy(sample, shrink, height)` | IVFNs whose lower functions are the given numbers shrunk towards their cores |
 | `interval_valued(dist, n, method, ...)` | Random IVFNs; the guarantee of `method` (`epistemic`, `matched`, `piecewise`) applies to the upper functions |
 | `centroid`, `centroid_lower`, `centroid_upper`, `fou_area`, `expected_interval`, `signed_value`, `membership`, `alpha_cut_lower`, `alpha_cut_upper` | Characteristics |
 | `+`, `-`, `*`, `/`, `apply` | Extension-principle arithmetic on the lower and upper functions |
-| `ivfn_distance(a, b, metric, weight, p)` | [w·d(Ã⁺, B̃⁺)^p + (1 − w)·d(Ã⁻, B̃⁻)^p]^{1/p} + (1 − w)·\|h_A − h_B\| for any fuzzy metric d |
+| `ivfn_distance(a, b, metric, weight, p)` | $\left[w\,d(\tilde A^+, \tilde B^+)^p + (1 - w)\,d(\tilde A^-, \tilde B^-)^p\right]^{1/p} + (1 - w)\lvert h_A - h_B\rvert$ for any fuzzy metric $d$ |
 | `ivfn_hausdorff`, `ivfn_signed_distance` | Max-type Hausdorff distance; mean of the Yao–Wu signed distances of the two functions |
 | `ivfn_mean`, `ivfn_variance` | Cut-wise mean and Fréchet variance |
 
 <p align="center">
-  <img src="../examples/ivfn_demo.png" alt="Simulated interval-valued fuzzy numbers" width="85%">
+  <img src="https://raw.githubusercontent.com/yamenetoo/fuzzysample/main/examples/ivfn_demo.png" alt="Simulated interval-valued fuzzy numbers" width="85%">
 </p>
 
 The definitions and proofs behind these functions are given in [Theory](theory.md#7-interval-valued-fuzzy-numbers).
-
-
----
-
-[Documentation home](index.md) · [User guide](user-guide.md) · [Distances](distances.md) · [Interval-valued fuzzy numbers](ivfn.md) · [Theory](theory.md) · [API reference](api.md) · [References](references.md)

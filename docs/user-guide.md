@@ -13,32 +13,33 @@ This guide shows how to generate fuzzy samples from a probability distribution a
 
 ## Concepts
 
-A **fuzzy number** Ã is a fuzzy subset of ℝ with a normal, upper semi-continuous, fuzzy-convex membership function of bounded support [[Zadeh1965](references.md#zadeh1965); [DuboisPrade1978](references.md#duboisprade1978)]. It is described equivalently by its α-cuts Ã_α = [Ã^L_α, Ã^U_α], α ∈ [0, 1].
+A **fuzzy number** $\tilde A$ is a fuzzy subset of $\mathbb{R}$ with a normal, upper semi-continuous, fuzzy-convex membership function of bounded support [[Zadeh1965](references.md#zadeh1965); [DuboisPrade1978](references.md#duboisprade1978)]. It is described equivalently by its $\alpha$-cuts $\tilde A_\alpha = [\tilde A^L_\alpha, \tilde A^U_\alpha]$, $\alpha \in [0, 1]$.
 
-`fuzzysample` stores a whole sample of *n* fuzzy numbers in one object:
+`fuzzysample` stores a whole sample of $n$ fuzzy numbers in one object:
 
 | Container | Representation | Typical use |
 |---|---|---|
-| `LRSample` | LR numbers with power shapes L(t) = 1 − tᵖ; closed-form characteristics | Triangular, trapezoidal and smooth LR data |
-| `AlphaCutSample` | α-cuts on a common grid, linear between levels (PLFN) [[Coroianu2013](references.md#coroianu2013)] | Results of the extension principle, arbitrary shapes |
+| `LRSample` | LR numbers with power shapes $L(t) = 1 - t^p$; closed-form characteristics | Triangular, trapezoidal and smooth LR data |
+| `AlphaCutSample` | $\alpha$-cuts on a common grid, linear between levels (PLFN) [[Coroianu2013](references.md#coroianu2013)] | Results of the extension principle, arbitrary shapes |
 | `IVFNSample` | Pair of lower and upper membership functions | Interval-valued fuzzy data ([guide](ivfn.md)) |
+| `IFNSample` | Membership and non-membership functions | Intuitionistic fuzzy data ([guide](ifn.md)) |
 
 Fuzzy data admit two interpretations [[CousoDubois2014](references.md#cousodubois2014)]. In the **epistemic** view a fuzzy number is an imprecise perception of an unknown crisp value [[Kwakernaak1978](references.md#kwakernaak1978)]; in the **ontic** view the fuzzy number itself is the observed object [[PuriRalescu1986](references.md#puriralescu1986)]. The generators below cover both.
 
 ## Generating fuzzy samples
 
 The library implements four complementary mechanisms for linking fuzzy data to a
-distribution *F*, together with three constructors built on top of them.
+distribution $F$, together with three constructors built on top of them.
 
-| Function            | Quantity that follows *F*                                                          | Returns           |
+| Function            | Quantity that follows $F$                                                          | Returns           |
 |---------------------|------------------------------------------------------------------------------------|-------------------|
 | `epistemic`         | The latent crisp value underlying each imprecise observation (`sample.origin`)     | `LRSample`        |
 | `matched`           | A chosen characteristic: centroid, expected value, core or support midpoint, or a user-defined one | `LRSample` |
-| `fuzzy_parameter`   | *F* with fuzzy parameters, via X̃ = Q(U; Θ̃) and the extension principle            | `AlphaCutSample`  |
+| `fuzzy_parameter`   | $F$ with fuzzy parameters, via $\tilde X = Q(U; \tilde\Theta)$ and the extension principle | `AlphaCutSample`  |
 | `piecewise`         | Origin or characteristic, with random piecewise-linear membership functions        | `AlphaCutSample`  |
 | `from_crisp`        | Fuzzification of user-supplied crisp data                                          | either            |
 | `multivariate`      | A joint distribution or copula of the underlying values                            | list of samples   |
-| `regression`        | Fuzzy responses satisfying E[f(Ỹ) \| x] = β₀ + xᵀβ                                 | `LRSample`        |
+| `regression`        | Fuzzy responses satisfying $\mathbb{E}[f(\tilde Y) \mid x] = \beta_0 + x^\top\beta$ | `LRSample`        |
 
 Spreads may be constant, random, or dependent on the underlying value through
 `fs.proportional(c)` and `fs.conditional(fn)`.
@@ -81,10 +82,10 @@ Every spread, width, shape or increment argument accepts
 - a non-negative number (constant for all numbers);
 - a frozen `scipy.stats` distribution, from which one value is drawn per number;
 - a callable `f(size, rng) -> array`;
-- `fs.proportional(c)`: a spread equal to c·|x|, i.e. relative imprecision of a measuring device;
-- `fs.conditional(fn)`: a spread equal to fn(x) for any non-negative function of the underlying value.
+- `fs.proportional(c)`: a spread equal to $c\,\lvert x\rvert$, i.e. relative imprecision of a measuring device;
+- `fs.conditional(fn)`: a spread equal to $\mathrm{fn}(x)$ for any non-negative function of the underlying value.
 
-`spread` sets both sides; `left_spread` and `right_spread` set them separately, which produces asymmetric numbers. `shape` (or `left_shape`, `right_shape`) sets the LR exponent *p*: *p* = 1 is linear, *p* > 1 fuller, *p* < 1 thinner.
+`spread` sets both sides; `left_spread` and `right_spread` set them separately, which produces asymmetric numbers. `shape` (or `left_shape`, `right_shape`) sets the LR exponent $p$: $p = 1$ is linear, $p > 1$ fuller, $p < 1$ thinner.
 
 ## Working with fuzzy samples
 
@@ -121,7 +122,7 @@ Complete scripts are provided in [`examples/demo.py`](https://github.com/yamenet
 
 ## Epistemic statistical inference
 
-For epistemic data the **epistemic bootstrap** [[GrzegorzewskiRomaniuk2022](references.md#grzegorzewskiromaniuk2022)] draws, for every fuzzy observation, a crisp value from its α-cuts at a random level, and repeats this B times. Any classical statistic or test can then be applied to the B crisp samples; the spread of the B results measures how much the conclusion depends on the imprecision of the data [[GrzegorzewskiRomaniuk2024](references.md#grzegorzewskiromaniuk2024)].
+For epistemic data the **epistemic bootstrap** [[GrzegorzewskiRomaniuk2022](references.md#grzegorzewskiromaniuk2022)] draws, for every fuzzy observation, a crisp value from its $\alpha$-cuts at a random level, and repeats this $B$ times. Any classical statistic or test can then be applied to the $B$ crisp samples; the spread of the $B$ results measures how much the conclusion depends on the imprecision of the data [[GrzegorzewskiRomaniuk2024](references.md#grzegorzewskiromaniuk2024)].
 
 ```python
 import numpy as np
@@ -148,9 +149,4 @@ res["pvalue_median"], res["pvalue_range"]  # (0.281, (0.104, 0.546))
 
 ## Reproducibility and performance
 
-All random functions accept `seed` (an integer or a `numpy.random.Generator`), and the same seed always reproduces the same sample. Samples are stored as NumPy arrays [[Harris2020](references.md#harris2020)], so the cost grows linearly with *n*: on a standard CPU, generating 10⁶ matched LR numbers and their centroids takes about 0.3 s, and 10⁵ fuzzy-parameter numbers about 0.3 s.
-
-
----
-
-[Documentation home](index.md) · [User guide](user-guide.md) · [Distances](distances.md) · [Interval-valued fuzzy numbers](ivfn.md) · [Theory](theory.md) · [API reference](api.md) · [References](references.md)
+All random functions accept `seed` (an integer or a `numpy.random.Generator`), and the same seed always reproduces the same sample. Samples are stored as NumPy arrays [[Harris2020](references.md#harris2020)], so the cost grows linearly with $n$: on a standard CPU, generating $10^6$ matched LR numbers and their centroids takes about 0.3 s, and $10^5$ fuzzy-parameter numbers about 0.3 s.

@@ -22,7 +22,7 @@ LR responses are reduced to triangular numbers (centre = core midpoint, spreads 
 
 ## Example
 
-Simulated data with a known truth: y = 3 + 2x + N(0,1), fuzzified with spreads equal to 15% of the response.
+Simulated data with a known truth, $y = 3 + 2x + \varepsilon$ with $\varepsilon \sim N(0, 1)$, fuzzified with spreads equal to 15% of the response.
 
 ```python
 import numpy as np
@@ -63,7 +63,7 @@ core upper:    intercept  3.2611, x1  1.9300
 score = 0.7954
 ```
 
-The doubly linear model recovers the simulated spread mechanism (spread = 0.15 × centre) exactly. The possibilistic model is wider by design, because its predictions must contain every observation.
+The doubly linear model recovers the simulated spread mechanism ($\text{spread} = 0.15 \times \text{centre}$) exactly. The possibilistic model is wider by design, because its predictions must contain every observation.
 
 ## Choosing an estimator
 
@@ -71,7 +71,3 @@ The doubly linear model recovers the simulated spread mechanism (spread = 0.15 �
 - **Least squares, `"linear"`** as the default point-prediction model; closed form and fast. Predicted spreads that become negative when extrapolating are set to 0 with a warning.
 - **Least squares, `"dlr"`** when spreads grow with the level of the response (heteroscedastic imprecision), a common pattern in measured data.
 - **Quantile** for robust fits (`tau=0.5`) or for prediction bands (`tau=0.1` and `0.9`). Each cut end is fitted separately and the result is made nested again, so predictions are always valid fuzzy numbers.
-
----
-
-[Documentation home](index.md) · [User guide](user-guide.md) · [Distances](distances.md) · [Ranking](ranking.md) · [API reference](api.md) · [References](references.md)

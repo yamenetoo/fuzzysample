@@ -28,7 +28,6 @@ theme:
         icon: material/brightness-4
         name: Light mode
   features:
-    - navigation.instant
     - navigation.sections
     - navigation.top
     - navigation.footer
@@ -36,6 +35,54 @@ theme:
     - search.suggest
     - content.code.copy
     - toc.follow
+
+plugins:
+  - search
+  - i18n:
+      docs_structure: suffix
+      fallback_to_default: true
+      reconfigure_material: true
+      reconfigure_search: true
+      languages:
+        - locale: en
+          default: true
+          name: English
+          build: true
+        - locale: ar
+          name: العربية
+          build: true
+          site_description: أعداد ضبابية عشوائية من توزيع احتمالي معطى - المحاكاة والحساب والانحدار والترتيب والاستدلال في بايثون.
+          nav_translations:
+            Home: الرئيسية
+            User guide: دليل الاستخدام
+            Distances: المسافات
+            Fuzzy regression: الانحدار الضبابي
+            Ranking: الترتيب
+            Interval-valued fuzzy numbers: الأعداد الضبابية ذات القيم الفترية
+            Intuitionistic fuzzy numbers: الأعداد الضبابية الحدسية
+            Theory: النظرية
+            API reference: مرجع الدوال
+            References: المراجع
+            Changelog: سجل التغييرات
+        - locale: fa
+          name: فارسی
+          build: true
+          site_description: اعداد فازی تصادفی از یک توزیع احتمال معین - شبیه‌سازی، حساب، رگرسیون، رتبه‌بندی و استنباط در پایتون.
+          nav_translations:
+            Home: خانه
+            User guide: راهنمای کاربر
+            Distances: فاصله‌ها
+            Fuzzy regression: رگرسیون فازی
+            Ranking: رتبه‌بندی
+            Interval-valued fuzzy numbers: اعداد فازی بازه‌ای
+            Intuitionistic fuzzy numbers: اعداد فازی شهودی
+            Theory: نظریه
+            API reference: مرجع توابع
+            References: منابع
+            Changelog: تغییرات نسخه‌ها
+
+extra_css:
+  - stylesheets/extra.css
 
 nav:
   - Home: index.md
@@ -57,6 +104,9 @@ markdown_extensions:
   - tables
   - toc:
       permalink: true
+      slugify: !!python/object/apply:pymdownx.slugs.slugify
+        kwds:
+          case: lower
   - pymdownx.highlight:
       anchor_linenums: true
   - pymdownx.superfences
@@ -64,6 +114,7 @@ markdown_extensions:
       generic: true
 
 extra_javascript:
+  - javascripts/mathjax.js
   - https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js
 
 extra:

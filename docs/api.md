@@ -503,7 +503,7 @@ numbers are first resampled with replacement (Efron step), as in the
 ### `epistemic_estimate`
 
 ```python
-function epistemic_estimate(sample, statistic=<function mean at 0x7f44b55e4d70>, B=500, method='standard', seed=None)
+function epistemic_estimate(sample, statistic=<function mean at 0x7f3354dd0bf0>, B=500, method='standard', seed=None)
 ```
 
 Point estimate (average over bootstrap crisp samples) and its spread [[GrzegorzewskiRomaniuk2022](references.md#grzegorzewskiromaniuk2022)].

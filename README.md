@@ -27,7 +27,7 @@
 
 Simulation studies in fuzzy statistics need data whose generating mechanism is known.
 `fuzzysample` produces samples of fuzzy numbers whose randomness is tied to a probability
-distribution *F* in an exact, stated and testable way, and provides the operations needed to
+distribution $F$ in an exact, stated and testable way, and provides the operations needed to
 analyse them: fuzzy arithmetic, metrics, and statistical inference for imprecise data.
 
 <p align="center">
@@ -36,14 +36,14 @@ analyse them: fuzzy arithmetic, metrics, and statistical inference for imprecise
 
 ## Features
 
-- **Exact data-generating mechanisms.** Four generators link fuzzy data to *F*: the crisp value behind each imprecise observation follows *F* (epistemic); a chosen characteristic such as the centroid follows *F* exactly (matched); *F* has fuzzy parameters propagated by the extension principle; or the shapes are random piecewise-linear. Each guarantee is proved in the [theory note](https://yamenetoo.github.io/fuzzysample/theory/) and covered by a test.
+- **Exact data-generating mechanisms.** Four generators link fuzzy data to $F$: the crisp value behind each imprecise observation follows $F$ (epistemic); a chosen characteristic such as the centroid follows $F$ exactly (matched); $F$ has fuzzy parameters propagated by the extension principle; or the shapes are random piecewise-linear. Each guarantee is proved in the [theory note](https://yamenetoo.github.io/fuzzysample/theory/) and covered by a test.
 - **Any distribution.** Every continuous `scipy.stats` family, joint distributions and copulas, value-dependent imprecision, and fuzzy regression designs.
 - **Fuzzy, interval-valued and intuitionistic fuzzy numbers.** LR numbers with closed-form characteristics, piecewise-linear numbers, [interval-valued fuzzy numbers](https://yamenetoo.github.io/fuzzysample/ivfn/) and [intuitionistic fuzzy numbers](https://yamenetoo.github.io/fuzzysample/ifn/), with element-wise arithmetic.
-- **Distances.** Bertoluzza, L₂, Hausdorff, Grzegorzewski D<sub>p,q</sub>, the Yao–Wu signed distance, and the crisp and fuzzy-valued distances of Hesamian and Hesamian & Akbari ([overview](https://yamenetoo.github.io/fuzzysample/distances/)).
+- **Distances.** Bertoluzza, $L_2$, Hausdorff, Grzegorzewski $D_{p,q}$, the Yao–Wu signed distance, and the crisp and fuzzy-valued distances of Hesamian and Hesamian & Akbari ([overview](https://yamenetoo.github.io/fuzzysample/distances/)).
 - **Fuzzy regression.** Tanaka's possibilistic model, least squares in Diamond's metric (linear and doubly linear spreads), and alpha-cut quantile regression, with one `fit`/`predict`/`score` interface ([guide](https://yamenetoo.github.io/fuzzysample/regression/)).
 - **Ranking.** Yager, centroid, Cheng, Liou–Wang, Abbasbandy–Asady and Chen indices, sorting, and Dubois–Prade possibility degrees ([guide](https://yamenetoo.github.io/fuzzysample/ranking/)).
 - **Inference.** Aumann mean, Fréchet variance, median, and the epistemic bootstrap with estimation, goodness-of-fit and two-sample tests, and maximum-likelihood fitting.
-- **Fast and traceable.** Samples are NumPy arrays (10⁶ fuzzy numbers in about 0.3 s), and every method cites its source in its docstring.
+- **Fast and traceable.** Samples are NumPy arrays ($10^6$ fuzzy numbers in about 0.3 s), and every method cites its source in its docstring.
 
 ## Installation
 
@@ -53,7 +53,7 @@ pip install "fuzzysample[all]"                             # with matplotlib and
 pip install git+https://github.com/yamenetoo/fuzzysample   # development version
 ```
 
-Requires Python ≥ 3.10, NumPy ≥ 1.22 and SciPy ≥ 1.8.
+Requires Python 3.10 or later, NumPy 1.22 or later and SciPy 1.8 or later.
 
 ## Example
 
