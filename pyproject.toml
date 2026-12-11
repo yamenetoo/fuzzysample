@@ -9,7 +9,10 @@ description = "Random samples of fuzzy numbers from a given probability distribu
 readme = "README.md"
 requires-python = ">=3.10"
 license = { text = "MIT" }
-authors = [{ name = "M. Yamen AL-Mohamad", email = "yamenmohamad@tabrizu.ac.ir" }]
+authors = [
+    { name = "M. Yamen AL-Mohamad", email = "yamenmohamad@tabrizu.ac.ir" },
+    { name = "Abbas Parchami" },
+]
 keywords = ["fuzzy numbers", "fuzzy random variables", "simulation", "epistemic data", "statistics"]
 dependencies = ["numpy>=1.22", "scipy>=1.8"]
 classifiers = [

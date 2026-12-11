@@ -138,12 +138,12 @@ REFERENCES = {
                      "scientific computing in Python. Nature Methods, 17, 261-272."),
 }
 
-CITATION = ("AL-Mohamad, M. Y. (2026). fuzzysample: Simulation and inference for random fuzzy "
+CITATION = ("AL-Mohamad, M. Y., & Parchami, A. (2026). fuzzysample: Simulation and inference for random fuzzy "
             "numbers from a given probability distribution [Computer software]. "
             "https://github.com/yamenetoo/fuzzysample")
 
 BIBTEX = """@software{almohamad2026fuzzysample,
-  author  = {AL-Mohamad, M. Yamen},
+  author  = {AL-Mohamad, M. Yamen and Parchami, Abbas},
   title   = {fuzzysample: Simulation and inference for random fuzzy numbers
              from a given probability distribution},
   year    = {2026},

@@ -4,7 +4,7 @@ site_url: https://yamenetoo.github.io/fuzzysample/
 repo_url: https://github.com/yamenetoo/fuzzysample
 repo_name: yamenetoo/fuzzysample
 edit_uri: edit/main/docs/
-copyright: Copyright &copy; 2026 M. Yamen AL-Mohamad - MIT License
+copyright: Copyright &copy; 2026 M. Yamen AL-Mohamad and Abbas Parchami - MIT License
 
 theme:
   name: material

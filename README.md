@@ -100,7 +100,7 @@ several formats.
 
 ```bibtex
 @software{almohamad_fuzzysample,
-  author  = {AL-Mohamad, M. Yamen},
+  author  = {AL-Mohamad, M. Yamen and Parchami, Abbas},
   title   = {fuzzysample: Random fuzzy numbers from a given probability distribution},
   year    = {2026},
   version = {0.6.1},
@@ -119,4 +119,5 @@ first.
 `fuzzysample` is released under the [MIT License](https://github.com/yamenetoo/fuzzysample/blob/main/LICENSE).
 
 Developed by M. Yamen AL-Mohamad, Department of Statistics, University of Tabriz
-([ORCID 0009-0009-1665-7203](https://orcid.org/0009-0009-1665-7203)).
+([ORCID 0009-0009-1665-7203](https://orcid.org/0009-0009-1665-7203)), and Abbas Parchami,
+Department of Statistics, Shahid Bahonar University of Kerman.

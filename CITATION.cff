@@ -11,6 +11,9 @@ authors:
     given-names: M. Yamen
     affiliation: "Department of Statistics, University of Tabriz"
     orcid: "https://orcid.org/0009-0009-1665-7203"
+  - family-names: Parchami
+    given-names: Abbas
+    affiliation: "Department of Statistics, Shahid Bahonar University of Kerman"
 version: 0.6.1
 date-released: 2026-12-11
 license: MIT
