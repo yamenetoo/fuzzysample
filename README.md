@@ -5,19 +5,20 @@
   <img src="https://raw.githubusercontent.com/yamenetoo/fuzzysample/main/docs/logo/logo-light.svg" alt="fuzzysample" width="520">
 </picture>
 
-**Random fuzzy numbers from a given probability distribution: simulation, arithmetic and inference in Python**
+**Random fuzzy numbers from a given probability distribution: simulation, arithmetic, inference, testing and quality control in Python**
 
 [![Tests](https://github.com/yamenetoo/fuzzysample/actions/workflows/tests.yml/badge.svg)](https://github.com/yamenetoo/fuzzysample/actions/workflows/tests.yml)
 [![Python](https://img.shields.io/badge/python-3.10%20%7C%203.12%20%7C%203.13-blue.svg)](https://github.com/yamenetoo/fuzzysample/blob/main/pyproject.toml)
 [![PyPI](https://img.shields.io/pypi/v/fuzzysample.svg)](https://pypi.org/project/fuzzysample/)
 [![Docs](https://img.shields.io/badge/docs-online-2EC4B6.svg)](https://yamenetoo.github.io/fuzzysample)
-[![Version](https://img.shields.io/badge/version-0.6.2-orange.svg)](https://github.com/yamenetoo/fuzzysample/blob/main/CHANGELOG.md)
+[![Version](https://img.shields.io/badge/version-0.7.0-orange.svg)](https://github.com/yamenetoo/fuzzysample/blob/main/CHANGELOG.md)
 [![License: MIT](https://img.shields.io/badge/license-MIT-green.svg)](https://github.com/yamenetoo/fuzzysample/blob/main/LICENSE)
 
 [Documentation](https://yamenetoo.github.io/fuzzysample) ·
 [User guide](https://yamenetoo.github.io/fuzzysample/user-guide/) ·
 [Regression](https://yamenetoo.github.io/fuzzysample/regression/) ·
 [Ranking](https://yamenetoo.github.io/fuzzysample/ranking/) ·
+[Fuzzy statistics](https://yamenetoo.github.io/fuzzysample/parchami/) ·
 [API reference](https://yamenetoo.github.io/fuzzysample/api/) ·
 [Changelog](https://github.com/yamenetoo/fuzzysample/blob/main/CHANGELOG.md)
 
@@ -28,7 +29,9 @@
 Simulation studies in fuzzy statistics need data whose generating mechanism is known.
 `fuzzysample` produces samples of fuzzy numbers whose randomness is tied to a probability
 distribution $F$ in an exact, stated and testable way, and provides the operations needed to
-analyse them: fuzzy arithmetic, metrics, and statistical inference for imprecise data.
+analyse them: fuzzy arithmetic, metrics, regression, ranking, statistical inference and
+hypothesis testing for imprecise data, process capability and quality control with fuzzy
+specifications, and density estimation from fuzzy observations.
 
 <p align="center">
   <img src="https://raw.githubusercontent.com/yamenetoo/fuzzysample/main/examples/demo.png" alt="Fuzzy samples generated from a gamma distribution" width="80%">
@@ -42,7 +45,11 @@ analyse them: fuzzy arithmetic, metrics, and statistical inference for imprecise
 - **Distances.** Bertoluzza, $L_2$, Hausdorff, Grzegorzewski $D_{p,q}$, the Yao–Wu signed distance, and the crisp and fuzzy-valued distances of Hesamian and Hesamian & Akbari ([overview](https://yamenetoo.github.io/fuzzysample/distances/)).
 - **Fuzzy regression.** Tanaka's possibilistic model, least squares in Diamond's metric (linear and doubly linear spreads), and alpha-cut quantile regression, with one `fit`/`predict`/`score` interface ([guide](https://yamenetoo.github.io/fuzzysample/regression/)).
 - **Ranking.** Yager, centroid, Cheng, Liou–Wang, Abbasbandy–Asady and Chen indices, sorting, and Dubois–Prade possibility degrees ([guide](https://yamenetoo.github.io/fuzzysample/ranking/)).
-- **Fuzzy statistics and fuzzy quality (methods of A. Parchami and co-authors).** An extension-principle calculator; fuzzy p-values for fuzzy data and fuzzy hypotheses and weighted p-value tests; fuzzy capability indices, Buckley-type fuzzy estimators and capability tests; fuzzy ANOVA; percentile-based control charts for fuzzy quality; the membership-kernel density estimator and its copula extension; and fuzzy maximum likelihood with the EM algorithm ([guide](https://yamenetoo.github.io/fuzzysample/parchami/)).
+- **Extension principle.** `extend` applies any continuous function to fuzzy arguments, exactly for monotone functions and by search plus optimisation otherwise.
+- **Fuzzy hypothesis testing.** Fuzzy p-values for fuzzy data and/or fuzzy hypotheses with a fuzzy significance level and a graded decision; weighted p-value tests of fuzzy hypotheses with a confidence factor ([guide](https://yamenetoo.github.io/fuzzysample/parchami/#testing-hypotheses-with-a-fuzzy-p-value)).
+- **Process capability.** $C_p$, $C_{pk}$, $C_{pm}$, $C_{pmk}$ with fuzzy specification limits, Buckley-type fuzzy estimators and a fuzzy capability test.
+- **Fuzzy ANOVA and quality control.** One-way ANOVA for symmetric fuzzy observations; degrees of fuzzy quality with percentile-based $\bar X$ and $R$ charts (beta, empirical or kernel limits).
+- **Density estimation and likelihood.** The membership-kernel density estimator and its copula extension for paired fuzzy data; Zadeh probabilities, fuzzy maximum likelihood and the EM algorithm.
 - **Inference.** Aumann mean, Fréchet variance, median, and the epistemic bootstrap with estimation, goodness-of-fit and two-sample tests, and maximum-likelihood fitting.
 - **Fast and traceable.** Samples are NumPy arrays ($10^6$ fuzzy numbers in about 0.3 s), and every method cites its source in its docstring.
 
@@ -107,14 +114,17 @@ fs.FuzzyKDE(Y).pdf([4, 6, 8])
 fs.fuzzy_em_normal(Y).mean
 ```
 
-These methods follow the work of A. Parchami and co-authors; see the
+The testing, capability, ANOVA, quality-control, density and likelihood methods follow the
+work of A. Parchami and co-authors; see the
 [fuzzy statistics guide](https://yamenetoo.github.io/fuzzysample/parchami/).
 
 ## Related software
 
 In R, [FuzzySimRes](https://CRAN.R-project.org/package=FuzzySimRes) provides epistemic fuzzy
 simulation and the epistemic bootstrap, and `FuzzyNumbers`, `genfrn` and `Sim.PLFN` provide
-fuzzy-number arithmetic and random triangular, trapezoidal and piecewise-linear numbers. Python
+fuzzy-number arithmetic and random triangular, trapezoidal and piecewise-linear numbers;
+`FPV`, `Fuzzy.p.value` and `Calculator.LR.FNs` (Parchami) provide fuzzy p-values and LR
+fuzzy arithmetic. Python
 libraries such as `scikit-fuzzy` and `simpful` focus on fuzzy logic and control. `fuzzysample`
 adds distribution-based simulation with exact guarantees, together with the statistical
 methods above, to the Python ecosystem. See [References](https://yamenetoo.github.io/fuzzysample/references/#related-software)
