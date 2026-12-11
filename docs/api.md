@@ -1,6 +1,6 @@
 # API reference
 
-*Generated from the docstrings of fuzzysample 0.6.0 by `tools/gen_api.py`.*
+*Generated from the docstrings of fuzzysample 0.6.1 by `tools/gen_api.py`.*
 
 Everything listed here is importable from the top-level package, e.g. `fuzzysample.hesamian`, except the arithmetic functions, which are used through the operators `+ - * /` or as `fuzzysample.arithmetic.<name>`.
 
@@ -503,7 +503,7 @@ numbers are first resampled with replacement (Efron step), as in the
 ### `epistemic_estimate`
 
 ```python
-function epistemic_estimate(sample, statistic=<function mean at 0x7f3354dd0bf0>, B=500, method='standard', seed=None)
+function epistemic_estimate(sample, statistic=<function mean at 0x7f27c15d0cf0>, B=500, method='standard', seed=None)
 ```
 
 Point estimate (average over bootstrap crisp samples) and its spread [[GrzegorzewskiRomaniuk2022](references.md#grzegorzewskiromaniuk2022)].

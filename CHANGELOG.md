@@ -1,5 +1,15 @@
 # Changelog
 
+## 0.6.1
+
+- Documentation only; no change to the code or the API.
+- Mathematics in the README and on the documentation site is now written in LaTeX
+  (rendered by GitHub and by MathJax on the site).
+- The theory page is rewritten and gains a section on intuitionistic fuzzy numbers
+  (Proposition 7).
+- The documentation site is available in English, Arabic and Persian, with a language
+  switcher and right-to-left layout.
+
 ## 0.6.0
 
 - **Intuitionistic fuzzy numbers** (`fuzzysample.ifn`):
