@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.7.1
+
+- Documentation only: the README (and so the PyPI page) describes the 0.7.0 methods,
+  with an example. No change to the code or the API.
+
 ## 0.7.0
 
 New methods from the work of Abbas Parchami and co-authors (new guide page

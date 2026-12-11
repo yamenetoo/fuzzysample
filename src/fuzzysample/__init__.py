@@ -69,7 +69,7 @@ from .quality import fit_beta, quality_charts, quality_degree
 from .density import FuzzyCopulaDensity, FuzzyKDE
 from .likelihood import fuzzy_em_normal, fuzzy_event_probability, fuzzy_loglik, fuzzy_mle
 
-__version__ = "0.7.0"
+__version__ = "0.7.1"
 
 __all__ = [
     "epistemic", "matched", "fuzzy_parameter", "piecewise", "from_crisp", "multivariate",
