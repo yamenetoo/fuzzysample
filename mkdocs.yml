@@ -44,6 +44,7 @@ nav:
   - Fuzzy regression: regression.md
   - Ranking: ranking.md
   - Interval-valued fuzzy numbers: ivfn.md
+  - Intuitionistic fuzzy numbers: ifn.md
   - Theory: theory.md
   - API reference: api.md
   - References: references.md

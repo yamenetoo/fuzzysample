@@ -11,7 +11,7 @@ authors:
     given-names: M. Yamen
     affiliation: "Department of Statistics, University of Tabriz"
     orcid: "https://orcid.org/0009-0009-1665-7203"
-version: 0.5.0
+version: 0.6.0
 date-released: 2026-12-11
 license: MIT
 repository-code: "https://github.com/yamenetoo/fuzzysample"

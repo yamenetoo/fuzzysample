@@ -10,6 +10,7 @@
 | [Distances](distances.md) | Crisp, signed and fuzzy-valued distances, with guidance on choosing one |
 | [Fuzzy regression](regression.md) | Possibilistic, least-squares and quantile regression with a fuzzy response |
 | [Ranking](ranking.md) | Ranking indices, sorting and possibility degrees |
+| [Intuitionistic fuzzy numbers](ifn.md) | Membership and non-membership, random IFNs, arithmetic, Li's ranking, distances |
 | [Interval-valued fuzzy numbers](ivfn.md) | IVFN containers, generation, arithmetic, distances and statistics |
 | [Theory](theory.md) | Statements and proofs of the results the generators rely on |
 | [API reference](api.md) | Signatures and docstrings of every public function and class |

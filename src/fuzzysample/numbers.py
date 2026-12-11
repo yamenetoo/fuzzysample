@@ -570,9 +570,16 @@ def _unpack(d, prefix=""):
 
 
 def save(sample, path):
-    """Save a fuzzy or interval-valued fuzzy sample to a compressed ``.npz`` file."""
+    """Save a fuzzy, interval-valued or intuitionistic fuzzy sample to a compressed ``.npz`` file."""
+    from .ifn import IFNSample
     from .ivfn import IVFNSample
 
+    if isinstance(sample, IFNSample):
+        data = {"kind": np.array("IFNSample"), "w": np.array(sample.w), "u": np.array(sample.u)}
+        data.update(_pack(sample.mu, "mu__"))
+        data.update(_pack(sample.outer, "outer__"))
+        np.savez_compressed(path, **data)
+        return
     if isinstance(sample, IVFNSample):
         data = {"kind": np.array("IVFNSample"), "height": np.array(sample.height)}
         data.update(_pack(sample.upper, "upper__"))
@@ -597,6 +604,10 @@ def save(sample, path):
 def load(path):
     """Load a sample written by :func:`save`."""
     with np.load(path) as d:
+        if str(d["kind"]) == "IFNSample":
+            from .ifn import IFNSample
+
+            return IFNSample(_unpack(d, "mu__"), _unpack(d, "outer__"), float(d["w"]), float(d["u"]))
         if str(d["kind"]) == "IVFNSample":
             from .ivfn import IVFNSample
 

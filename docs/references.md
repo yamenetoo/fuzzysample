@@ -51,6 +51,14 @@ Docstrings and documentation cite works by key, e.g. `[HesamianAkbari2018]`. The
 - <a id="akbarihesamian2018"></a>**[AkbariHesamian2018]** Akbari, M. G., & Hesamian, G. (2018). Signed-distance measures oriented to rank interval-valued fuzzy numbers. IEEE Transactions on Fuzzy Systems, 26(6), 3506-3513.
 - <a id="hesamianakbari2020"></a>**[HesamianAkbari2020]** Hesamian, G., & Akbari, M. G. (2020). An interval-valued fuzzy distance measure between two interval-valued fuzzy numbers. Computational and Applied Mathematics, 39(1). [https://doi.org/10.1007/s40314-019-1005-3](https://doi.org/10.1007/s40314-019-1005-3)
 
+## Intuitionistic fuzzy numbers
+
+- <a id="atanassov1986"></a>**[Atanassov1986]** Atanassov, K. T. (1986). Intuitionistic fuzzy sets. Fuzzy Sets and Systems, 20(1), 87-96.
+- <a id="deschrijverkerre2003"></a>**[DeschrijverKerre2003]** Deschrijver, G., & Kerre, E. E. (2003). On the relationship between some extensions of fuzzy set theory. Fuzzy Sets and Systems, 133(2), 227-235.
+- <a id="szmidtkacprzyk2000"></a>**[SzmidtKacprzyk2000]** Szmidt, E., & Kacprzyk, J. (2000). Distances between intuitionistic fuzzy sets. Fuzzy Sets and Systems, 114(3), 505-518.
+- <a id="grzegorzewski2004"></a>**[Grzegorzewski2004]** Grzegorzewski, P. (2004). Distances between intuitionistic fuzzy sets and/or interval-valued fuzzy sets based on the Hausdorff metric. Fuzzy Sets and Systems, 148(2), 319-328.
+- <a id="li2010"></a>**[Li2010]** Li, D.-F. (2010). A ratio ranking method of triangular intuitionistic fuzzy numbers and its application to MADM problems. Computers & Mathematics with Applications, 60(6), 1557-1570.
+
 ## Fuzzy regression
 
 - <a id="tanakauejimaasai1982"></a>**[TanakaUejimaAsai1982]** Tanaka, H., Uejima, S., & Asai, K. (1982). Linear regression analysis with fuzzy model. IEEE Transactions on Systems, Man, and Cybernetics, 12(6), 903-907.

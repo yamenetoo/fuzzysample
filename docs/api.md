@@ -1,10 +1,10 @@
 # API reference
 
-*Generated from the docstrings of fuzzysample 0.5.0 by `tools/gen_api.py`.*
+*Generated from the docstrings of fuzzysample 0.6.0 by `tools/gen_api.py`.*
 
 Everything listed here is importable from the top-level package, e.g. `fuzzysample.hesamian`, except the arithmetic functions, which are used through the operators `+ - * /` or as `fuzzysample.arithmetic.<name>`.
 
-**Contents:** [Fuzzy number containers](#fuzzy-number-containers) · [Generators](#generators) · [Arithmetic](#arithmetic) · [Distances and operations](#distances-and-operations) · [Statistics](#statistics) · [Interval-valued fuzzy numbers](#interval-valued-fuzzy-numbers) · [Fuzzy regression](#fuzzy-regression) · [Ranking](#ranking) · [Exact theory](#exact-theory) · [Validation](#validation) · [References](#references)
+**Contents:** [Fuzzy number containers](#fuzzy-number-containers) · [Generators](#generators) · [Arithmetic](#arithmetic) · [Distances and operations](#distances-and-operations) · [Statistics](#statistics) · [Interval-valued fuzzy numbers](#interval-valued-fuzzy-numbers) · [Intuitionistic fuzzy numbers](#intuitionistic-fuzzy-numbers) · [Fuzzy regression](#fuzzy-regression) · [Ranking](#ranking) · [Exact theory](#exact-theory) · [Validation](#validation) · [References](#references)
 
 ## Fuzzy number containers
 
@@ -118,7 +118,7 @@ Join several samples into one (same class; alpha-cut samples need equal levels).
 function save(sample, path)
 ```
 
-Save a fuzzy or interval-valued fuzzy sample to a compressed ``.npz`` file.
+Save a fuzzy, interval-valued or intuitionistic fuzzy sample to a compressed ``.npz`` file.
 
 ### `load`
 
@@ -503,7 +503,7 @@ numbers are first resampled with replacement (Efron step), as in the
 ### `epistemic_estimate`
 
 ```python
-function epistemic_estimate(sample, statistic=<function mean at 0x7fdd063d4770>, B=500, method='standard', seed=None)
+function epistemic_estimate(sample, statistic=<function mean at 0x7f44b55e4d70>, B=500, method='standard', seed=None)
 ```
 
 Point estimate (average over bootstrap crisp samples) and its spread [[GrzegorzewskiRomaniuk2022](references.md#grzegorzewskiromaniuk2022)].
@@ -650,6 +650,142 @@ function ivfn_variance(sample, ddof=1, **kwargs)
 ```
 
 Fréchet variance: average squared ``ivfn_distance`` to the IVFN mean.
+
+## Intuitionistic fuzzy numbers
+
+Module `fuzzysample.ifn`.
+
+### `IFNSample`
+
+```python
+class IFNSample(mu, outer=None, w=1.0, u=0.0, check=True, tol=1e-09)
+```
+
+``n`` intuitionistic fuzzy numbers [[Atanassov1986](references.md#atanassov1986)].
+
+Parameters
+----------
+mu : FuzzySample
+    Normalised membership functions mu_0 (the core of the IFN).
+outer : FuzzySample, optional
+    Normal fuzzy numbers mu_1 with nu = 1 - (1 - u) mu_1; must contain ``mu``
+    cut by cut. Defaults to ``mu`` (no hesitation apart from the heights).
+w : float in (0, 1]
+    Largest membership degree.
+u : float in [0, 1)
+    Smallest non-membership degree; w + u <= 1.
+
+| Member | Description |
+|---|---|
+| `n` | Number of IFNs in the sample. |
+| `is_valid` | True if mu_A + nu_A <= 1 everywhere (cuts of ``mu`` inside cuts of ``outer``). |
+| `alpha_cut` | Cut {x: mu_A(x) >= alpha} for 0 <= alpha <= w (NaN above w). |
+| `beta_cut` | Cut {x: nu_A(x) <= beta} for u <= beta <= 1 (NaN below u). |
+| `membership` | mu_A(x) of number ``i``. |
+| `nonmembership` | nu_A(x) of number ``i``. |
+| `hesitation` | pi_A(x) = 1 - mu_A(x) - nu_A(x) of number ``i``. |
+| `value_mu` | Value of the membership function, w * int alpha (L + U) [[Li2010](references.md#li2010)]. |
+| `value_nu` | Value of the non-membership function, (1 - u) * int alpha (L' + U') [[Li2010](references.md#li2010)]. |
+| `ambiguity_mu` | Ambiguity of the membership function, w * int alpha (U - L) [[Li2010](references.md#li2010)]. |
+| `ambiguity_nu` | Ambiguity of the non-membership function, (1 - u) * int alpha (U' - L') [[Li2010](references.md#li2010)]. |
+| `value` | Weighted value lam * V_mu + (1 - lam) * V_nu [[Li2010](references.md#li2010)]. |
+| `ambiguity` | Weighted ambiguity lam * A_mu + (1 - lam) * A_nu [[Li2010](references.md#li2010)]. |
+| `ratio_index` | Li's ratio ranking index V(lam) / (1 + A(lam)); larger means larger [[Li2010](references.md#li2010)]. |
+| `centroid` | Mean of the centroids of mu_0 and mu_1 (a point summary). |
+| `describe` | Summary of values, ambiguities and centroids. |
+| `apply` | f(A) for a monotone function, applied to both components. |
+| `to_ivfn` | The equivalent IVFN [mu_A, 1 - nu_A] (needs u = 0) [[DeschrijverKerre2003](references.md#deschrijverkerre2003)]. |
+| `plot` | Plot mu_A (solid) and 1 - nu_A (dashed); the shaded band is the hesitation. |
+
+### `tifn`
+
+```python
+function tifn(mu, outer, w=1.0, u=0.0)
+```
+
+Triangular (or trapezoidal) IFNs from vertex tuples [[Li2010](references.md#li2010)].
+
+``tifn((a1, a2, a3), (a1p, a2, a3p), w, u)``; the entries may be arrays to build
+a sample. Four-entry tuples give trapezoidal IFNs.
+
+### `from_fuzzy`
+
+```python
+function from_fuzzy(sample, hesitation=0.5, w=1.0, u=0.0, seed=None)
+```
+
+IFNs whose membership is ``sample`` and whose 1 - nu widens it by 1 + ``hesitation``.
+
+``hesitation`` >= 0 is a number, an array or a distribution (one draw per number):
+the spreads of mu_1 are (1 + hesitation) times those of mu_0, around the same core.
+
+### `from_ivfn`
+
+```python
+function from_ivfn(sample)
+```
+
+The IFN equivalent to an IVFN: mu = lower function, 1 - nu = upper [[DeschrijverKerre2003](references.md#deschrijverkerre2003)].
+
+### `intuitionistic`
+
+```python
+function intuitionistic(dist, n, method='matched', hesitation=None, w=1.0, u=0.0, seed=None, **kwargs)
+```
+
+Random IFNs whose membership functions come from a fuzzy generator.
+
+``method`` is ``"epistemic"``, ``"matched"`` or ``"piecewise"`` (keyword arguments
+are passed on), or a callable ``f(dist, n, seed=..., **kwargs)``. The property
+guaranteed by that generator (crisp origin ~ F, or a matched characteristic ~ F)
+holds for the membership functions mu_0; the non-membership functions are
+obtained with :func:`from_fuzzy`. ``hesitation`` defaults to Uniform(0.2, 1.0).
+
+### `ifn_distance`
+
+```python
+function ifn_distance(a, b, metric='bertoluzza', p=2.0, **kwargs)
+```
+
+Distance between IFNs [[SzmidtKacprzyk2000](references.md#szmidtkacprzyk2000); [Grzegorzewski2004](references.md#grzegorzewski2004)].
+
+d = ( (d(mu_0^A, mu_0^B)^p + d(mu_1^A, mu_1^B)^p) / 2 )^(1/p) + |w_A - w_B| + |u_A - u_B|,
+
+with ``metric`` any name in ``fuzzysample.distances.METRICS`` or a callable. It is
+a metric on IFNs and reduces to the chosen fuzzy-number metric when both IFNs
+are ordinary fuzzy numbers (mu_0 = mu_1, w = 1, u = 0).
+
+### `ifn_ranking_index`
+
+```python
+function ifn_ranking_index(sample, method='ratio', lam=0.5)
+```
+
+Ranking index of IFNs: ``"ratio"`` (V/(1+A)) or ``"value"`` (V) of [[Li2010](references.md#li2010)].
+
+### `ifn_rank`
+
+```python
+function ifn_rank(sample, method='ratio', lam=0.5, descending=False)
+```
+
+Ranks 1..n of the IFNs by :func:`ifn_ranking_index` (ties averaged).
+
+### `ifn_mean`
+
+```python
+function ifn_mean(sample)
+```
+
+Component-wise Aumann-type mean (one IFN).
+
+### `ifn_variance`
+
+```python
+function ifn_variance(sample, ddof=1, **kwargs)
+```
+
+Frechet variance in :func:`ifn_distance`.
 
 ## Fuzzy regression
 

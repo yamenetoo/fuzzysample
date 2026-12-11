@@ -11,7 +11,7 @@
 [![Python](https://img.shields.io/badge/python-3.10%20%7C%203.12%20%7C%203.13-blue.svg)](https://github.com/yamenetoo/fuzzysample/blob/main/pyproject.toml)
 [![PyPI](https://img.shields.io/pypi/v/fuzzysample.svg)](https://pypi.org/project/fuzzysample/)
 [![Docs](https://img.shields.io/badge/docs-online-2EC4B6.svg)](https://yamenetoo.github.io/fuzzysample)
-[![Version](https://img.shields.io/badge/version-0.5.0-orange.svg)](https://github.com/yamenetoo/fuzzysample/blob/main/CHANGELOG.md)
+[![Version](https://img.shields.io/badge/version-0.6.0-orange.svg)](https://github.com/yamenetoo/fuzzysample/blob/main/CHANGELOG.md)
 [![License: MIT](https://img.shields.io/badge/license-MIT-green.svg)](https://github.com/yamenetoo/fuzzysample/blob/main/LICENSE)
 
 [Documentation](https://yamenetoo.github.io/fuzzysample) ·
@@ -38,7 +38,7 @@ analyse them: fuzzy arithmetic, metrics, and statistical inference for imprecise
 
 - **Exact data-generating mechanisms.** Four generators link fuzzy data to *F*: the crisp value behind each imprecise observation follows *F* (epistemic); a chosen characteristic such as the centroid follows *F* exactly (matched); *F* has fuzzy parameters propagated by the extension principle; or the shapes are random piecewise-linear. Each guarantee is proved in the [theory note](https://yamenetoo.github.io/fuzzysample/theory/) and covered by a test.
 - **Any distribution.** Every continuous `scipy.stats` family, joint distributions and copulas, value-dependent imprecision, and fuzzy regression designs.
-- **Fuzzy and interval-valued fuzzy numbers.** LR numbers with closed-form characteristics, piecewise-linear numbers, and [interval-valued fuzzy numbers](https://yamenetoo.github.io/fuzzysample/ivfn/), with element-wise arithmetic.
+- **Fuzzy, interval-valued and intuitionistic fuzzy numbers.** LR numbers with closed-form characteristics, piecewise-linear numbers, [interval-valued fuzzy numbers](https://yamenetoo.github.io/fuzzysample/ivfn/) and [intuitionistic fuzzy numbers](https://yamenetoo.github.io/fuzzysample/ifn/), with element-wise arithmetic.
 - **Distances.** Bertoluzza, L₂, Hausdorff, Grzegorzewski D<sub>p,q</sub>, the Yao–Wu signed distance, and the crisp and fuzzy-valued distances of Hesamian and Hesamian & Akbari ([overview](https://yamenetoo.github.io/fuzzysample/distances/)).
 - **Fuzzy regression.** Tanaka's possibilistic model, least squares in Diamond's metric (linear and doubly linear spreads), and alpha-cut quantile regression, with one `fit`/`predict`/`score` interface ([guide](https://yamenetoo.github.io/fuzzysample/regression/)).
 - **Ranking.** Yager, centroid, Cheng, Liou–Wang, Abbasbandy–Asady and Chen indices, sorting, and Dubois–Prade possibility degrees ([guide](https://yamenetoo.github.io/fuzzysample/ranking/)).
@@ -103,7 +103,7 @@ several formats.
   author  = {AL-Mohamad, M. Yamen},
   title   = {fuzzysample: Random fuzzy numbers from a given probability distribution},
   year    = {2026},
-  version = {0.5.0},
+  version = {0.6.0},
   url     = {https://github.com/yamenetoo/fuzzysample}
 }
 ```

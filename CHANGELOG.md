@@ -1,5 +1,21 @@
 # Changelog
 
+## 0.6.0
+
+- **Intuitionistic fuzzy numbers** (`fuzzysample.ifn`):
+  - `IFNSample` (membership w * mu_0, non-membership 1 - (1 - u) * mu_1), with grades
+    `membership`, `nonmembership`, `hesitation`, `alpha_cut` and `beta_cut`;
+  - constructors `tifn` (triangular / trapezoidal IFNs), `ifn_from_fuzzy`, `ifn_from_ivfn`,
+    and the random generator `intuitionistic` built on any fuzzy generator;
+  - component-wise arithmetic (`+ - * /`, `apply`);
+  - Li's value, ambiguity and ratio ranking indices (`ifn_ranking_index`, `ifn_rank`),
+    computed from alpha-cuts for any shape;
+  - `ifn_distance`, `ifn_mean`, `ifn_variance`; conversion to and from `IVFNSample`;
+    `save` / `load` support.
+- 5 new references (51 in total); documentation page *Intuitionistic fuzzy numbers* and
+  `examples/ifn_demo.py`.
+- 7 new tests (81 in total).
+
 ## 0.5.0
 
 - **Fuzzy regression** (`fuzzysample.models`), crisp inputs and fuzzy response, with a common
