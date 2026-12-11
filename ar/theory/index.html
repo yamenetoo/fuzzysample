@@ -1,0 +1,1129 @@
+
+<!doctype html>
+<html lang="ar" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="أعداد ضبابية عشوائية من توزيع احتمالي معطى - المحاكاة والحساب والانحدار والترتيب والاستدلال في بايثون.">
+      
+      
+      
+        <link rel="canonical" href="https://yamenetoo.github.io/fuzzysample/ar/theory/">
+      
+      
+        <link rel="prev" href="../ifn/">
+      
+      
+        <link rel="next" href="../api/">
+      
+      
+        
+          <link rel="alternate" href="../../theory/" hreflang="en">
+        
+          <link rel="alternate" href="./" hreflang="ar">
+        
+          <link rel="alternate" href="../../fa/theory/" hreflang="fa">
+        
+      
+      
+      <link rel="icon" href="../../logo/icon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
+    
+    
+      
+        <title>النظرية - fuzzysample</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../../stylesheets/extra.css">
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="rtl" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="teal">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#النظرية-التي-تقوم-عليها-fuzzysample" class="md-skip">
+          انتقل إلى المحتوى
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="عنوان العارضة">
+    <a href="../" title="fuzzysample" class="md-header__button md-logo" aria-label="fuzzysample" data-md-component="logo">
+      
+  <img src="../../logo/icon.svg" alt="logo">
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            fuzzysample
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              النظرية
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="teal"  aria-label="Dark mode"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Dark mode" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a4 4 0 0 0-4 4 4 4 0 0 0 4 4 4 4 0 0 0 4-4 4 4 0 0 0-4-4m0 10a6 6 0 0 1-6-6 6 6 0 0 1 6-6 6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="indigo" data-md-color-accent="teal"  aria-label="Light mode"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Light mode" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 18c-.89 0-1.74-.2-2.5-.55C11.56 16.5 13 14.42 13 12s-1.44-4.5-3.5-5.45C10.26 6.2 11.11 6 12 6a6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+      <div class="md-header__option">
+  <div class="md-select">
+    
+    <button class="md-header__button md-icon" aria-label="إختر اللغة">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m12.87 15.07-2.54-2.51.03-.03A17.5 17.5 0 0 0 14.07 6H17V4h-7V2H8v2H1v2h11.17C11.5 7.92 10.44 9.75 9 11.35 8.07 10.32 7.3 9.19 6.69 8h-2c.73 1.63 1.73 3.17 2.98 4.56l-5.09 5.02L4 19l5-5 3.11 3.11zM18.5 10h-2L12 22h2l1.12-3h4.75L21 22h2zm-2.62 7 1.62-4.33L19.12 17z"/></svg>
+    </button>
+    <div class="md-select__inner">
+      <ul class="md-select__list">
+        
+          <li class="md-select__item">
+            <a href="../../theory/" hreflang="en" class="md-select__link">
+              English
+            </a>
+          </li>
+        
+          <li class="md-select__item">
+            <a href="./" hreflang="ar" class="md-select__link">
+              العربية
+            </a>
+          </li>
+        
+          <li class="md-select__item">
+            <a href="../../fa/theory/" hreflang="fa" class="md-select__link">
+              فارسی
+            </a>
+          </li>
+        
+      </ul>
+    </div>
+  </div>
+</div>
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="بحث" placeholder="بحث" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="إبحث">
+        
+        <button type="reset" class="md-search__icon md-icon" title="مسح كلي" aria-label="مسح كلي" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            بدء البحث
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+      <div class="md-header__source">
+        <a href="https://github.com/yamenetoo/fuzzysample" title="اذهب إلى المصدر" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M173.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6m-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3m44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9M252.8 8C114.1 8 8 113.3 8 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C436.2 457.8 504 362.9 504 252 504 113.3 391.5 8 252.8 8M105.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1m-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7m32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1m-11.4-14.7c-1.6 1-1.6 3.6 0 5.9s4.3 3.3 5.6 2.3c1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2"/></svg>
+  </div>
+  <div class="md-source__repository">
+    yamenetoo/fuzzysample
+  </div>
+</a>
+      </div>
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="تصفح" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../" title="fuzzysample" class="md-nav__button md-logo" aria-label="fuzzysample" data-md-component="logo">
+      
+  <img src="../../logo/icon.svg" alt="logo">
+
+    </a>
+    fuzzysample
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/yamenetoo/fuzzysample" title="اذهب إلى المصدر" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M173.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6m-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3m44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9M252.8 8C114.1 8 8 113.3 8 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C436.2 457.8 504 362.9 504 252 504 113.3 391.5 8 252.8 8M105.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1m-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7m32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1m-11.4-14.7c-1.6 1-1.6 3.6 0 5.9s4.3 3.3 5.6 2.3c1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2"/></svg>
+  </div>
+  <div class="md-source__repository">
+    yamenetoo/fuzzysample
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    الرئيسية
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../user-guide/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    دليل الاستخدام
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../distances/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    المسافات
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../regression/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    الانحدار الضبابي
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ranking/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    الترتيب
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../parchami/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    الإحصاء والجودة الضبابية
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ivfn/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    الأعداد الضبابية ذات القيم الفترية
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ifn/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    الأعداد الضبابية الحدسية
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    النظرية
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    النظرية
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="جدول المحتويات">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      جدول المحتويات
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#1-أعداد-lr-ذات-الأشكال-الأسية" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. أعداد LR ذات الأشكال الأُسّية
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2-المولد-المعرفي" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. المولّد المعرفي
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3-مطابقة-خاصية" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. مطابقة خاصية
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#4-تحويل-الكميات-ذو-المعلمات-الضبابية" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. تحويل الكمّيات ذو المعلمات الضبابية
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#5-الحساب" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5. الحساب
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#6-البوتستراب-المعرفي" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6. البوتستراب المعرفي
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#7-الأعداد-الضبابية-ذات-القيم-الفترية" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7. الأعداد الضبابية ذات القيم الفترية
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#8-الأعداد-الضبابية-الحدسية" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8. الأعداد الضبابية الحدسية
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#9-المراجع" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        9. المراجع
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../api/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    مرجع الدوال
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../references/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    المراجع
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../changelog/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    سجل التغييرات
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="جدول المحتويات">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      جدول المحتويات
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#1-أعداد-lr-ذات-الأشكال-الأسية" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. أعداد LR ذات الأشكال الأُسّية
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2-المولد-المعرفي" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. المولّد المعرفي
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3-مطابقة-خاصية" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. مطابقة خاصية
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#4-تحويل-الكميات-ذو-المعلمات-الضبابية" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. تحويل الكمّيات ذو المعلمات الضبابية
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#5-الحساب" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5. الحساب
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#6-البوتستراب-المعرفي" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6. البوتستراب المعرفي
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#7-الأعداد-الضبابية-ذات-القيم-الفترية" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7. الأعداد الضبابية ذات القيم الفترية
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#8-الأعداد-الضبابية-الحدسية" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8. الأعداد الضبابية الحدسية
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#9-المراجع" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        9. المراجع
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+  
+  
+
+
+<h1 id="النظرية-التي-تقوم-عليها-fuzzysample">النظرية التي تقوم عليها fuzzysample<a class="headerlink" href="#النظرية-التي-تقوم-عليها-fuzzysample" title="Permanent link">&para;</a></h1>
+<p>تعرض هذه الملاحظة النتائج التي تعتمد عليها المولّدات وتبرهنها. الترميز: للعدد الضبابي <span class="arithmatex">\(A\)</span> مقاطع ألفا متداخلة ومتراصّة <span class="arithmatex">\(A_\alpha = [A_\alpha^L, A_\alpha^U]\)</span>، <span class="arithmatex">\(\alpha \in [0, 1]\)</span>، ودالة انتمائه</p>
+<div class="arithmatex">\[
+\mu_A(x) = \int_0^1 \mathbf{1}\{x \in A_\alpha\}\, d\alpha .
+\]</div>
+<h2 id="1-أعداد-lr-ذات-الأشكال-الأسية">1. أعداد LR ذات الأشكال الأُسّية<a class="headerlink" href="#1-أعداد-lr-ذات-الأشكال-الأسية" title="Permanent link">&para;</a></h2>
+<p>لعدد <code>LRSample</code> نواة <span class="arithmatex">\([m_1, m_2]\)</span>، وانتشاران <span class="arithmatex">\(l, r \ge 0\)</span>، وأسّا شكل <span class="arithmatex">\(p, q &gt; 0\)</span>، ومقاطع</p>
+<div class="arithmatex">\[
+A_\alpha^L = m_1 - l\,(1-\alpha)^{1/p}, \qquad A_\alpha^U = m_2 + r\,(1-\alpha)^{1/q}.
+\]</div>
+<p><strong>القضية 1 (الصيغ المغلقة).</strong> مع <span class="arithmatex">\(e_1(p) = \dfrac{p}{p+1}\)</span> و<span class="arithmatex">\(e_2(p) = \dfrac{p}{p+2}\)</span>:</p>
+<ul>
+<li>المساحة: <span class="arithmatex">\(\displaystyle\int \mu_A = (m_2 - m_1) + l\,e_1(p) + r\,e_1(q)\)</span>؛</li>
+<li>القيمة المتوقعة: <span class="arithmatex">\(\displaystyle \mathrm{EV}(A) = \int_0^1 \frac{A_\alpha^L + A_\alpha^U}{2}\, d\alpha = \frac{m_1 + m_2}{2} + \frac{r\,e_1(q) - l\,e_1(p)}{2}\)</span>؛</li>
+<li>العزم الأول: <span class="arithmatex">\(\displaystyle\int x\,\mu_A(x)\,dx = \tfrac12\left[m_2^2 + 2 m_2 r\, e_1(q) + r^2 e_2(q) - m_1^2 + 2 m_1 l\, e_1(p) - l^2 e_2(p)\right]\)</span>،</li>
+</ul>
+<p>ومركز الثقل هو نسبة الأخيرين.</p>
+<p><em>البرهان.</em> <span class="arithmatex">\(\int_0^1 (1-\alpha)^{k/p}\, d\alpha = p/(p+k)\)</span>. المساحة هي <span class="arithmatex">\(\int_0^1 (A_\alpha^U - A_\alpha^L)\, d\alpha\)</span>، وبمبرهنة Fubini</p>
+<div class="arithmatex">\[
+\int x\,\mu_A(x)\,dx = \int_0^1 \int_{A_\alpha^L}^{A_\alpha^U} x\,dx\,d\alpha = \frac12 \int_0^1 \left[(A_\alpha^U)^2 - (A_\alpha^L)^2\right] d\alpha .
+\]</div>
+<p>وبفك المربعات نحصل على الصيغة. <span class="arithmatex">\(\blacksquare\)</span></p>
+<p>في <code>AlphaCutSample</code> تكون المقاطع خطية بين المستويات، فتُحسب التكاملات نفسها بدقة قطعةً قطعة (قاعدة Simpson دقيقة للمُكامَل التربيعي).</p>
+<h2 id="2-المولد-المعرفي">2. المولّد المعرفي<a class="headerlink" href="#2-المولد-المعرفي" title="Permanent link">&para;</a></h2>
+<p>يُرصد <span class="arithmatex">\(X \sim F\)</span> عددًا من نوع LR مركز نواته <span class="arithmatex">\(c = X + \varepsilon\)</span> وعرض نواته <span class="arithmatex">\(w\)</span>.</p>
+<p><strong>القضية 2 (الأصل ممكن دائمًا).</strong> باختيار</p>
+<div class="arithmatex">\[
+l = l_0 + \max(0,\ \varepsilon - w/2), \qquad r = r_0 + \max(0,\ -\varepsilon - w/2), \qquad l_0, r_0 \ge 0,
+\]</div>
+<p>يكون <span class="arithmatex">\(X \in \operatorname{supp}(\tilde X)\)</span> لكل تحقق.</p>
+<p><em>البرهان.</em> إذا كان <span class="arithmatex">\(\varepsilon \ge w/2\)</span> فإن <span class="arithmatex">\(X\)</span> يقع يسار النواة و<span class="arithmatex">\(c - w/2 - l = X + \varepsilon - w/2 - l_0 - (\varepsilon - w/2) = X - l_0 \le X\)</span>. الحالة <span class="arithmatex">\(\varepsilon \le -w/2\)</span> متناظرة، وحين <span class="arithmatex">\(\lvert\varepsilon\rvert &lt; w/2\)</span> يقع <span class="arithmatex">\(X\)</span> في النواة. <span class="arithmatex">\(\blacksquare\)</span></p>
+<h2 id="3-مطابقة-خاصية">3. مطابقة خاصية<a class="headerlink" href="#3-مطابقة-خاصية" title="Permanent link">&para;</a></h2>
+<p>نسمّي <span class="arithmatex">\(f\)</span> <em>متكافئة الانسحاب</em> إذا كان <span class="arithmatex">\(f(A + t) = f(A) + t\)</span> لكل <span class="arithmatex">\(t\)</span> حقيقي. مركز الثقل والقيمة المتوقعة ومنتصف النواة ومنتصف الحامل كلها كذلك؛ أما المساحة والعرض والغموض فليست كذلك.</p>
+<p><strong>القضية 3.</strong> ليكن <span class="arithmatex">\(A_0\)</span> عددًا ضبابيًا عشوائيًا ("الشكل") و<span class="arithmatex">\(C \sim F\)</span> مستقلًا عن <span class="arithmatex">\(A_0\)</span>. لـ <span class="arithmatex">\(f\)</span> متكافئة نضع <span class="arithmatex">\(\tilde X = A_0 + \big(C - f(A_0)\big)\)</span>. عندئذ <span class="arithmatex">\(f(\tilde X) = C\)</span> تقريبًا بالتأكيد؛ ومن ثمّ <span class="arithmatex">\(f(\tilde X) \sim F\)</span> بالضبط، و<span class="arithmatex">\(f(\tilde X)\)</span> مستقلة عن الشكل <span class="arithmatex">\(\tilde X - f(\tilde X) = A_0 - f(A_0)\)</span>.</p>
+<p><em>البرهان.</em> <span class="arithmatex">\(f(\tilde X) = f(A_0) + C - f(A_0) = C\)</span>. <span class="arithmatex">\(\blacksquare\)</span></p>
+<p>إذن يمكن جمع أي قانون للانتشارات والأشكال مع أي قانون هدف <span class="arithmatex">\(F\)</span> دون تقريب. والحجة نفسها تضبّب البيانات المرتبطة: إذا كان لـ <span class="arithmatex">\((C_1, \dots, C_d)\)</span> أي قانون مشترك (copula)، فإن الخصائص المطابَقة تحافظ عليه (<code>multivariate</code>)، وتحافظ استجابات الانحدار على <span class="arithmatex">\(\mathbb{E}[f(\tilde Y) \mid x] = \beta_0 + x^\top \beta\)</span> (<code>regression</code>).</p>
+<h2 id="4-تحويل-الكميات-ذو-المعلمات-الضبابية">4. تحويل الكمّيات ذو المعلمات الضبابية<a class="headerlink" href="#4-تحويل-الكميات-ذو-المعلمات-الضبابية" title="Permanent link">&para;</a></h2>
+<p>لتكن <span class="arithmatex">\(F(\cdot\,; \theta)\)</span> عائلة معلمية دالتها الكمّية <span class="arithmatex">\(Q(u; \theta)\)</span>، <span class="arithmatex">\(\theta = (\theta_1, \dots, \theta_k)\)</span>، ولتكن <span class="arithmatex">\(\tilde\Theta = (\tilde\Theta_1, \dots, \tilde\Theta_k)\)</span> أعدادًا ضبابية (معلمات ضبابية) و<span class="arithmatex">\(U \sim \mathcal U(0, 1)\)</span>. نعرّف <span class="arithmatex">\(\tilde X = Q(U; \tilde\Theta)\)</span> بمبدأ التوسيع لزاده،</p>
+<div class="arithmatex">\[
+\mu_{\tilde X}(x) = \sup\Big\{ \min_j \mu_{\tilde\Theta_j}(\theta_j) \;:\; Q(U; \theta) = x \Big\}.
+\]</div>
+<p>نكتب <span class="arithmatex">\(B_\alpha = \tilde\Theta_{1,\alpha} \times \dots \times \tilde\Theta_{k,\alpha}\)</span> لصندوق مقاطع المعلمات.</p>
+<p><strong>المبرهنة 4.</strong> لنفترض أن <span class="arithmatex">\(\theta \mapsto Q(u; \theta)\)</span> متصلة لكل <span class="arithmatex">\(u\)</span>.</p>
+<ol>
+<li><em>(عدد ضبابي.)</em> <span class="arithmatex">\(\tilde X_\alpha = Q(U; B_\alpha) = \big[\min_{B_\alpha} Q(U; \cdot),\ \max_{B_\alpha} Q(U; \cdot)\big]\)</span>، فيكون <span class="arithmatex">\(\tilde X\)</span> عددًا ضبابيًا بمقاطع متداخلة.</li>
+<li><em>(الرؤوس.)</em> إذا كانت <span class="arithmatex">\(Q(u; \cdot)\)</span> رتيبة في كل إحداثي لكل <span class="arithmatex">\(u\)</span>، فإن القيمتين الصغرى والعظمى تُبلغان عند رؤوس <span class="arithmatex">\(B_\alpha\)</span>.</li>
+<li><em>(قوانين الأطراف الدقيقة.)</em> وإذا كان اتجاه الرتابة في كل إحداثي لا يعتمد على <span class="arithmatex">\(u\)</span>، فثمة رأسان محددان <span class="arithmatex">\(\theta_\alpha^L, \theta_\alpha^U\)</span> بحيث <span class="arithmatex">\(\tilde X_\alpha^L = Q(U; \theta_\alpha^L)\)</span> و<span class="arithmatex">\(\tilde X_\alpha^U = Q(U; \theta_\alpha^U)\)</span>. ومن ثمّ <span class="arithmatex">\(\tilde X_\alpha^L \sim F(\cdot\,; \theta_\alpha^L)\)</span> و<span class="arithmatex">\(\tilde X_\alpha^U \sim F(\cdot\,; \theta_\alpha^U)\)</span>.</li>
+<li><em>(النواة.)</em> إذا كان لكل <span class="arithmatex">\(\tilde\Theta_j\)</span> نواة من نقطة واحدة <span class="arithmatex">\(\theta_j^0\)</span>، فإن نواة <span class="arithmatex">\(\tilde X\)</span> هي <span class="arithmatex">\(\{Q(U; \theta^0)\}\)</span> و<span class="arithmatex">\(Q(U; \theta^0) \sim F(\cdot\,; \theta^0)\)</span>.</li>
+<li><em>(التغطية.)</em> تحت 3، لكل <span class="arithmatex">\(x\)</span> و<span class="arithmatex">\(\alpha\)</span>: <span class="arithmatex">\(\ P(x \in \tilde X_\alpha) = F(x; \theta_\alpha^L) - F(x; \theta_\alpha^U)\)</span>.</li>
+<li><em>(متوسط الانتماء.)</em> تحت 3: <span class="arithmatex">\(\ \mathbb{E}\,\mu_{\tilde X}(x) = \displaystyle\int_0^1 \big[F(x; \theta_\alpha^L) - F(x; \theta_\alpha^U)\big]\, d\alpha\)</span>.</li>
+</ol>
+<p><em>البرهان.</em>
+(1) كل <span class="arithmatex">\(B_\alpha\)</span> متراصّ ومتصل و<span class="arithmatex">\(Q(U; \cdot)\)</span> متصلة، فالصورة فترة متراصّة. وبمبرهنة Nguyen [<a href="../references/#nguyen1978">Nguyen1978</a>] تكون مقاطع صورة مبدأ التوسيع هي صور المقاطع، <span class="arithmatex">\([f(A)]_\alpha = f(A_\alpha)\)</span>، وهذا يتطلب بالضبط الاتصال وتراصّ المقاطع. والتداخل ينتج من <span class="arithmatex">\(B_\beta \subset B_\alpha\)</span> عندما <span class="arithmatex">\(\beta &gt; \alpha\)</span>.
+(2) الدالة الرتيبة في كل إحداثي تبلغ قيمها القصوى على صندوق عند الرؤوس: ثبّت كل الإحداثيات عدا واحدًا وحرّكه إلى الطرف الذي يخفض (يرفع) القيمة، وكرّر لكل إحداثي.
+(3) إذا كان الاتجاه في كل إحداثي هو نفسه لكل <span class="arithmatex">\(u\)</span>، فإن رأس التصغير المختار في (2) لا يعتمد على <span class="arithmatex">\(u\)</span>؛ نسمّيه <span class="arithmatex">\(\theta_\alpha^L\)</span>. عندئذ <span class="arithmatex">\(\tilde X_\alpha^L = Q(U; \theta_\alpha^L)\)</span>، وبتحويل الكمّيات <span class="arithmatex">\(Q(U; \theta) \sim F(\cdot\,; \theta)\)</span> لـ <span class="arithmatex">\(\theta\)</span> ثابتة. والأمر نفسه للعظمى.
+(4) <span class="arithmatex">\(B_1 = \{\theta^0\}\)</span>، إذن <span class="arithmatex">\(\tilde X_1 = \{Q(U; \theta^0)\}\)</span>.
+(5) بحسب (3)، <span class="arithmatex">\(x \in \tilde X_\alpha\)</span> إذا وفقط إذا <span class="arithmatex">\(Q(U; \theta_\alpha^L) \le x \le Q(U; \theta_\alpha^U)\)</span>. ولـ <span class="arithmatex">\(F\)</span> متصلة، <span class="arithmatex">\(Q(U; \theta) \le x\)</span> إذا وفقط إذا <span class="arithmatex">\(U \le F(x; \theta)\)</span>، فيكون الحدث <span class="arithmatex">\(F(x; \theta_\alpha^U) \le U \le F(x; \theta_\alpha^L)\)</span> واحتماله <span class="arithmatex">\(F(x; \theta_\alpha^L) - F(x; \theta_\alpha^U)\)</span>.
+(6) خذ التوقع في <span class="arithmatex">\(\mu_{\tilde X}(x) = \int_0^1 \mathbf 1\{x \in \tilde X_\alpha\}\, d\alpha\)</span> واستخدم Fubini مع (5). <span class="arithmatex">\(\blacksquare\)</span></p>
+<p><strong>ملاحظات.</strong></p>
+<ul>
+<li>يتحقق الشرط 3 لمعلمات الموقع والقياس ولمعلمات الشكل التي ترتّب العائلة عشوائيًا (مثل معلمة الشكل <code>a</code> في غاما، أو <code>a</code> في بيتا مع تثبيت <code>b</code>). ويفشل لمعلمة شكل Weibull <span class="arithmatex">\(c\)</span>: الدالة <span class="arithmatex">\(Q(u; c) = (-\log(1-u))^{1/c}\)</span> تتزايد في <span class="arithmatex">\(c\)</span> حين <span class="arithmatex">\(u &lt; 1 - 1/e\)</span> وتتناقص فوق ذلك. عندئذ يبقى (1) و(2) صحيحين، فيبقى <code>search="vertices"</code> دقيقًا، لكن (3) و(5) و(6) لا تصح؛ وتكتشف <code>theory.extreme_parameters</code> ذلك وترفض.</li>
+<li>تقول العبارة (5) إن المجموعة العشوائية <span class="arithmatex">\(\tilde X_\alpha\)</span> "صندوق احتمال" (p-box): دالة تغطيتها هي الفجوة بين دالتي التوزيع القصويين. وتعطي العبارة (3) الاقتران <span class="arithmatex">\(Q(U; \theta_\alpha^L) \le Q(U; \theta^0) \le Q(U; \theta_\alpha^U)\)</span>، أي <span class="arithmatex">\(F(\theta_\alpha^L) \le_{st} F(\theta^0) \le_{st} F(\theta_\alpha^U)\)</span>.</li>
+<li>العبارات الست كلها مُختبرة عدديًا في <code>tests/test_extensions.py</code>؛ و(5) و(6) وقوانين الأطراف متاحة بوصفها <code>theory.coverage_probability</code> و<code>theory.expected_membership</code> و<code>theory.endpoint_distribution</code>.</li>
+</ul>
+<h2 id="5-الحساب">5. الحساب<a class="headerlink" href="#5-الحساب" title="Permanent link">&para;</a></h2>
+<p>للعمليات المتصلة تكون مقاطع نتيجة مبدأ التوسيع هي صور المقاطع [<a href="../references/#nguyen1978">Nguyen1978</a>]، لذا تُحسب <span class="arithmatex">\(A + B\)</span> و<span class="arithmatex">\(A \cdot B\)</span> و<span class="arithmatex">\(A / B\)</span> (مع <span class="arithmatex">\(0 \notin \operatorname{supp} B\)</span>) و<span class="arithmatex">\(f(A)\)</span> لـ <span class="arithmatex">\(f\)</span> رتيبة متصلة مقطعًا بمقطع.</p>
+<p><strong>القضية 5.</strong> إذا كان <span class="arithmatex">\(A\)</span> و<span class="arithmatex">\(B\)</span> عددين من نوع LR لهما الأس الأيسر نفسه <span class="arithmatex">\(p\)</span> والأس الأيمن نفسه <span class="arithmatex">\(q\)</span>، فإن <span class="arithmatex">\(A + B\)</span> عدد LR نواته <span class="arithmatex">\([m_1 + m_1',\ m_2 + m_2']\)</span> وانتشاراه <span class="arithmatex">\(l + l'\)</span> و<span class="arithmatex">\(r + r'\)</span> وأسّاه <span class="arithmatex">\(p, q\)</span>؛ و<span class="arithmatex">\(cA\)</span> لـ <span class="arithmatex">\(c \ge 0\)</span> عدد LR ضُربت كل معلمات موقعه وانتشاره في <span class="arithmatex">\(c\)</span>.</p>
+<p><em>البرهان.</em> <span class="arithmatex">\((A + B)_\alpha^L = m_1 + m_1' - (l + l')(1-\alpha)^{1/p}\)</span>؛ وبالمثل للطرف الأعلى ولـ <span class="arithmatex">\(cA\)</span>. <span class="arithmatex">\(\blacksquare\)</span></p>
+<h2 id="6-البوتستراب-المعرفي">6. البوتستراب المعرفي<a class="headerlink" href="#6-البوتستراب-المعرفي" title="Permanent link">&para;</a></h2>
+<p>تنفّذ <code>epistemic_bootstrap</code> البوتستراب المعرفي القياسي والمعاكس (antithetic) لـ [<a href="../references/#grzegorzewskiromaniuk2022">GrzegorzewskiRomaniuk2022</a>]: لكل مشاهدة ضبابية تُسحب <span class="arithmatex">\(\alpha \sim \mathcal U(0,1)\)</span>، ثم نقطة بانتظام من مقطع <span class="arithmatex">\(\alpha\)</span>؛ وتقرن النسخة المعاكسة كل سحبة <span class="arithmatex">\(x\)</span> بانعكاسها <span class="arithmatex">\(A_\alpha^L + A_\alpha^U - x\)</span> في المقطع نفسه. تُغذّي العيّنات الحادّة الناتجة أي مقدِّر أو اختبار كلاسيكي (<code>epistemic_estimate</code>، و<code>epistemic_test</code> [<a href="../references/#grzegorzewskiromaniuk2024">GrzegorzewskiRomaniuk2024</a>]، و<code>fit_epistemic</code>)؛ ويقيس تشتت النتائج عبر تكرارات البوتستراب مدى اعتماد الاستنتاج على عدم الدقة.</p>
+<h2 id="7-الأعداد-الضبابية-ذات-القيم-الفترية">7. الأعداد الضبابية ذات القيم الفترية<a class="headerlink" href="#7-الأعداد-الضبابية-ذات-القيم-الفترية" title="Permanent link">&para;</a></h2>
+<p>عدد IVFN هو زوج <span class="arithmatex">\((\tilde A^-, \tilde A^+)\)</span> مع <span class="arithmatex">\(\mu^- = h\,\mu_0 \le \mu^+\)</span>، حيث <span class="arithmatex">\(\mu_0\)</span> و<span class="arithmatex">\(\mu^+\)</span> عددان ضبابيان طبيعيان و<span class="arithmatex">\(0 &lt; h \le 1\)</span>. وبشكل مكافئ، لكل <span class="arithmatex">\(\alpha \le h\)</span> يكون مقطع <span class="arithmatex">\(\alpha\)</span> من <span class="arithmatex">\(\tilde A^-\)</span> (مقطع <span class="arithmatex">\(\alpha/h\)</span> من <span class="arithmatex">\(\mu_0\)</span>) محتوًى في مقطع <span class="arithmatex">\(\alpha\)</span> من <span class="arithmatex">\(\tilde A^+\)</span>.</p>
+<p><strong>القضية 6 (التقليص).</strong> ليكن لـ <span class="arithmatex">\(\tilde A^+\)</span> مقاطع ألفا <span class="arithmatex">\([L_\alpha, U_\alpha]\)</span> ونواة <span class="arithmatex">\([c_L, c_U]\)</span>، ولتكن <span class="arithmatex">\(\lambda \in (0, 1]\)</span>. نعرّف <span class="arithmatex">\(\mu_0\)</span> بالمقاطع</p>
+<div class="arithmatex">\[
+\big[\,c_L - \lambda (c_L - L_s),\ c_U + \lambda (U_s - c_U)\,\big], \qquad s \in [0, 1].
+\]</div>
+<p>عندئذ <span class="arithmatex">\((h\,\mu_0, \mu^+)\)</span> عدد IVFN لكل <span class="arithmatex">\(h \in (0, 1]\)</span>.</p>
+<p><em>البرهان.</em> عند المستوى <span class="arithmatex">\(\alpha \le h\)</span> يكون المقطع الأدنى هو مقطع <span class="arithmatex">\(s = \alpha/h \ge \alpha\)</span> من <span class="arithmatex">\(\mu_0\)</span>. وبما أن <span class="arithmatex">\(L\)</span> غير متناقصة، فإن <span class="arithmatex">\(c_L - \lambda(c_L - L_{\alpha/h}) \ge L_{\alpha/h} \ge L_\alpha\)</span>، وبالتناظر على اليمين. <span class="arithmatex">\(\blacksquare\)</span></p>
+<p>ومن ثمّ ترث <code>interval_valued</code> الضمان التوزيعي الدقيق للمولّد الذي ينتج الدوال العليا (القضايا 1–3)، وكل عيّنة تعيدها عدد IVFN صحيح.</p>
+<p><strong>الحساب.</strong> لعملية ثنائية رتيبة <span class="arithmatex">\(\ast\)</span> تُطبَّق بمبدأ التوسيع على كل دالة، يكون ارتفاع الدالة الدنيا لـ <span class="arithmatex">\(\tilde A \ast \tilde B\)</span> هو <span class="arithmatex">\(\min(h_A, h_B)\)</span>، ومقاطع ألفا لها (<span class="arithmatex">\(\alpha \le \min(h_A, h_B)\)</span>) هي صور مقاطع ألفا لـ <span class="arithmatex">\(\tilde A^-\)</span> و<span class="arithmatex">\(\tilde B^-\)</span>. وبما أن حساب الفترات يحافظ على احتواء المقاطع، فالنتيجة عدد IVFN مجددًا.</p>
+<p><strong>المقياس.</strong> إذا كان <span class="arithmatex">\(d\)</span> مقياسًا على الأعداد الضبابية، فإن</p>
+<div class="arithmatex">\[
+D(\tilde A, \tilde B) = \Big[w\, d(\tilde A^+, \tilde B^+)^p + (1 - w)\, d(\tilde A^-, \tilde B^-)^p\Big]^{1/p} + (1 - w)\,\lvert h_A - h_B\rvert
+\]</div>
+<p>شبه مقياس على أعداد IVFN (متباينة Minkowski)، ومقياس حين <span class="arithmatex">\(0 &lt; w &lt; 1\)</span>. في هذه الصيغة تُقارن الدوال الدنيا عند الارتفاع المشترك.</p>
+<h2 id="8-الأعداد-الضبابية-الحدسية">8. الأعداد الضبابية الحدسية<a class="headerlink" href="#8-الأعداد-الضبابية-الحدسية" title="Permanent link">&para;</a></h2>
+<p>للعدد الحدسي انتماء <span class="arithmatex">\(\mu_A = w\,\mu_0\)</span> وعدم انتماء <span class="arithmatex">\(\nu_A = 1 - (1-u)\,\mu_1\)</span> مع <span class="arithmatex">\(\mu_0, \mu_1\)</span> طبيعيتين، <span class="arithmatex">\(0 &lt; w \le 1\)</span>، <span class="arithmatex">\(0 \le u &lt; 1\)</span> و<span class="arithmatex">\(w + u \le 1\)</span>.</p>
+<p><strong>القضية 7.</strong> إذا وقع كل مقطع من <span class="arithmatex">\(\mu_0\)</span> داخل مقطع <span class="arithmatex">\(\mu_1\)</span> عند المستوى نفسه، فإن <span class="arithmatex">\(\mu_A + \nu_A \le 1\)</span>.</p>
+<p><em>البرهان.</em> احتواء المقاطع يعطي <span class="arithmatex">\(\mu_0 \le \mu_1\)</span> نقطيًا. ومن ثمّ <span class="arithmatex">\(\mu_A + \nu_A = 1 + w\,\mu_0 - (1-u)\,\mu_1 \le 1 + (w - 1 + u)\,\mu_1 \le 1\)</span>، لأن <span class="arithmatex">\(w + u \le 1\)</span>. <span class="arithmatex">\(\blacksquare\)</span></p>
+<p>يوسّع المولّد <code>intuitionistic</code> كل انتشار لـ <span class="arithmatex">\(\mu_0\)</span> بعامل <span class="arithmatex">\(1 + h \ge 1\)</span> حول النواة نفسها، وهذا يحافظ على احتواء المقاطع، فكل عيّنة يعيدها عدد حدسي صحيح، ويبقى ضمان المولّد الأساسي صحيحًا لـ <span class="arithmatex">\(\mu_0\)</span>. ومع <span class="arithmatex">\(u = 0\)</span> يكون <span class="arithmatex">\([\mu_A, 1 - \nu_A]\)</span> عدد IVFN بمعنى القسم 7 [<a href="../references/#deschrijverkerre2003">DeschrijverKerre2003</a>].</p>
+<h2 id="9-المراجع">9. المراجع<a class="headerlink" href="#9-المراجع" title="Permanent link">&para;</a></h2>
+<p>انظر <a href="../references/">المراجع</a>.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  عد إلى الأعلى
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+    
+      
+      <nav class="md-footer__inner md-grid" aria-label="هامش سفلي" >
+        
+          
+          <a href="../ifn/" class="md-footer__link md-footer__link--prev" aria-label="السابقة: الأعداد الضبابية الحدسية">
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+            </div>
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                السابقة
+              </span>
+              <div class="md-ellipsis">
+                الأعداد الضبابية الحدسية
+              </div>
+            </div>
+          </a>
+        
+        
+          
+          <a href="../api/" class="md-footer__link md-footer__link--next" aria-label="التالية: مرجع الدوال">
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                التالية
+              </span>
+              <div class="md-ellipsis">
+                مرجع الدوال
+              </div>
+            </div>
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 11v2h12l-5.5 5.5 1.42 1.42L19.84 12l-7.92-7.92L10.5 5.5 16 11z"/></svg>
+            </div>
+          </a>
+        
+      </nav>
+    
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+    <div class="md-copyright__highlight">
+      Copyright &copy; 2026 M. Yamen AL-Mohamad and Abbas Parchami - MIT License
+    </div>
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+        
+<div class="md-social">
+  
+    
+    
+    
+    
+      
+      
+    
+    <a href="https://github.com/yamenetoo/fuzzysample" target="_blank" rel="noopener" title="github.com" class="md-social__link">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M173.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6m-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3m44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9M252.8 8C114.1 8 8 113.3 8 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C436.2 457.8 504 362.9 504 252 504 113.3 391.5 8 252.8 8M105.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1m-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7m32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1m-11.4-14.7c-1.6 1-1.6 3.6 0 5.9s4.3 3.3 5.6 2.3c1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2"/></svg>
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.sections", "navigation.top", "navigation.footer", "search.highlight", "search.suggest", "content.code.copy", "toc.follow"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "\u062a\u0645 \u0627\u0644\u0646\u0633\u062e \u0627\u0644\u0649 \u0627\u0644\u062d\u0627\u0641\u0638\u0629", "clipboard.copy": "\u0646\u0633\u062e \u0625\u0644\u0649 \u0627\u0644\u062d\u0627\u0641\u0638\u0629", "search.result.more.one": "\u0623\u0643\u062b\u0631 \u0645\u0646 1 \u0641\u064a \u0647\u0630\u0647 \u0627\u0644\u0635\u0641\u062d\u0629", "search.result.more.other": "\u0623\u0643\u062b\u0631 \u0645\u0646 # \u0641\u064a \u0647\u0630\u0647 \u0627\u0644\u0635\u0641\u062d\u0629", "search.result.none": "\u0644\u0627 \u062a\u0648\u062c\u062f \u0646\u062a\u0627\u0626\u062c", "search.result.one": "\u0646\u062a\u0627\u0626\u062c \u0627\u0644\u0628\u062d\u062b \u0645\u0633\u062a\u0646\u062f \u0648\u0627\u062d\u062f", "search.result.other": "\u0646\u062a\u0627\u0626\u062c \u0627\u0644\u0628\u062d\u062b # \u0645\u0633\u062a\u0646\u062f\u0627\u062a", "search.result.placeholder": "\u0627\u0643\u062a\u0628 \u0644\u0628\u062f\u0621 \u0627\u0644\u0628\u062d\u062b", "search.result.term.missing": "\u0645\u0641\u0642\u0648\u062f", "select.version": "\u0625\u062e\u062a\u0631 \u0627\u0644\u0625\u0635\u062f\u0627\u0631"}, "version": null}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+        <script src="../../javascripts/mathjax.js"></script>
+      
+        <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+      
+    
+  </body>
+</html>

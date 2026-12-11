@@ -1,0 +1,1353 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Random fuzzy numbers from a given probability distribution - simulation, arithmetic, regression, ranking and inference in Python.">
+      
+      
+      
+        <link rel="canonical" href="https://yamenetoo.github.io/fuzzysample/references/">
+      
+      
+        <link rel="prev" href="../api/">
+      
+      
+        <link rel="next" href="../changelog/">
+      
+      
+        
+          <link rel="alternate" href="./" hreflang="en">
+        
+          <link rel="alternate" href="../ar/references/" hreflang="ar">
+        
+          <link rel="alternate" href="../fa/references/" hreflang="fa">
+        
+      
+      
+      <link rel="icon" href="../logo/icon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
+    
+    
+      
+        <title>References - fuzzysample</title>
+      
+    
+    
+      <link rel="stylesheet" href="../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../stylesheets/extra.css">
+    
+    <script>__md_scope=new URL("..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="teal">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#references" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href=".." title="fuzzysample" class="md-header__button md-logo" aria-label="fuzzysample" data-md-component="logo">
+      
+  <img src="../logo/icon.svg" alt="logo">
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            fuzzysample
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              References
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="teal"  aria-label="Dark mode"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Dark mode" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a4 4 0 0 0-4 4 4 4 0 0 0 4 4 4 4 0 0 0 4-4 4 4 0 0 0-4-4m0 10a6 6 0 0 1-6-6 6 6 0 0 1 6-6 6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="indigo" data-md-color-accent="teal"  aria-label="Light mode"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Light mode" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 18c-.89 0-1.74-.2-2.5-.55C11.56 16.5 13 14.42 13 12s-1.44-4.5-3.5-5.45C10.26 6.2 11.11 6 12 6a6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+      <div class="md-header__option">
+  <div class="md-select">
+    
+    <button class="md-header__button md-icon" aria-label="Select language">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m12.87 15.07-2.54-2.51.03-.03A17.5 17.5 0 0 0 14.07 6H17V4h-7V2H8v2H1v2h11.17C11.5 7.92 10.44 9.75 9 11.35 8.07 10.32 7.3 9.19 6.69 8h-2c.73 1.63 1.73 3.17 2.98 4.56l-5.09 5.02L4 19l5-5 3.11 3.11zM18.5 10h-2L12 22h2l1.12-3h4.75L21 22h2zm-2.62 7 1.62-4.33L19.12 17z"/></svg>
+    </button>
+    <div class="md-select__inner">
+      <ul class="md-select__list">
+        
+          <li class="md-select__item">
+            <a href="./" hreflang="en" class="md-select__link">
+              English
+            </a>
+          </li>
+        
+          <li class="md-select__item">
+            <a href="../ar/references/" hreflang="ar" class="md-select__link">
+              العربية
+            </a>
+          </li>
+        
+          <li class="md-select__item">
+            <a href="../fa/references/" hreflang="fa" class="md-select__link">
+              فارسی
+            </a>
+          </li>
+        
+      </ul>
+    </div>
+  </div>
+</div>
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+      <div class="md-header__source">
+        <a href="https://github.com/yamenetoo/fuzzysample" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M173.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6m-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3m44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9M252.8 8C114.1 8 8 113.3 8 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C436.2 457.8 504 362.9 504 252 504 113.3 391.5 8 252.8 8M105.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1m-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7m32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1m-11.4-14.7c-1.6 1-1.6 3.6 0 5.9s4.3 3.3 5.6 2.3c1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2"/></svg>
+  </div>
+  <div class="md-source__repository">
+    yamenetoo/fuzzysample
+  </div>
+</a>
+      </div>
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href=".." title="fuzzysample" class="md-nav__button md-logo" aria-label="fuzzysample" data-md-component="logo">
+      
+  <img src="../logo/icon.svg" alt="logo">
+
+    </a>
+    fuzzysample
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/yamenetoo/fuzzysample" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M173.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6m-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3m44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9M252.8 8C114.1 8 8 113.3 8 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C436.2 457.8 504 362.9 504 252 504 113.3 391.5 8 252.8 8M105.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1m-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7m32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1m-11.4-14.7c-1.6 1-1.6 3.6 0 5.9s4.3 3.3 5.6 2.3c1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2"/></svg>
+  </div>
+  <div class="md-source__repository">
+    yamenetoo/fuzzysample
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href=".." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../user-guide/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    User guide
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../distances/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Distances
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../regression/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Fuzzy regression
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ranking/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Ranking
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../parchami/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Fuzzy statistics and quality
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ivfn/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Interval-valued fuzzy numbers
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ifn/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Intuitionistic fuzzy numbers
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../theory/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Theory
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../api/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    API reference
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    References
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    References
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#fuzzy-sets-fuzzy-numbers-and-the-extension-principle" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Fuzzy sets, fuzzy numbers and the extension principle
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#fuzzy-random-variables-ontic-and-epistemic-views" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Fuzzy random variables: ontic and epistemic views
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#distances-between-fuzzy-numbers" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Distances between fuzzy numbers
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#statistics-of-fuzzy-data-and-the-epistemic-bootstrap" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Statistics of fuzzy data and the epistemic bootstrap
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#interval-valued-fuzzy-numbers" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Interval-valued fuzzy numbers
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#intuitionistic-fuzzy-numbers" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Intuitionistic fuzzy numbers
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#fuzzy-regression" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Fuzzy regression
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#ranking-fuzzy-numbers" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Ranking fuzzy numbers
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#fuzzy-hypothesis-testing-and-the-extension-principle-calculator" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Fuzzy hypothesis testing and the extension-principle calculator
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#process-capability-with-fuzzy-specifications" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Process capability with fuzzy specifications
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#analysis-of-variance-with-fuzzy-observations" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Analysis of variance with fuzzy observations
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#control-charts-for-fuzzy-quality" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Control charts for fuzzy quality
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#density-estimation-and-likelihood-with-fuzzy-data" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Density estimation and likelihood with fuzzy data
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#software" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Software
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#related-software" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Related software
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../changelog/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Changelog
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#fuzzy-sets-fuzzy-numbers-and-the-extension-principle" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Fuzzy sets, fuzzy numbers and the extension principle
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#fuzzy-random-variables-ontic-and-epistemic-views" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Fuzzy random variables: ontic and epistemic views
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#distances-between-fuzzy-numbers" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Distances between fuzzy numbers
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#statistics-of-fuzzy-data-and-the-epistemic-bootstrap" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Statistics of fuzzy data and the epistemic bootstrap
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#interval-valued-fuzzy-numbers" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Interval-valued fuzzy numbers
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#intuitionistic-fuzzy-numbers" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Intuitionistic fuzzy numbers
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#fuzzy-regression" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Fuzzy regression
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#ranking-fuzzy-numbers" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Ranking fuzzy numbers
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#fuzzy-hypothesis-testing-and-the-extension-principle-calculator" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Fuzzy hypothesis testing and the extension-principle calculator
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#process-capability-with-fuzzy-specifications" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Process capability with fuzzy specifications
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#analysis-of-variance-with-fuzzy-observations" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Analysis of variance with fuzzy observations
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#control-charts-for-fuzzy-quality" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Control charts for fuzzy quality
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#density-estimation-and-likelihood-with-fuzzy-data" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Density estimation and likelihood with fuzzy data
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#software" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Software
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#related-software" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Related software
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+  
+  
+
+
+<h1 id="references">References<a class="headerlink" href="#references" title="Permanent link">&para;</a></h1>
+<p>Docstrings and documentation cite works by key, e.g. <code>[HesamianAkbari2018]</code>. The same list is available in Python as <code>fuzzysample.references.REFERENCES</code>, and <code>fuzzysample.cite(key)</code> returns a single entry.</p>
+<h2 id="fuzzy-sets-fuzzy-numbers-and-the-extension-principle">Fuzzy sets, fuzzy numbers and the extension principle<a class="headerlink" href="#fuzzy-sets-fuzzy-numbers-and-the-extension-principle" title="Permanent link">&para;</a></h2>
+<ul>
+<li><a id="zadeh1965"></a><strong>[Zadeh1965]</strong> Zadeh, L. A. (1965). Fuzzy sets. Information and Control, 8(3), 338-353.</li>
+<li><a id="zadeh1975"></a><strong>[Zadeh1975]</strong> Zadeh, L. A. (1975). The concept of a linguistic variable and its application to approximate reasoning - I. Information Sciences, 8(3), 199-249.</li>
+<li><a id="nguyen1978"></a><strong>[Nguyen1978]</strong> Nguyen, H. T. (1978). A note on the extension principle for fuzzy sets. Journal of Mathematical Analysis and Applications, 64(2), 369-380.</li>
+<li><a id="duboisprade1978"></a><strong>[DuboisPrade1978]</strong> Dubois, D., &amp; Prade, H. (1978). Operations on fuzzy numbers. International Journal of Systems Science, 9(6), 613-626.</li>
+<li><a id="duboisprade1987"></a><strong>[DuboisPrade1987]</strong> Dubois, D., &amp; Prade, H. (1987). The mean value of a fuzzy number. Fuzzy Sets and Systems, 24(3), 279-300.</li>
+<li><a id="heilpern1992"></a><strong>[Heilpern1992]</strong> Heilpern, S. (1992). The expected value of a fuzzy number. Fuzzy Sets and Systems, 47(1), 81-86.</li>
+<li><a id="delgadovilavoxman1998"></a><strong>[DelgadoVilaVoxman1998]</strong> Delgado, M., Vila, M. A., &amp; Voxman, W. (1998). On a canonical representation of fuzzy numbers. Fuzzy Sets and Systems, 93(1), 125-135.</li>
+<li><a id="coroianu2013"></a><strong>[Coroianu2013]</strong> Coroianu, L., Gagolewski, M., &amp; Grzegorzewski, P. (2013). Nearest piecewise linear approximation of fuzzy numbers. Fuzzy Sets and Systems, 233, 26-51.</li>
+<li><a id="hukuhara1967"></a><strong>[Hukuhara1967]</strong> Hukuhara, M. (1967). Integration des applications mesurables dont la valeur est un compact convexe. Funkcialaj Ekvacioj, 10, 205-223.</li>
+<li><a id="stefanini2010"></a><strong>[Stefanini2010]</strong> Stefanini, L. (2010). A generalization of Hukuhara difference and division for interval and fuzzy arithmetic. Fuzzy Sets and Systems, 161(11), 1564-1584.</li>
+</ul>
+<h2 id="fuzzy-random-variables-ontic-and-epistemic-views">Fuzzy random variables: ontic and epistemic views<a class="headerlink" href="#fuzzy-random-variables-ontic-and-epistemic-views" title="Permanent link">&para;</a></h2>
+<ul>
+<li><a id="kwakernaak1978"></a><strong>[Kwakernaak1978]</strong> Kwakernaak, H. (1978). Fuzzy random variables - I. Definitions and theorems. Information Sciences, 15(1), 1-29.</li>
+<li><a id="puriralescu1986"></a><strong>[PuriRalescu1986]</strong> Puri, M. L., &amp; Ralescu, D. A. (1986). Fuzzy random variables. Journal of Mathematical Analysis and Applications, 114(2), 409-422.</li>
+<li><a id="cousodubois2014"></a><strong>[CousoDubois2014]</strong> Couso, I., &amp; Dubois, D. (2014). Statistical reasoning with set-valued information: Ontic vs. epistemic views. International Journal of Approximate Reasoning, 55(7), 1502-1518.</li>
+</ul>
+<h2 id="distances-between-fuzzy-numbers">Distances between fuzzy numbers<a class="headerlink" href="#distances-between-fuzzy-numbers" title="Permanent link">&para;</a></h2>
+<ul>
+<li><a id="diamondkloeden1990"></a><strong>[DiamondKloeden1990]</strong> Diamond, P., &amp; Kloeden, P. (1990). Metric spaces of fuzzy sets. Fuzzy Sets and Systems, 35(2), 241-249.</li>
+<li><a id="bertoluzza1995"></a><strong>[Bertoluzza1995]</strong> Bertoluzza, C., Corral, N., &amp; Salas, A. (1995). On a new class of distances between fuzzy numbers. Mathware &amp; Soft Computing, 2(2), 71-84.</li>
+<li><a id="grzegorzewski1998"></a><strong>[Grzegorzewski1998]</strong> Grzegorzewski, P. (1998). Metrics and orders in space of fuzzy numbers. Fuzzy Sets and Systems, 97(1), 83-94.</li>
+<li><a id="yaowu2000"></a><strong>[YaoWu2000]</strong> Yao, J.-S., &amp; Wu, K. (2000). Ranking fuzzy numbers based on decomposition principle and signed distance. Fuzzy Sets and Systems, 116(2), 275-288.</li>
+<li><a id="trutschnig2009"></a><strong>[Trutschnig2009]</strong> Trutschnig, W., Gonzalez-Rodriguez, G., Colubi, A., &amp; Gil, M. A. (2009). A new family of metrics for compact, convex (fuzzy) sets based on a generalized concept of mid and spread. Information Sciences, 179(23), 3964-3972.</li>
+<li><a id="hesamianakbari2018"></a><strong>[HesamianAkbari2018]</strong> Hesamian, G., &amp; Akbari, M. G. (2018). Fuzzy absolute error distance measure based on a generalised difference operation. International Journal of Systems Science, 49(11), 2454-2462. <a href="https://doi.org/10.1080/00207721.2018.1505002">https://doi.org/10.1080/00207721.2018.1505002</a></li>
+<li><a id="hesamian2020"></a><strong>[Hesamian2020]</strong> Hesamian, G. (2020). A fuzzy distance measure for fuzzy numbers. Control and Optimization in Applied Mathematics, 5(1).</li>
+</ul>
+<h2 id="statistics-of-fuzzy-data-and-the-epistemic-bootstrap">Statistics of fuzzy data and the epistemic bootstrap<a class="headerlink" href="#statistics-of-fuzzy-data-and-the-epistemic-bootstrap" title="Permanent link">&para;</a></h2>
+<ul>
+<li><a id="frechet1948"></a><strong>[Frechet1948]</strong> Frechet, M. (1948). Les elements aleatoires de nature quelconque dans un espace distancie. Annales de l'Institut Henri Poincare, 10(4), 215-310.</li>
+<li><a id="korner1997"></a><strong>[Korner1997]</strong> Korner, R. (1997). On the variance of fuzzy random variables. Fuzzy Sets and Systems, 92(1), 83-93.</li>
+<li><a id="sinova2012"></a><strong>[Sinova2012]</strong> Sinova, B., Gil, M. A., Colubi, A., &amp; Van Aelst, S. (2012). The median of a random fuzzy number. The 1-norm distance approach. Fuzzy Sets and Systems, 200, 99-115.</li>
+<li><a id="efron1979"></a><strong>[Efron1979]</strong> Efron, B. (1979). Bootstrap methods: Another look at the jackknife. The Annals of Statistics, 7(1), 1-26.</li>
+<li><a id="grzegorzewskiromaniuk2022"></a><strong>[GrzegorzewskiRomaniuk2022]</strong> Grzegorzewski, P., &amp; Romaniuk, M. (2022). Bootstrap methods for epistemic fuzzy data. International Journal of Applied Mathematics and Computer Science, 32(2), 285-297. <a href="https://doi.org/10.34768/amcs-2022-0021">https://doi.org/10.34768/amcs-2022-0021</a></li>
+<li><a id="grzegorzewskiromaniuk2024"></a><strong>[GrzegorzewskiRomaniuk2024]</strong> Grzegorzewski, P., &amp; Romaniuk, M. (2024). Bootstrapped tests for epistemic fuzzy data. International Journal of Applied Mathematics and Computer Science, 34(2), 277-289.</li>
+<li><a id="romaniuk2024"></a><strong>[Romaniuk2024]</strong> Romaniuk, M., Grzegorzewski, P., &amp; Parchami, A. (2024). FuzzySimRes: Epistemic bootstrap - an efficient tool for statistical inference based on imprecise data. The R Journal, 16(1).</li>
+<li><a id="nelsen2006"></a><strong>[Nelsen2006]</strong> Nelsen, R. B. (2006). An Introduction to Copulas (2nd ed.). Springer.</li>
+</ul>
+<h2 id="interval-valued-fuzzy-numbers">Interval-valued fuzzy numbers<a class="headerlink" href="#interval-valued-fuzzy-numbers" title="Permanent link">&para;</a></h2>
+<ul>
+<li><a id="gorzalczany1987"></a><strong>[Gorzalczany1987]</strong> Gorzalczany, M. B. (1987). A method of inference in approximate reasoning based on interval-valued fuzzy sets. Fuzzy Sets and Systems, 21(1), 1-17.</li>
+<li><a id="wangli1998"></a><strong>[WangLi1998]</strong> Wang, G., &amp; Li, X. (1998). The applications of interval-valued fuzzy numbers and interval-distribution numbers. Fuzzy Sets and Systems, 98(3), 331-335.</li>
+<li><a id="mendel2006"></a><strong>[Mendel2006]</strong> Mendel, J. M., John, R. I., &amp; Liu, F. (2006). Interval type-2 fuzzy logic systems made simple. IEEE Transactions on Fuzzy Systems, 14(6), 808-821.</li>
+<li><a id="torkian2014"></a><strong>[Torkian2014]</strong> Torkian, F., Arefi, M., &amp; Akbari, M. G. (2014). Multivariate least squares regression using interval-valued fuzzy data and based on extended Yao-Wu signed distance. International Journal of Computational Intelligence Systems, 7(1), 172-185.</li>
+<li><a id="akbarihesamian2018"></a><strong>[AkbariHesamian2018]</strong> Akbari, M. G., &amp; Hesamian, G. (2018). Signed-distance measures oriented to rank interval-valued fuzzy numbers. IEEE Transactions on Fuzzy Systems, 26(6), 3506-3513.</li>
+<li><a id="hesamianakbari2020"></a><strong>[HesamianAkbari2020]</strong> Hesamian, G., &amp; Akbari, M. G. (2020). An interval-valued fuzzy distance measure between two interval-valued fuzzy numbers. Computational and Applied Mathematics, 39(1). <a href="https://doi.org/10.1007/s40314-019-1005-3">https://doi.org/10.1007/s40314-019-1005-3</a></li>
+</ul>
+<h2 id="intuitionistic-fuzzy-numbers">Intuitionistic fuzzy numbers<a class="headerlink" href="#intuitionistic-fuzzy-numbers" title="Permanent link">&para;</a></h2>
+<ul>
+<li><a id="atanassov1986"></a><strong>[Atanassov1986]</strong> Atanassov, K. T. (1986). Intuitionistic fuzzy sets. Fuzzy Sets and Systems, 20(1), 87-96.</li>
+<li><a id="deschrijverkerre2003"></a><strong>[DeschrijverKerre2003]</strong> Deschrijver, G., &amp; Kerre, E. E. (2003). On the relationship between some extensions of fuzzy set theory. Fuzzy Sets and Systems, 133(2), 227-235.</li>
+<li><a id="szmidtkacprzyk2000"></a><strong>[SzmidtKacprzyk2000]</strong> Szmidt, E., &amp; Kacprzyk, J. (2000). Distances between intuitionistic fuzzy sets. Fuzzy Sets and Systems, 114(3), 505-518.</li>
+<li><a id="grzegorzewski2004"></a><strong>[Grzegorzewski2004]</strong> Grzegorzewski, P. (2004). Distances between intuitionistic fuzzy sets and/or interval-valued fuzzy sets based on the Hausdorff metric. Fuzzy Sets and Systems, 148(2), 319-328.</li>
+<li><a id="li2010"></a><strong>[Li2010]</strong> Li, D.-F. (2010). A ratio ranking method of triangular intuitionistic fuzzy numbers and its application to MADM problems. Computers &amp; Mathematics with Applications, 60(6), 1557-1570.</li>
+</ul>
+<h2 id="fuzzy-regression">Fuzzy regression<a class="headerlink" href="#fuzzy-regression" title="Permanent link">&para;</a></h2>
+<ul>
+<li><a id="tanakauejimaasai1982"></a><strong>[TanakaUejimaAsai1982]</strong> Tanaka, H., Uejima, S., &amp; Asai, K. (1982). Linear regression analysis with fuzzy model. IEEE Transactions on Systems, Man, and Cybernetics, 12(6), 903-907.</li>
+<li><a id="diamond1988"></a><strong>[Diamond1988]</strong> Diamond, P. (1988). Fuzzy least squares. Information Sciences, 46(3), 141-157.</li>
+<li><a id="dursogastaldi2000"></a><strong>[DUrsoGastaldi2000]</strong> D'Urso, P., &amp; Gastaldi, T. (2000). A least-squares approach to fuzzy linear regression analysis. Computational Statistics &amp; Data Analysis, 34(4), 427-440.</li>
+<li><a id="koenkerbassett1978"></a><strong>[KoenkerBassett1978]</strong> Koenker, R., &amp; Bassett, G. (1978). Regression quantiles. Econometrica, 46(1), 33-50.</li>
+</ul>
+<h2 id="ranking-fuzzy-numbers">Ranking fuzzy numbers<a class="headerlink" href="#ranking-fuzzy-numbers" title="Permanent link">&para;</a></h2>
+<ul>
+<li><a id="yager1981"></a><strong>[Yager1981]</strong> Yager, R. R. (1981). A procedure for ordering fuzzy subsets of the unit interval. Information Sciences, 24(2), 143-161.</li>
+<li><a id="chen1985"></a><strong>[Chen1985]</strong> Chen, S.-H. (1985). Ranking fuzzy numbers with maximizing set and minimizing set. Fuzzy Sets and Systems, 17(2), 113-129.</li>
+<li><a id="duboisprade1983"></a><strong>[DuboisPrade1983]</strong> Dubois, D., &amp; Prade, H. (1983). Ranking fuzzy numbers in the setting of possibility theory. Information Sciences, 30(3), 183-224.</li>
+<li><a id="liouwang1992"></a><strong>[LiouWang1992]</strong> Liou, T.-S., &amp; Wang, M.-J. J. (1992). Ranking fuzzy numbers with integral value. Fuzzy Sets and Systems, 50(3), 247-255.</li>
+<li><a id="cheng1998"></a><strong>[Cheng1998]</strong> Cheng, C.-H. (1998). A new approach for ranking fuzzy numbers by distance method. Fuzzy Sets and Systems, 95(3), 307-317.</li>
+<li><a id="abbasbandyasady2006"></a><strong>[AbbasbandyAsady2006]</strong> Abbasbandy, S., &amp; Asady, B. (2006). Ranking of fuzzy numbers by sign distance. Information Sciences, 176(16), 2405-2416.</li>
+</ul>
+<h2 id="fuzzy-hypothesis-testing-and-the-extension-principle-calculator">Fuzzy hypothesis testing and the extension-principle calculator<a class="headerlink" href="#fuzzy-hypothesis-testing-and-the-extension-principle-calculator" title="Permanent link">&para;</a></h2>
+<ul>
+<li><a id="parchamicalculator2019"></a><strong>[ParchamiCalculator2019]</strong> Parchami, A. (2019). Calculator for fuzzy numbers. Complex &amp; Intelligent Systems, 5(3), 331-342.</li>
+<li><a id="parchamipackages2017"></a><strong>[ParchamiPackages2017]</strong> Parchami, A. (2017). FPV, Fuzzy.p.value and FuzzyNumbers.Ext.2. R packages, CRAN.</li>
+<li><a id="filzmoserviertl2004"></a><strong>[FilzmoserViertl2004]</strong> Filzmoser, P., &amp; Viertl, R. (2004). Testing hypotheses with fuzzy data: The fuzzy p-value. Metrika, 59(1), 21-29.</li>
+<li><a id="parchami2010"></a><strong>[Parchami2010]</strong> Parchami, A., Taheri, S. M., &amp; Mashinchi, M. (2010). Fuzzy p-value in testing fuzzy hypotheses with crisp data. Statistical Papers, 51(1), 209-226.</li>
+<li><a id="parchami2012"></a><strong>[Parchami2012]</strong> Parchami, A., Taheri, S. M., &amp; Mashinchi, M. (2012). Testing fuzzy hypotheses based on vague observations: A p-value approach. Statistical Papers, 53(2), 469-484.</li>
+<li><a id="parchamitaheri2016"></a><strong>[ParchamiTaheri2016]</strong> Parchami, A., Taheri, S. M., Sadeghpour Gildeh, B., &amp; Mashinchi, M. (2016). A simple but efficient approach for testing fuzzy hypotheses. Journal of Uncertainty Analysis and Applications, 4, 2.</li>
+<li><a id="parchamidecision2020"></a><strong>[ParchamiDecision2020]</strong> Parchami, A. (2020). Fuzzy decision in testing hypotheses by fuzzy data: Two case studies. Iranian Journal of Fuzzy Systems, 17(5), 127-136.</li>
+</ul>
+<h2 id="process-capability-with-fuzzy-specifications">Process capability with fuzzy specifications<a class="headerlink" href="#process-capability-with-fuzzy-specifications" title="Permanent link">&para;</a></h2>
+<ul>
+<li><a id="kane1986"></a><strong>[Kane1986]</strong> Kane, V. E. (1986). Process capability indices. Journal of Quality Technology, 18(1), 41-52.</li>
+<li><a id="chan1988"></a><strong>[Chan1988]</strong> Chan, L. K., Cheng, S. W., &amp; Spiring, F. A. (1988). A new measure of process capability: Cpm. Journal of Quality Technology, 20(3), 162-175.</li>
+<li><a id="bissell1990"></a><strong>[Bissell1990]</strong> Bissell, A. F. (1990). How reliable is your capability index? Journal of the Royal Statistical Society C, 39(3), 331-340.</li>
+<li><a id="boyles1991"></a><strong>[Boyles1991]</strong> Boyles, R. A. (1991). The Taguchi capability index. Journal of Quality Technology, 23(1), 17-26.</li>
+<li><a id="buckley2006"></a><strong>[Buckley2006]</strong> Buckley, J. J. (2006). Fuzzy Probability and Statistics. Springer.</li>
+<li><a id="parchami2005"></a><strong>[Parchami2005]</strong> Parchami, A., Mashinchi, M., Yavari, A. R., &amp; Maleki, H. R. (2005). Process capability indices as fuzzy numbers. Austrian Journal of Statistics, 34(4), 391-402.</li>
+<li><a id="parchami2007"></a><strong>[Parchami2007]</strong> Parchami, A., &amp; Mashinchi, M. (2007). Fuzzy estimation for process capability indices. Information Sciences, 177(6), 1452-1462.</li>
+<li><a id="parchamitesting2009"></a><strong>[ParchamiTesting2009]</strong> Parchami, A., &amp; Mashinchi, M. (2009). Testing the capability of fuzzy processes. Quality Technology &amp; Quantitative Management, 6(2), 125-136.</li>
+<li><a id="parchaminewgen2010"></a><strong>[ParchamiNewGen2010]</strong> Parchami, A., &amp; Mashinchi, M. (2010). A new generation of process capability indices. Journal of Applied Statistics, 37(1), 77-89.</li>
+<li><a id="parchaminewgen2014"></a><strong>[ParchamiNewGen2014]</strong> Parchami, A., Sadeghpour-Gildeh, B., Nourbakhsh, M., &amp; Mashinchi, M. (2014). A new generation of process capability indices based on fuzzy measurements. Journal of Applied Statistics, 41(5), 1122-1136.</li>
+<li><a id="ramezani2011"></a><strong>[Ramezani2011]</strong> Ramezani, Z., Parchami, A., &amp; Mashinchi, M. (2011). Fuzzy confidence regions for the Taguchi capability index. International Journal of Systems Science, 42(6), 977-987.</li>
+</ul>
+<h2 id="analysis-of-variance-with-fuzzy-observations">Analysis of variance with fuzzy observations<a class="headerlink" href="#analysis-of-variance-with-fuzzy-observations" title="Permanent link">&para;</a></h2>
+<ul>
+<li><a id="fisher1925"></a><strong>[Fisher1925]</strong> Fisher, R. A. (1925). Statistical Methods for Research Workers. Oliver &amp; Boyd.</li>
+<li><a id="nourbakhsh2013"></a><strong>[Nourbakhsh2013]</strong> Nourbakhsh, M., Mashinchi, M., &amp; Parchami, A. (2013). Analysis of variance based on fuzzy observations. International Journal of Systems Science, 44(4), 714-726.</li>
+<li><a id="parchamianova2017"></a><strong>[ParchamiANOVA2017]</strong> Parchami, A., Nourbakhsh, M., &amp; Mashinchi, M. (2017). Analysis of variance in uncertain environments. Complex &amp; Intelligent Systems, 3(3), 189-196.</li>
+</ul>
+<h2 id="control-charts-for-fuzzy-quality">Control charts for fuzzy quality<a class="headerlink" href="#control-charts-for-fuzzy-quality" title="Permanent link">&para;</a></h2>
+<ul>
+<li><a id="parchamiquality2016"></a><strong>[ParchamiQuality2016]</strong> Parchami, A., Sadeghpour Gildeh, B., &amp; Mashinchi, M. (2016). Why fuzzy quality? International Journal for Quality Research, 10(3), 457-470.</li>
+<li><a id="parchamicharts2024"></a><strong>[ParchamiCharts2024]</strong> Parchami, A., Amirzadeh, V., Iranmanesh, H., &amp; Ghaderi, F. (2024). Percentile-based X-bar and R control charts for triangular fuzzy quality. Iranian Journal of Fuzzy Systems, 21(3), 91-101.</li>
+<li><a id="ghaderi2025"></a><strong>[Ghaderi2025]</strong> Ghaderi, F., Parchami, A., Amirzadeh, V., &amp; Iranmanesh, H. (2025). Construction of X-bar - R control charts using beta distribution for triangular fuzzy quality. Iranian Journal of Fuzzy Systems, 22(1), 49-69.</li>
+</ul>
+<h2 id="density-estimation-and-likelihood-with-fuzzy-data">Density estimation and likelihood with fuzzy data<a class="headerlink" href="#density-estimation-and-likelihood-with-fuzzy-data" title="Permanent link">&para;</a></h2>
+<ul>
+<li><a id="khalilpoor2025"></a><strong>[Khalilpoor2025]</strong> Khalilpoor, P., Parchami, A., &amp; Pourmousa, R. (2025). Density estimation based on fuzzy data by inspiration of kernel estimation method. Iranian Journal of Mathematical Sciences and Informatics (accepted). SSRN 4801965.</li>
+<li><a id="khalilpoor2026"></a><strong>[Khalilpoor2026]</strong> Khalilpoor, P., Parchami, A., &amp; Pourmousa, R. (2026). Modeling bivariate distributions with triangular fuzzy data and its application in hydrological studies: A copula-based approach. Iranian Journal of Fuzzy Systems, 23(3), 1-13.</li>
+<li><a id="zadeh1968"></a><strong>[Zadeh1968]</strong> Zadeh, L. A. (1968). Probability measures of fuzzy events. Journal of Mathematical Analysis and Applications, 23(2), 421-427.</li>
+<li><a id="dempster1977"></a><strong>[Dempster1977]</strong> Dempster, A. P., Laird, N. M., &amp; Rubin, D. B. (1977). Maximum likelihood from incomplete data via the EM algorithm. Journal of the Royal Statistical Society B, 39(1), 1-38.</li>
+<li><a id="denoeux2011"></a><strong>[Denoeux2011]</strong> Denoeux, T. (2011). Maximum likelihood estimation from fuzzy data using the EM algorithm. Fuzzy Sets and Systems, 183(1), 72-91.</li>
+<li><a id="parchamiem2019"></a><strong>[ParchamiEM2019]</strong> Parchami, A. (2019). EM algorithm based on fuzzy observations. Fuzzy Systems and its Applications, 1(2), 35-44.</li>
+<li><a id="parchamiem2023"></a><strong>[ParchamiEM2023]</strong> Parchami, A. (2023). Implementation of EM algorithm based on non-precise observations. Journal of Mahani Mathematical Research, 12(2), 503-512.</li>
+</ul>
+<h2 id="software">Software<a class="headerlink" href="#software" title="Permanent link">&para;</a></h2>
+<ul>
+<li><a id="harris2020"></a><strong>[Harris2020]</strong> Harris, C. R., et al. (2020). Array programming with NumPy. Nature, 585, 357-362.</li>
+<li><a id="virtanen2020"></a><strong>[Virtanen2020]</strong> Virtanen, P., et al. (2020). SciPy 1.0: Fundamental algorithms for scientific computing in Python. Nature Methods, 17, 261-272.</li>
+</ul>
+<h2 id="related-software">Related software<a class="headerlink" href="#related-software" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>Package</th>
+<th>Language</th>
+<th>Scope</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>FuzzySimRes</code> (Romaniuk, Grzegorzewski, Parchami)</td>
+<td>R</td>
+<td>Epistemic fuzzy samples and the epistemic bootstrap</td>
+</tr>
+<tr>
+<td><code>FPV</code>, <code>Fuzzy.p.value</code> (Parchami)</td>
+<td>R</td>
+<td>Fuzzy p-values for fuzzy data and fuzzy hypotheses</td>
+</tr>
+<tr>
+<td><code>Calculator.LR.FNs</code>, <code>FuzzyNumbers.Ext.2</code> (Parchami)</td>
+<td>R</td>
+<td>LR fuzzy arithmetic and the extension principle</td>
+</tr>
+<tr>
+<td><code>FuzzyNumbers</code></td>
+<td>R</td>
+<td>Representation and arithmetic of fuzzy numbers</td>
+</tr>
+<tr>
+<td><code>genfrn</code>, <code>Sim.PLFN</code></td>
+<td>R</td>
+<td>Random triangular, trapezoidal and piecewise-linear numbers</td>
+</tr>
+<tr>
+<td><code>pyofn</code></td>
+<td>Python</td>
+<td>Ordered fuzzy random variables (normal and uniform laws)</td>
+</tr>
+<tr>
+<td><code>axisfuzzy</code>, <code>mohupy</code></td>
+<td>Python</td>
+<td>Random q-rung orthopair membership degrees</td>
+</tr>
+<tr>
+<td><code>scikit-fuzzy</code>, <code>simpful</code>, <code>fuzzysets</code>, <code>fuzzytool</code></td>
+<td>Python</td>
+<td>Fuzzy logic and fuzzy arithmetic; no distribution-based simulation</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Contribution of <code>fuzzysample</code>:</strong> support for any <code>scipy.stats</code> law or joint law; LR fuzzy
+numbers with random shapes; exact matching of characteristics; value-dependent imprecision;
+the fuzzy-parameter quantile transform with its exact distributional results; and the
+epistemic bootstrap, tests and estimation in Python.</p>
+<hr />
+<p><a href="../">Documentation home</a> · <a href="../user-guide/">User guide</a> · <a href="../distances/">Distances</a> · <a href="../ivfn/">Interval-valued fuzzy numbers</a> · <a href="../theory/">Theory</a> · <a href="../api/">API reference</a> · <a href="./">References</a></p>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+    
+      
+      <nav class="md-footer__inner md-grid" aria-label="Footer" >
+        
+          
+          <a href="../api/" class="md-footer__link md-footer__link--prev" aria-label="Previous: API reference">
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+            </div>
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Previous
+              </span>
+              <div class="md-ellipsis">
+                API reference
+              </div>
+            </div>
+          </a>
+        
+        
+          
+          <a href="../changelog/" class="md-footer__link md-footer__link--next" aria-label="Next: Changelog">
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Next
+              </span>
+              <div class="md-ellipsis">
+                Changelog
+              </div>
+            </div>
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 11v2h12l-5.5 5.5 1.42 1.42L19.84 12l-7.92-7.92L10.5 5.5 16 11z"/></svg>
+            </div>
+          </a>
+        
+      </nav>
+    
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+    <div class="md-copyright__highlight">
+      Copyright &copy; 2026 M. Yamen AL-Mohamad and Abbas Parchami - MIT License
+    </div>
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+        
+<div class="md-social">
+  
+    
+    
+    
+    
+      
+      
+    
+    <a href="https://github.com/yamenetoo/fuzzysample" target="_blank" rel="noopener" title="github.com" class="md-social__link">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M173.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6m-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3m44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9M252.8 8C114.1 8 8 113.3 8 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C436.2 457.8 504 362.9 504 252 504 113.3 391.5 8 252.8 8M105.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1m-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7m32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1m-11.4-14.7c-1.6 1-1.6 3.6 0 5.9s4.3 3.3 5.6 2.3c1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2"/></svg>
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "..", "features": ["navigation.sections", "navigation.top", "navigation.footer", "search.highlight", "search.suggest", "content.code.copy", "toc.follow"], "search": "../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+        <script src="../javascripts/mathjax.js"></script>
+      
+        <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+      
+    
+  </body>
+</html>
