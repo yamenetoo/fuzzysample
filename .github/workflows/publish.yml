@@ -37,3 +37,7 @@ jobs:
           name: dist
           path: dist/
       - uses: pypa/gh-action-pypi-publish@release/v1
+        with:
+          # Sigstore attestations are optional; their transparency log returned HTTP 500
+          # on the first release, which blocked the upload.
+          attestations: false
