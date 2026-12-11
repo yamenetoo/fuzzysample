@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.6.2
+
+- Abbas Parchami (Department of Statistics, Shahid Bahonar University of Kerman) joins as
+  co-author; package metadata, `CITATION.cff`, the license and `fuzzysample.cite()` updated.
+- No change to the code or the API.
+
 ## 0.6.1
 
 - Documentation only; no change to the code or the API.

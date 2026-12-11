@@ -51,7 +51,7 @@ from .statistics import (epistemic_bootstrap, epistemic_estimate, epistemic_test
                          fit_epistemic, mean, median, variance)
 from .validate import coverage, is_nested, ks_check
 
-__version__ = "0.6.1"
+__version__ = "0.6.2"
 
 __all__ = [
     "epistemic", "matched", "fuzzy_parameter", "piecewise", "from_crisp", "multivariate",

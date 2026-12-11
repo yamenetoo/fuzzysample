@@ -1,6 +1,6 @@
 # API reference
 
-*Generated from the docstrings of fuzzysample 0.6.1 by `tools/gen_api.py`.*
+*Generated from the docstrings of fuzzysample 0.6.2 by `tools/gen_api.py`.*
 
 Everything listed here is importable from the top-level package, e.g. `fuzzysample.hesamian`, except the arithmetic functions, which are used through the operators `+ - * /` or as `fuzzysample.arithmetic.<name>`.
 

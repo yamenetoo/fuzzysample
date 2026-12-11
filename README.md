@@ -11,7 +11,7 @@
 [![Python](https://img.shields.io/badge/python-3.10%20%7C%203.12%20%7C%203.13-blue.svg)](https://github.com/yamenetoo/fuzzysample/blob/main/pyproject.toml)
 [![PyPI](https://img.shields.io/pypi/v/fuzzysample.svg)](https://pypi.org/project/fuzzysample/)
 [![Docs](https://img.shields.io/badge/docs-online-2EC4B6.svg)](https://yamenetoo.github.io/fuzzysample)
-[![Version](https://img.shields.io/badge/version-0.6.1-orange.svg)](https://github.com/yamenetoo/fuzzysample/blob/main/CHANGELOG.md)
+[![Version](https://img.shields.io/badge/version-0.6.2-orange.svg)](https://github.com/yamenetoo/fuzzysample/blob/main/CHANGELOG.md)
 [![License: MIT](https://img.shields.io/badge/license-MIT-green.svg)](https://github.com/yamenetoo/fuzzysample/blob/main/LICENSE)
 
 [Documentation](https://yamenetoo.github.io/fuzzysample) ·
@@ -103,7 +103,7 @@ several formats.
   author  = {AL-Mohamad, M. Yamen and Parchami, Abbas},
   title   = {fuzzysample: Random fuzzy numbers from a given probability distribution},
   year    = {2026},
-  version = {0.6.1},
+  version = {0.6.2},
   url     = {https://github.com/yamenetoo/fuzzysample}
 }
 ```
