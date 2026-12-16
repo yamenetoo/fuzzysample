@@ -37,6 +37,17 @@ specifications, and density estimation from fuzzy observations.
   <img src="https://raw.githubusercontent.com/yamenetoo/fuzzysample/main/examples/demo.png" alt="Fuzzy samples generated from a gamma distribution" width="80%">
 </p>
 
+## Start with your research question
+
+| Task | Guide |
+|---|---|
+| Generate fuzzy observations with a known sampling mechanism | [User guide](docs/user-guide.md) and [theory](docs/theory.md) |
+| Fit fuzzy regression | [Regression](docs/regression.md) |
+| Compare or rank fuzzy numbers | [Distances](docs/distances.md) and [ranking](docs/ranking.md) |
+| Statistical inference and quality control | [Fuzzy statistics](docs/parchami.md) |
+
+Documentation is also available in [Arabic](docs/index.ar.md) and [Persian](docs/index.fa.md). For a runnable plotting example, see [examples/demo.py](examples/demo.py). For software citation metadata, see [CITATION.cff](CITATION.cff).
+
 ## Features
 
 - **Exact data-generating mechanisms.** Four generators link fuzzy data to $F$: the crisp value behind each imprecise observation follows $F$ (epistemic); a chosen characteristic such as the centroid follows $F$ exactly (matched); $F$ has fuzzy parameters propagated by the extension principle; or the shapes are random piecewise-linear. Each guarantee is proved in the [theory note](https://yamenetoo.github.io/fuzzysample/theory/) and covered by a test.
