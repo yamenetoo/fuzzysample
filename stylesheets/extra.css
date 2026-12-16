@@ -1,0 +1,26 @@
+/* Vazirmatn (SIL Open Font License, see ../fonts/Vazirmatn-OFL.txt) */
+@font-face {
+  font-family: "Vazirmatn";
+  src: url("../fonts/Vazirmatn-wght.woff2") format("woff2-variations"),
+       url("../fonts/Vazirmatn-wght.woff2") format("woff2");
+  font-weight: 100 900;
+  font-display: swap;
+}
+
+/* Arabic and Persian pages: a font with full Arabic-script coverage */
+[dir="rtl"] {
+  --md-text-font: "Vazirmatn";
+}
+[dir="rtl"] .md-typeset {
+  line-height: 1.9;
+}
+/* formulas and code always read left to right */
+[dir="rtl"] .arithmatex,
+[dir="rtl"] .md-typeset code,
+[dir="rtl"] .md-typeset pre {
+  direction: ltr;
+  unicode-bidi: isolate;
+}
+[dir="rtl"] .md-typeset div.arithmatex {
+  text-align: center;
+}

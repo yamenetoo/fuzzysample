@@ -1,0 +1,1131 @@
+
+<!doctype html>
+<html lang="fa" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="اعداد فازی تصادفی از یک توزیع احتمال معین - شبیه‌سازی، حساب، رگرسیون، رتبه‌بندی و استنباط در پایتون.">
+      
+      
+      
+        <link rel="canonical" href="https://yamenetoo.github.io/fuzzysample/fa/theory/">
+      
+      
+        <link rel="prev" href="../ifn/">
+      
+      
+        <link rel="next" href="../api/">
+      
+      
+        
+          <link rel="alternate" href="../../theory/" hreflang="en">
+        
+          <link rel="alternate" href="../../ar/theory/" hreflang="ar">
+        
+          <link rel="alternate" href="./" hreflang="fa">
+        
+      
+      
+      <link rel="icon" href="../../logo/icon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
+    
+    
+      
+        <title>نظریه - fuzzysample</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../../stylesheets/extra.css">
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="rtl" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="teal">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#نظریه-پشتوانه-fuzzysample" class="md-skip">
+          پرش به محتویات
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="سرتیتر">
+    <a href="../" title="fuzzysample" class="md-header__button md-logo" aria-label="fuzzysample" data-md-component="logo">
+      
+  <img src="../../logo/icon.svg" alt="logo">
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            fuzzysample
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              نظریه
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="teal"  aria-label="Dark mode"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Dark mode" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a4 4 0 0 0-4 4 4 4 0 0 0 4 4 4 4 0 0 0 4-4 4 4 0 0 0-4-4m0 10a6 6 0 0 1-6-6 6 6 0 0 1 6-6 6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="indigo" data-md-color-accent="teal"  aria-label="Light mode"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Light mode" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 18c-.89 0-1.74-.2-2.5-.55C11.56 16.5 13 14.42 13 12s-1.44-4.5-3.5-5.45C10.26 6.2 11.11 6 12 6a6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+      <div class="md-header__option">
+  <div class="md-select">
+    
+    <button class="md-header__button md-icon" aria-label="انتخاب زبان">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m12.87 15.07-2.54-2.51.03-.03A17.5 17.5 0 0 0 14.07 6H17V4h-7V2H8v2H1v2h11.17C11.5 7.92 10.44 9.75 9 11.35 8.07 10.32 7.3 9.19 6.69 8h-2c.73 1.63 1.73 3.17 2.98 4.56l-5.09 5.02L4 19l5-5 3.11 3.11zM18.5 10h-2L12 22h2l1.12-3h4.75L21 22h2zm-2.62 7 1.62-4.33L19.12 17z"/></svg>
+    </button>
+    <div class="md-select__inner">
+      <ul class="md-select__list">
+        
+          <li class="md-select__item">
+            <a href="../../theory/" hreflang="en" class="md-select__link">
+              English
+            </a>
+          </li>
+        
+          <li class="md-select__item">
+            <a href="../../ar/theory/" hreflang="ar" class="md-select__link">
+              العربية
+            </a>
+          </li>
+        
+          <li class="md-select__item">
+            <a href="./" hreflang="fa" class="md-select__link">
+              فارسی
+            </a>
+          </li>
+        
+      </ul>
+    </div>
+  </div>
+</div>
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="جستجو" placeholder="جستجو" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="جستجو">
+        
+        <button type="reset" class="md-search__icon md-icon" title="بازنشانی" aria-label="بازنشانی" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            راه‌اندازی جستجو
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+      <div class="md-header__source">
+        <a href="https://github.com/yamenetoo/fuzzysample" title="رفتن به مخزن" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M173.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6m-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3m44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9M252.8 8C114.1 8 8 113.3 8 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C436.2 457.8 504 362.9 504 252 504 113.3 391.5 8 252.8 8M105.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1m-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7m32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1m-11.4-14.7c-1.6 1-1.6 3.6 0 5.9s4.3 3.3 5.6 2.3c1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2"/></svg>
+  </div>
+  <div class="md-source__repository">
+    yamenetoo/fuzzysample
+  </div>
+</a>
+      </div>
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="هدایت" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../" title="fuzzysample" class="md-nav__button md-logo" aria-label="fuzzysample" data-md-component="logo">
+      
+  <img src="../../logo/icon.svg" alt="logo">
+
+    </a>
+    fuzzysample
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/yamenetoo/fuzzysample" title="رفتن به مخزن" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M173.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6m-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3m44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9M252.8 8C114.1 8 8 113.3 8 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C436.2 457.8 504 362.9 504 252 504 113.3 391.5 8 252.8 8M105.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1m-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7m32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1m-11.4-14.7c-1.6 1-1.6 3.6 0 5.9s4.3 3.3 5.6 2.3c1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2"/></svg>
+  </div>
+  <div class="md-source__repository">
+    yamenetoo/fuzzysample
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    خانه
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../user-guide/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    راهنمای کاربر
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../distances/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    فاصله‌ها
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../regression/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    رگرسیون فازی
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ranking/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    رتبه‌بندی
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../parchami/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    آمار و کیفیت فازی
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ivfn/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    اعداد فازی بازه‌ای
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ifn/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    اعداد فازی شهودی
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    نظریه
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    نظریه
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="فهرست موضوعات">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      فهرست موضوعات
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#۱-اعداد-lr-با-شکلهای-توانی" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ۱. اعداد LR با شکل‌های توانی
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#۲-مولد-معرفتی" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ۲. مولد معرفتی
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#۳-منطبقسازی-یک-مشخصه" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ۳. منطبق‌سازی یک مشخصه
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#۴-تبدیل-چندکی-با-پارامترهای-فازی" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ۴. تبدیل چندکی با پارامترهای فازی
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#۵-حساب" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ۵. حساب
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#۶-بوتاسترپ-معرفتی" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ۶. بوت‌استرپ معرفتی
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#۷-اعداد-فازی-بازهای" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ۷. اعداد فازی بازه‌ای
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#۸-اعداد-فازی-شهودی" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ۸. اعداد فازی شهودی
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#۹-منابع" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ۹. منابع
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../api/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    مرجع توابع
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../references/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    منابع
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../changelog/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    تغییرات نسخه‌ها
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="فهرست موضوعات">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      فهرست موضوعات
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#۱-اعداد-lr-با-شکلهای-توانی" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ۱. اعداد LR با شکل‌های توانی
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#۲-مولد-معرفتی" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ۲. مولد معرفتی
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#۳-منطبقسازی-یک-مشخصه" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ۳. منطبق‌سازی یک مشخصه
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#۴-تبدیل-چندکی-با-پارامترهای-فازی" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ۴. تبدیل چندکی با پارامترهای فازی
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#۵-حساب" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ۵. حساب
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#۶-بوتاسترپ-معرفتی" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ۶. بوت‌استرپ معرفتی
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#۷-اعداد-فازی-بازهای" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ۷. اعداد فازی بازه‌ای
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#۸-اعداد-فازی-شهودی" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ۸. اعداد فازی شهودی
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#۹-منابع" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ۹. منابع
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+  
+  
+
+
+<h1 id="نظریه-پشتوانه-fuzzysample">نظریهٔ پشتوانهٔ fuzzysample<a class="headerlink" href="#نظریه-پشتوانه-fuzzysample" title="Permanent link">&para;</a></h1>
+<p>این یادداشت نتایجی را که مولدها بر آن‌ها تکیه دارند بیان و اثبات می‌کند. نمادگذاری: عدد فازی <span class="arithmatex">\(A\)</span> برش‌های آلفای تودرتو و فشردهٔ <span class="arithmatex">\(A_\alpha = [A_\alpha^L, A_\alpha^U]\)</span>، <span class="arithmatex">\(\alpha \in [0, 1]\)</span>، دارد و تابع عضویت آن</p>
+<div class="arithmatex">\[
+\mu_A(x) = \int_0^1 \mathbf{1}\{x \in A_\alpha\}\, d\alpha .
+\]</div>
+<p>است.</p>
+<h2 id="۱-اعداد-lr-با-شکلهای-توانی">۱. اعداد LR با شکل‌های توانی<a class="headerlink" href="#۱-اعداد-lr-با-شکلهای-توانی" title="Permanent link">&para;</a></h2>
+<p>یک عدد <code>LRSample</code> هستهٔ <span class="arithmatex">\([m_1, m_2]\)</span>، پهناهای <span class="arithmatex">\(l, r \ge 0\)</span>، نماهای شکل <span class="arithmatex">\(p, q &gt; 0\)</span> و برش‌های</p>
+<div class="arithmatex">\[
+A_\alpha^L = m_1 - l\,(1-\alpha)^{1/p}, \qquad A_\alpha^U = m_2 + r\,(1-\alpha)^{1/q}
+\]</div>
+<p>دارد.</p>
+<p><strong>گزارهٔ ۱ (فرم‌های بسته).</strong> با <span class="arithmatex">\(e_1(p) = \dfrac{p}{p+1}\)</span> و <span class="arithmatex">\(e_2(p) = \dfrac{p}{p+2}\)</span>:</p>
+<ul>
+<li>مساحت: <span class="arithmatex">\(\displaystyle\int \mu_A = (m_2 - m_1) + l\,e_1(p) + r\,e_1(q)\)</span>؛</li>
+<li>مقدار مورد انتظار: <span class="arithmatex">\(\displaystyle \mathrm{EV}(A) = \int_0^1 \frac{A_\alpha^L + A_\alpha^U}{2}\, d\alpha = \frac{m_1 + m_2}{2} + \frac{r\,e_1(q) - l\,e_1(p)}{2}\)</span>؛</li>
+<li>گشتاور اول: <span class="arithmatex">\(\displaystyle\int x\,\mu_A(x)\,dx = \tfrac12\left[m_2^2 + 2 m_2 r\, e_1(q) + r^2 e_2(q) - m_1^2 + 2 m_1 l\, e_1(p) - l^2 e_2(p)\right]\)</span>،</li>
+</ul>
+<p>و مرکز ثقل نسبت دو کمیت آخر است.</p>
+<p><em>برهان.</em> <span class="arithmatex">\(\int_0^1 (1-\alpha)^{k/p}\, d\alpha = p/(p+k)\)</span>. مساحت برابر <span class="arithmatex">\(\int_0^1 (A_\alpha^U - A_\alpha^L)\, d\alpha\)</span> است و طبق قضیهٔ Fubini</p>
+<div class="arithmatex">\[
+\int x\,\mu_A(x)\,dx = \int_0^1 \int_{A_\alpha^L}^{A_\alpha^U} x\,dx\,d\alpha = \frac12 \int_0^1 \left[(A_\alpha^U)^2 - (A_\alpha^L)^2\right] d\alpha .
+\]</div>
+<p>با بسط مربع‌ها فرمول به دست می‌آید. <span class="arithmatex">\(\blacksquare\)</span></p>
+<p>در <code>AlphaCutSample</code> برش‌ها میان سطوح خطی‌اند، پس همین انتگرال‌ها قطعه‌به‌قطعه دقیق محاسبه می‌شوند (قاعدهٔ Simpson برای انتگرال‌دهٔ درجهٔ دوم دقیق است).</p>
+<h2 id="۲-مولد-معرفتی">۲. مولد معرفتی<a class="headerlink" href="#۲-مولد-معرفتی" title="Permanent link">&para;</a></h2>
+<p><span class="arithmatex">\(X \sim F\)</span> به‌صورت یک عدد LR با مرکز هستهٔ <span class="arithmatex">\(c = X + \varepsilon\)</span> و عرض هستهٔ <span class="arithmatex">\(w\)</span> مشاهده می‌شود.</p>
+<p><strong>گزارهٔ ۲ (مبدأ همیشه ممکن است).</strong> با انتخاب</p>
+<div class="arithmatex">\[
+l = l_0 + \max(0,\ \varepsilon - w/2), \qquad r = r_0 + \max(0,\ -\varepsilon - w/2), \qquad l_0, r_0 \ge 0,
+\]</div>
+<p>برای هر تحقق <span class="arithmatex">\(X \in \operatorname{supp}(\tilde X)\)</span> برقرار است.</p>
+<p><em>برهان.</em> اگر <span class="arithmatex">\(\varepsilon \ge w/2\)</span>، آنگاه <span class="arithmatex">\(X\)</span> در سمت چپ هسته است و <span class="arithmatex">\(c - w/2 - l = X + \varepsilon - w/2 - l_0 - (\varepsilon - w/2) = X - l_0 \le X\)</span>. حالت <span class="arithmatex">\(\varepsilon \le -w/2\)</span> متقارن است و برای <span class="arithmatex">\(\lvert\varepsilon\rvert &lt; w/2\)</span>، <span class="arithmatex">\(X\)</span> درون هسته است. <span class="arithmatex">\(\blacksquare\)</span></p>
+<h2 id="۳-منطبقسازی-یک-مشخصه">۳. منطبق‌سازی یک مشخصه<a class="headerlink" href="#۳-منطبقسازی-یک-مشخصه" title="Permanent link">&para;</a></h2>
+<p><span class="arithmatex">\(f\)</span> را <em>هم‌وردای انتقال</em> می‌نامیم اگر برای هر <span class="arithmatex">\(t\)</span> حقیقی <span class="arithmatex">\(f(A + t) = f(A) + t\)</span>. مرکز ثقل، مقدار مورد انتظار، نقطهٔ میانی هسته و نقطهٔ میانی تکیه‌گاه چنین‌اند؛ مساحت، عرض و ابهام چنین نیستند.</p>
+<p><strong>گزارهٔ ۳.</strong> فرض کنید <span class="arithmatex">\(A_0\)</span> یک عدد فازی تصادفی («شکل») و <span class="arithmatex">\(C \sim F\)</span> مستقل از <span class="arithmatex">\(A_0\)</span> باشد. برای <span class="arithmatex">\(f\)</span> هم‌وردا قرار دهید <span class="arithmatex">\(\tilde X = A_0 + \big(C - f(A_0)\big)\)</span>. آنگاه تقریباً به‌طور حتم <span class="arithmatex">\(f(\tilde X) = C\)</span>؛ پس <span class="arithmatex">\(f(\tilde X) \sim F\)</span> به‌طور دقیق، و <span class="arithmatex">\(f(\tilde X)\)</span> از شکل <span class="arithmatex">\(\tilde X - f(\tilde X) = A_0 - f(A_0)\)</span> مستقل است.</p>
+<p><em>برهان.</em> <span class="arithmatex">\(f(\tilde X) = f(A_0) + C - f(A_0) = C\)</span>. <span class="arithmatex">\(\blacksquare\)</span></p>
+<p>بنابراین هر قانون پهناها و شکل‌ها را می‌توان بدون تقریب با هر قانون هدف <span class="arithmatex">\(F\)</span> ترکیب کرد. همین استدلال داده‌های وابسته را فازی می‌کند: اگر <span class="arithmatex">\((C_1, \dots, C_d)\)</span> هر قانون توأمی (مفصل) داشته باشد، مشخصه‌های منطبق آن را حفظ می‌کنند (<code>multivariate</code>)، و پاسخ‌های رگرسیون <span class="arithmatex">\(\mathbb{E}[f(\tilde Y) \mid x] = \beta_0 + x^\top \beta\)</span> را حفظ می‌کنند (<code>regression</code>).</p>
+<h2 id="۴-تبدیل-چندکی-با-پارامترهای-فازی">۴. تبدیل چندکی با پارامترهای فازی<a class="headerlink" href="#۴-تبدیل-چندکی-با-پارامترهای-فازی" title="Permanent link">&para;</a></h2>
+<p>فرض کنید <span class="arithmatex">\(F(\cdot\,; \theta)\)</span> یک خانوادهٔ پارامتری با تابع چندک <span class="arithmatex">\(Q(u; \theta)\)</span>، <span class="arithmatex">\(\theta = (\theta_1, \dots, \theta_k)\)</span> باشد، <span class="arithmatex">\(\tilde\Theta = (\tilde\Theta_1, \dots, \tilde\Theta_k)\)</span> اعداد فازی (پارامترهای فازی) و <span class="arithmatex">\(U \sim \mathcal U(0, 1)\)</span>. <span class="arithmatex">\(\tilde X = Q(U; \tilde\Theta)\)</span> را با اصل گسترش زاده تعریف می‌کنیم:</p>
+<div class="arithmatex">\[
+\mu_{\tilde X}(x) = \sup\Big\{ \min_j \mu_{\tilde\Theta_j}(\theta_j) \;:\; Q(U; \theta) = x \Big\}.
+\]</div>
+<p><span class="arithmatex">\(B_\alpha = \tilde\Theta_{1,\alpha} \times \dots \times \tilde\Theta_{k,\alpha}\)</span> را برای جعبهٔ برش‌های پارامترها می‌نویسیم.</p>
+<p><strong>قضیهٔ ۴.</strong> فرض کنید <span class="arithmatex">\(\theta \mapsto Q(u; \theta)\)</span> برای هر <span class="arithmatex">\(u\)</span> پیوسته باشد.</p>
+<ol>
+<li><em>(عدد فازی.)</em> <span class="arithmatex">\(\tilde X_\alpha = Q(U; B_\alpha) = \big[\min_{B_\alpha} Q(U; \cdot),\ \max_{B_\alpha} Q(U; \cdot)\big]\)</span>، پس <span class="arithmatex">\(\tilde X\)</span> یک عدد فازی با برش‌های تودرتو است.</li>
+<li><em>(رأس‌ها.)</em> اگر <span class="arithmatex">\(Q(u; \cdot)\)</span> برای هر <span class="arithmatex">\(u\)</span> در هر مختص یکنوا باشد، کمینه و بیشینه در رأس‌های <span class="arithmatex">\(B_\alpha\)</span> رخ می‌دهند.</li>
+<li><em>(قوانین دقیق دو سر.)</em> اگر افزون بر این جهت یکنوایی در هر مختص به <span class="arithmatex">\(u\)</span> وابسته نباشد، رأس‌های قطعی <span class="arithmatex">\(\theta_\alpha^L, \theta_\alpha^U\)</span> وجود دارند که <span class="arithmatex">\(\tilde X_\alpha^L = Q(U; \theta_\alpha^L)\)</span> و <span class="arithmatex">\(\tilde X_\alpha^U = Q(U; \theta_\alpha^U)\)</span>. بنابراین <span class="arithmatex">\(\tilde X_\alpha^L \sim F(\cdot\,; \theta_\alpha^L)\)</span> و <span class="arithmatex">\(\tilde X_\alpha^U \sim F(\cdot\,; \theta_\alpha^U)\)</span>.</li>
+<li><em>(هسته.)</em> اگر هر <span class="arithmatex">\(\tilde\Theta_j\)</span> هسته‌ای تک‌نقطه‌ای <span class="arithmatex">\(\theta_j^0\)</span> داشته باشد، هستهٔ <span class="arithmatex">\(\tilde X\)</span> برابر <span class="arithmatex">\(\{Q(U; \theta^0)\}\)</span> است و <span class="arithmatex">\(Q(U; \theta^0) \sim F(\cdot\,; \theta^0)\)</span>.</li>
+<li><em>(پوشش.)</em> تحت ۳، برای هر <span class="arithmatex">\(x\)</span> و <span class="arithmatex">\(\alpha\)</span>: <span class="arithmatex">\(\ P(x \in \tilde X_\alpha) = F(x; \theta_\alpha^L) - F(x; \theta_\alpha^U)\)</span>.</li>
+<li><em>(میانگین عضویت.)</em> تحت ۳: <span class="arithmatex">\(\ \mathbb{E}\,\mu_{\tilde X}(x) = \displaystyle\int_0^1 \big[F(x; \theta_\alpha^L) - F(x; \theta_\alpha^U)\big]\, d\alpha\)</span>.</li>
+</ol>
+<p><em>برهان.</em>
+(۱) هر <span class="arithmatex">\(B_\alpha\)</span> فشرده و همبند است و <span class="arithmatex">\(Q(U; \cdot)\)</span> پیوسته است، پس تصویر یک بازهٔ فشرده است. طبق قضیهٔ Nguyen [<a href="../references/#nguyen1978">Nguyen1978</a>] برش‌های تصویر اصل گسترش همان تصاویر برش‌ها هستند، <span class="arithmatex">\([f(A)]_\alpha = f(A_\alpha)\)</span>، که دقیقاً به پیوستگی و فشردگی برش‌ها نیاز دارد. تودرتویی از <span class="arithmatex">\(B_\beta \subset B_\alpha\)</span> برای <span class="arithmatex">\(\beta &gt; \alpha\)</span> نتیجه می‌شود.
+(۲) تابعی که در هر مختص یکنواست، اکسترمم‌های خود روی یک جعبه را در رأس‌ها می‌گیرد: همهٔ مختص‌ها جز یکی را ثابت کنید و آن یکی را به سری ببرید که مقدار را کاهش (افزایش) می‌دهد؛ برای هر مختص تکرار کنید.
+(۳) اگر جهت هر مختص برای همهٔ <span class="arithmatex">\(u\)</span> یکسان باشد، رأس کمینه‌ساز انتخاب‌شده در (۲) به <span class="arithmatex">\(u\)</span> وابسته نیست؛ آن را <span class="arithmatex">\(\theta_\alpha^L\)</span> بنامید. آنگاه <span class="arithmatex">\(\tilde X_\alpha^L = Q(U; \theta_\alpha^L)\)</span> و طبق تبدیل چندکی، برای <span class="arithmatex">\(\theta\)</span> ثابت <span class="arithmatex">\(Q(U; \theta) \sim F(\cdot\,; \theta)\)</span>. همین برای بیشینه برقرار است.
+(۴) <span class="arithmatex">\(B_1 = \{\theta^0\}\)</span>، پس <span class="arithmatex">\(\tilde X_1 = \{Q(U; \theta^0)\}\)</span>.
+(۵) طبق (۳)، <span class="arithmatex">\(x \in \tilde X_\alpha\)</span> اگر و تنها اگر <span class="arithmatex">\(Q(U; \theta_\alpha^L) \le x \le Q(U; \theta_\alpha^U)\)</span>. برای <span class="arithmatex">\(F\)</span> پیوسته، <span class="arithmatex">\(Q(U; \theta) \le x\)</span> اگر و تنها اگر <span class="arithmatex">\(U \le F(x; \theta)\)</span>، پس پیشامد برابر <span class="arithmatex">\(F(x; \theta_\alpha^U) \le U \le F(x; \theta_\alpha^L)\)</span> با احتمال <span class="arithmatex">\(F(x; \theta_\alpha^L) - F(x; \theta_\alpha^U)\)</span> است.
+(۶) از <span class="arithmatex">\(\mu_{\tilde X}(x) = \int_0^1 \mathbf 1\{x \in \tilde X_\alpha\}\, d\alpha\)</span> امید بگیرید و Fubini را با (۵) به کار ببرید. <span class="arithmatex">\(\blacksquare\)</span></p>
+<p><strong>نکته‌ها.</strong></p>
+<ul>
+<li>شرط ۳ برای پارامترهای مکان و مقیاس و برای پارامترهای شکلی که خانواده را به‌طور تصادفی مرتب می‌کنند (مانند پارامتر شکل <code>a</code> در گاما، یا <code>a</code> در بتا با <code>b</code> ثابت) برقرار است. برای پارامتر شکل Weibull یعنی <span class="arithmatex">\(c\)</span> برقرار نیست: <span class="arithmatex">\(Q(u; c) = (-\log(1-u))^{1/c}\)</span> برای <span class="arithmatex">\(u &lt; 1 - 1/e\)</span> در <span class="arithmatex">\(c\)</span> صعودی و بالاتر از آن نزولی است. در این حالت (۱) و (۲) همچنان برقرارند، پس <code>search="vertices"</code> همچنان دقیق است، اما (۳)، (۵) و (۶) برقرار نیستند؛ <code>theory.extreme_parameters</code> این را تشخیص می‌دهد و نمی‌پذیرد.</li>
+<li>گزارهٔ (۵) می‌گوید مجموعهٔ تصادفی <span class="arithmatex">\(\tilde X_\alpha\)</span> یک «جعبهٔ احتمال» (p-box) است: تابع پوشش آن فاصلهٔ میان دو تابع توزیع فرین است. گزارهٔ (۳) جفت‌سازی <span class="arithmatex">\(Q(U; \theta_\alpha^L) \le Q(U; \theta^0) \le Q(U; \theta_\alpha^U)\)</span> را می‌دهد، یعنی <span class="arithmatex">\(F(\theta_\alpha^L) \le_{st} F(\theta^0) \le_{st} F(\theta_\alpha^U)\)</span>.</li>
+<li>هر شش گزاره به‌طور عددی در <code>tests/test_extensions.py</code> بررسی شده‌اند؛ (۵)، (۶) و قوانین دو سر به‌صورت <code>theory.coverage_probability</code>، <code>theory.expected_membership</code> و <code>theory.endpoint_distribution</code> در دسترس‌اند.</li>
+</ul>
+<h2 id="۵-حساب">۵. حساب<a class="headerlink" href="#۵-حساب" title="Permanent link">&para;</a></h2>
+<p>برای عملیات پیوسته، برش‌های نتیجهٔ اصل گسترش همان تصاویر برش‌ها هستند [<a href="../references/#nguyen1978">Nguyen1978</a>]، پس <span class="arithmatex">\(A + B\)</span>، <span class="arithmatex">\(A \cdot B\)</span>، <span class="arithmatex">\(A / B\)</span> (با <span class="arithmatex">\(0 \notin \operatorname{supp} B\)</span>) و <span class="arithmatex">\(f(A)\)</span> برای <span class="arithmatex">\(f\)</span> یکنوا و پیوسته برش‌به‌برش محاسبه می‌شوند.</p>
+<p><strong>گزارهٔ ۵.</strong> اگر <span class="arithmatex">\(A\)</span> و <span class="arithmatex">\(B\)</span> اعداد LR با نمای چپ یکسان <span class="arithmatex">\(p\)</span> و نمای راست یکسان <span class="arithmatex">\(q\)</span> باشند، آنگاه <span class="arithmatex">\(A + B\)</span> یک عدد LR با هستهٔ <span class="arithmatex">\([m_1 + m_1',\ m_2 + m_2']\)</span>، پهناهای <span class="arithmatex">\(l + l'\)</span> و <span class="arithmatex">\(r + r'\)</span> و نماهای <span class="arithmatex">\(p, q\)</span> است؛ و <span class="arithmatex">\(cA\)</span> برای <span class="arithmatex">\(c \ge 0\)</span> یک عدد LR است که همهٔ پارامترهای مکان و پهنایش در <span class="arithmatex">\(c\)</span> ضرب شده‌اند.</p>
+<p><em>برهان.</em> <span class="arithmatex">\((A + B)_\alpha^L = m_1 + m_1' - (l + l')(1-\alpha)^{1/p}\)</span>؛ به همین ترتیب برای سر بالایی و برای <span class="arithmatex">\(cA\)</span>. <span class="arithmatex">\(\blacksquare\)</span></p>
+<h2 id="۶-بوتاسترپ-معرفتی">۶. بوت‌استرپ معرفتی<a class="headerlink" href="#۶-بوتاسترپ-معرفتی" title="Permanent link">&para;</a></h2>
+<p><code>epistemic_bootstrap</code> بوت‌استرپ معرفتی استاندارد و متضاد (antithetic) [<a href="../references/#grzegorzewskiromaniuk2022">GrzegorzewskiRomaniuk2022</a>] را پیاده می‌کند: برای هر مشاهدهٔ فازی <span class="arithmatex">\(\alpha \sim \mathcal U(0,1)\)</span> و سپس یک نقطه به‌طور یکنواخت از برش <span class="arithmatex">\(\alpha\)</span> کشیده می‌شود؛ نسخهٔ متضاد هر کشش <span class="arithmatex">\(x\)</span> را با قرینه‌اش <span class="arithmatex">\(A_\alpha^L + A_\alpha^U - x\)</span> در همان برش جفت می‌کند. نمونه‌های قطعی حاصل به هر برآوردگر یا آزمون کلاسیکی داده می‌شوند (<code>epistemic_estimate</code>، <code>epistemic_test</code> [<a href="../references/#grzegorzewskiromaniuk2024">GrzegorzewskiRomaniuk2024</a>] و <code>fit_epistemic</code>)؛ پراکندگی نتایج میان تکرارهای بوت‌استرپ نشان می‌دهد نتیجه‌گیری تا چه حد به نادقیقی وابسته است.</p>
+<h2 id="۷-اعداد-فازی-بازهای">۷. اعداد فازی بازه‌ای<a class="headerlink" href="#۷-اعداد-فازی-بازهای" title="Permanent link">&para;</a></h2>
+<p>یک IVFN زوجی <span class="arithmatex">\((\tilde A^-, \tilde A^+)\)</span> با <span class="arithmatex">\(\mu^- = h\,\mu_0 \le \mu^+\)</span> است که در آن <span class="arithmatex">\(\mu_0\)</span> و <span class="arithmatex">\(\mu^+\)</span> اعداد فازی نرمال‌اند و <span class="arithmatex">\(0 &lt; h \le 1\)</span>. به‌طور هم‌ارز، برای هر <span class="arithmatex">\(\alpha \le h\)</span> برش <span class="arithmatex">\(\alpha\)</span> از <span class="arithmatex">\(\tilde A^-\)</span> (برش <span class="arithmatex">\(\alpha/h\)</span> از <span class="arithmatex">\(\mu_0\)</span>) درون برش <span class="arithmatex">\(\alpha\)</span> از <span class="arithmatex">\(\tilde A^+\)</span> قرار دارد.</p>
+<p><strong>گزارهٔ ۶ (جمع‌کردن).</strong> فرض کنید <span class="arithmatex">\(\tilde A^+\)</span> برش‌های آلفای <span class="arithmatex">\([L_\alpha, U_\alpha]\)</span> و هستهٔ <span class="arithmatex">\([c_L, c_U]\)</span> داشته باشد و <span class="arithmatex">\(\lambda \in (0, 1]\)</span>. <span class="arithmatex">\(\mu_0\)</span> را با برش‌های</p>
+<div class="arithmatex">\[
+\big[\,c_L - \lambda (c_L - L_s),\ c_U + \lambda (U_s - c_U)\,\big], \qquad s \in [0, 1]
+\]</div>
+<p>تعریف کنید. آنگاه <span class="arithmatex">\((h\,\mu_0, \mu^+)\)</span> برای هر <span class="arithmatex">\(h \in (0, 1]\)</span> یک IVFN است.</p>
+<p><em>برهان.</em> در سطح <span class="arithmatex">\(\alpha \le h\)</span> برش پایینی همان برش <span class="arithmatex">\(s = \alpha/h \ge \alpha\)</span> از <span class="arithmatex">\(\mu_0\)</span> است. چون <span class="arithmatex">\(L\)</span> نانزولی است، <span class="arithmatex">\(c_L - \lambda(c_L - L_{\alpha/h}) \ge L_{\alpha/h} \ge L_\alpha\)</span>، و در سمت راست به‌طور متقارن. <span class="arithmatex">\(\blacksquare\)</span></p>
+<p>بنابراین <code>interval_valued</code> تضمین توزیعی دقیق مولدی را که توابع بالایی را می‌سازد (گزاره‌های ۱–۳) به ارث می‌برد و هر نمونه‌ای که برمی‌گرداند یک IVFN معتبر است.</p>
+<p><strong>حساب.</strong> برای یک عمل دوتایی یکنوای <span class="arithmatex">\(\ast\)</span> که با اصل گسترش روی هر تابع اعمال می‌شود، تابع پایینی <span class="arithmatex">\(\tilde A \ast \tilde B\)</span> ارتفاع <span class="arithmatex">\(\min(h_A, h_B)\)</span> دارد و برش‌های آلفای آن (<span class="arithmatex">\(\alpha \le \min(h_A, h_B)\)</span>) تصاویر برش‌های آلفای <span class="arithmatex">\(\tilde A^-\)</span> و <span class="arithmatex">\(\tilde B^-\)</span> هستند. چون حساب بازه‌ای شمول برش‌ها را حفظ می‌کند، نتیجه دوباره یک IVFN است.</p>
+<p><strong>متریک.</strong> اگر <span class="arithmatex">\(d\)</span> یک متریک روی اعداد فازی باشد، آنگاه</p>
+<div class="arithmatex">\[
+D(\tilde A, \tilde B) = \Big[w\, d(\tilde A^+, \tilde B^+)^p + (1 - w)\, d(\tilde A^-, \tilde B^-)^p\Big]^{1/p} + (1 - w)\,\lvert h_A - h_B\rvert
+\]</div>
+<p>یک شبه‌متریک روی IVFNهاست (نابرابری Minkowski) و وقتی <span class="arithmatex">\(0 &lt; w &lt; 1\)</span> یک متریک است. در این فرمول توابع پایینی در ارتفاع مشترک مقایسه می‌شوند.</p>
+<h2 id="۸-اعداد-فازی-شهودی">۸. اعداد فازی شهودی<a class="headerlink" href="#۸-اعداد-فازی-شهودی" title="Permanent link">&para;</a></h2>
+<p>یک IFN عضویت <span class="arithmatex">\(\mu_A = w\,\mu_0\)</span> و عدم عضویت <span class="arithmatex">\(\nu_A = 1 - (1-u)\,\mu_1\)</span> دارد که در آن <span class="arithmatex">\(\mu_0, \mu_1\)</span> نرمال‌اند، <span class="arithmatex">\(0 &lt; w \le 1\)</span>، <span class="arithmatex">\(0 \le u &lt; 1\)</span> و <span class="arithmatex">\(w + u \le 1\)</span>.</p>
+<p><strong>گزارهٔ ۷.</strong> اگر هر برش <span class="arithmatex">\(\mu_0\)</span> درون برش <span class="arithmatex">\(\mu_1\)</span> در همان سطح باشد، آنگاه <span class="arithmatex">\(\mu_A + \nu_A \le 1\)</span>.</p>
+<p><em>برهان.</em> شمول برش‌ها نتیجه می‌دهد <span class="arithmatex">\(\mu_0 \le \mu_1\)</span> به‌طور نقطه‌ای. پس <span class="arithmatex">\(\mu_A + \nu_A = 1 + w\,\mu_0 - (1-u)\,\mu_1 \le 1 + (w - 1 + u)\,\mu_1 \le 1\)</span>، زیرا <span class="arithmatex">\(w + u \le 1\)</span>. <span class="arithmatex">\(\blacksquare\)</span></p>
+<p>مولد <code>intuitionistic</code> هر پهنای <span class="arithmatex">\(\mu_0\)</span> را با ضریب <span class="arithmatex">\(1 + h \ge 1\)</span> پیرامون همان هسته گسترش می‌دهد که شمول برش‌ها را حفظ می‌کند؛ پس هر نمونه‌ای که برمی‌گرداند یک IFN معتبر است و تضمین مولد زیربنایی برای <span class="arithmatex">\(\mu_0\)</span> برقرار می‌ماند. با <span class="arithmatex">\(u = 0\)</span>، <span class="arithmatex">\([\mu_A, 1 - \nu_A]\)</span> یک IVFN به معنای بخش ۷ است [<a href="../references/#deschrijverkerre2003">DeschrijverKerre2003</a>].</p>
+<h2 id="۹-منابع">۹. منابع<a class="headerlink" href="#۹-منابع" title="Permanent link">&para;</a></h2>
+<p>به <a href="../references/">منابع</a> مراجعه کنید.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  برگشت به بالا
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+    
+      
+      <nav class="md-footer__inner md-grid" aria-label="پاورقی" >
+        
+          
+          <a href="../ifn/" class="md-footer__link md-footer__link--prev" aria-label="قبلی: اعداد فازی شهودی">
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+            </div>
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                قبلی
+              </span>
+              <div class="md-ellipsis">
+                اعداد فازی شهودی
+              </div>
+            </div>
+          </a>
+        
+        
+          
+          <a href="../api/" class="md-footer__link md-footer__link--next" aria-label="بعدی: مرجع توابع">
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                بعدی
+              </span>
+              <div class="md-ellipsis">
+                مرجع توابع
+              </div>
+            </div>
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 11v2h12l-5.5 5.5 1.42 1.42L19.84 12l-7.92-7.92L10.5 5.5 16 11z"/></svg>
+            </div>
+          </a>
+        
+      </nav>
+    
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+    <div class="md-copyright__highlight">
+      Copyright &copy; 2026 M. Yamen AL-Mohamad and Abbas Parchami - MIT License
+    </div>
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+        
+<div class="md-social">
+  
+    
+    
+    
+    
+      
+      
+    
+    <a href="https://github.com/yamenetoo/fuzzysample" target="_blank" rel="noopener" title="github.com" class="md-social__link">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M173.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6m-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3m44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9M252.8 8C114.1 8 8 113.3 8 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C436.2 457.8 504 362.9 504 252 504 113.3 391.5 8 252.8 8M105.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1m-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7m32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1m-11.4-14.7c-1.6 1-1.6 3.6 0 5.9s4.3 3.3 5.6 2.3c1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2"/></svg>
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.sections", "navigation.top", "navigation.footer", "search.highlight", "search.suggest", "content.code.copy", "toc.follow"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "\u06a9\u067e\u06cc \u0634\u062f", "clipboard.copy": "\u06a9\u067e\u06cc \u06a9\u0631\u062f\u0646", "search.result.more.one": "1 \u0645\u0648\u0631\u062f \u062f\u06cc\u06af\u0631 \u062f\u0631 \u0627\u06cc\u0646 \u0635\u0641\u062d\u0647", "search.result.more.other": "# \u0645\u0648\u0631\u062f \u062f\u06cc\u06af\u0631 \u062f\u0631 \u0627\u06cc\u0646 \u0635\u0641\u062d\u0647", "search.result.none": "\u0633\u0646\u062f\u06cc \u06cc\u0627\u0641\u062a \u0646\u0634\u062f", "search.result.one": "1 \u0633\u0646\u062f \u06cc\u0627\u0641\u062a \u0634\u062f", "search.result.other": "# \u0633\u0646\u062f \u06cc\u0627\u0641\u062a \u0634\u062f", "search.result.placeholder": "\u0628\u0631\u0627\u06cc \u0634\u0631\u0648\u0639 \u062c\u0633\u062a\u062c\u0648 \u062a\u0627\u06cc\u067e \u06a9\u0646\u06cc\u062f", "search.result.term.missing": "\u0645\u0648\u062c\u0648\u062f \u0646\u06cc\u0633\u062a", "select.version": "\u0627\u0646\u062a\u062e\u0627\u0628 \u0648\u06cc\u0631\u0627\u06cc\u0634"}, "version": null}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+        <script src="../../javascripts/mathjax.js"></script>
+      
+        <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+      
+    
+  </body>
+</html>
