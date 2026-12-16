@@ -171,3 +171,10 @@ first.
 Developed by M. Yamen AL-Mohamad, Department of Statistics, University of Tabriz
 ([ORCID 0009-0009-1665-7203](https://orcid.org/0009-0009-1665-7203)), and Abbas Parchami,
 Department of Statistics, Shahid Bahonar University of Kerman.
+
+## Related statistical software
+
+- [Statistical-Repository](https://github.com/yamenetoo/Statistical-Repository) — R and Python tools for distribution theory, reliability and quality control.
+- [xgamma](https://github.com/yamenetoo/xgamma) — Probability distributions, fitting and simulation in Python and R.
+
+If this software helps your research or teaching, consider starring the relevant repository and citing the applicable work.
